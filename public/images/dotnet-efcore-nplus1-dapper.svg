@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <style>
+      .title { font: 700 32px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .sub { font: 600 17px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .head { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+      .bad { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #fb7185; }
+      .ok { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #34d399; }
+      .code { font: 600 14.5px Consolas, monospace; fill: #e2e8f0; }
+      .txt { font: 600 15px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="#0b1020" />
+  <text x="640" y="54" text-anchor="middle" class="title">EF Core N+1 Query Problem vs Tuned EF Core &amp; Dapper</text>
+  <text x="640" y="84" text-anchor="middle" class="sub">Eliminate N round-trips and ChangeTracker overhead on high-traffic API endpoints</text>
+
+  <!-- Left Problem Card -->
+  <rect x="60" y="120" width="550" height="545" rx="18" fill="#1b1220" stroke="#f87171" stroke-width="2.5" />
+  <text x="90" y="162" class="bad">N+1 Query Bottleneck (Lazy Loading Inside Loop)</text>
+  <rect x="90" y="190" width="490" height="66" rx="10" fill="#2a1521" stroke="#fb7185" />
+  <text x="110" y="218" class="code">1 Query: SELECT TOP 100 * FROM Orders;</text>
+  <text x="110" y="242" class="txt">Fetches parent rows (1 network round trip)</text>
+
+  <text x="335" y="292" text-anchor="middle" class="bad">Loop: foreach (var order in orders) { order.Items }</text>
+
+  <rect x="90" y="314" width="490" height="58" rx="10" fill="#0f172a" stroke="#f87171" />
+  <text x="110" y="348" class="code">Query #2: SELECT * FROM Items WHERE OrderId = 1;</text>
+  <rect x="90" y="388" width="490" height="58" rx="10" fill="#0f172a" stroke="#f87171" />
+  <text x="110" y="422" class="code">Query #3: SELECT * FROM Items WHERE OrderId = 2;</text>
+  <rect x="90" y="462" width="490" height="58" rx="10" fill="#0f172a" stroke="#f87171" />
+  <text x="110" y="496" class="code">Query #101: SELECT * FROM Items WHERE OrderId = 100;</text>
+
+  <rect x="90" y="545" width="490" height="90" rx="12" fill="#3b1220" />
+  <text x="335" y="582" text-anchor="middle" class="bad">Total = 101 DB Round Trips + Tracked Entities!</text>
+  <text x="335" y="612" text-anchor="middle" class="txt">Severe latency amplification + bloated ChangeTracker RAM</text>
+
+  <!-- Right Optimal Card -->
+  <rect x="650" y="120" width="570" height="545" rx="18" fill="#0d1e26" stroke="#34d399" stroke-width="2.5" />
+  <text x="680" y="162" class="ok">Production Solutions (1–2 Optimized Queries)</text>
+
+  <!-- Path A -->
+  <rect x="680" y="192" width="510" height="215" rx="12" fill="#111c33" stroke="#38bdf8" stroke-width="2" />
+  <text x="702" y="226" class="head">Path A: Tuned EF Core Read Pipeline</text>
+  <text x="702" y="262" class="code">db.Orders.AsNoTracking()</text>
+  <text x="702" y="288" class="code">         .AsSplitQuery()</text>
+  <text x="702" y="314" class="code">         .Select(o =&gt; new OrderSummaryDto(...))</text>
+  <text x="702" y="354" class="ok">- Zero ChangeTracker snapshot memory overhead</text>
+  <text x="702" y="382" class="ok">- AsSplitQuery prevents Cartesian JOIN explosion</text>
+
+  <!-- Path B -->
+  <rect x="680" y="432" width="510" height="205" rx="12" fill="#102926" stroke="#34d399" stroke-width="2" />
+  <text x="702" y="466" class="head">Path B: Dapper Micro-ORM (Heavy Read APIs)</text>
+  <text x="702" y="502" class="code">await conn.QueryAsync&lt;OrderSummaryDto&gt;(</text>
+  <text x="702" y="528" class="code">    sqlJoinWithGroupBy, new { CustomerId });</text>
+  <text x="702" y="568" class="ok">- Full SQL control (CTEs, Window Functions, Hints)</text>
+  <text x="702" y="596" class="ok">- Hybrid CQRS: EF Core Writes + Dapper Reads</text>
+</svg>

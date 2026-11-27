@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <style>
+      .title { font: 700 32px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .head { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
+      .txt { font: 600 15px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .ok { font: 700 15px 'Segoe UI', Arial, sans-serif; fill: #34d399; }
+      .warn { font: 700 15px 'Segoe UI', Arial, sans-serif; fill: #fbbf24; }
+      .bad { font: 700 15px 'Segoe UI', Arial, sans-serif; fill: #fb7185; }
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="#0b1020" />
+  <text x="640" y="54" text-anchor="middle" class="title">SQL Transactions: ACID Guarantees &amp; 4 Isolation Levels</text>
+
+  <!-- Top ACID cards -->
+  <rect x="60" y="85" width="270" height="125" rx="14" fill="#111936" stroke="#38bdf8" stroke-width="2" />
+  <text x="195" y="122" text-anchor="middle" class="head">A — Atomicity</text>
+  <text x="195" y="152" text-anchor="middle" class="txt">All statements commit or</text>
+  <text x="195" y="176" text-anchor="middle" class="txt">entire batch rolls back</text>
+
+  <rect x="355" y="85" width="270" height="125" rx="14" fill="#111936" stroke="#818cf8" stroke-width="2" />
+  <text x="490" y="122" text-anchor="middle" class="head">C — Consistency</text>
+  <text x="490" y="152" text-anchor="middle" class="txt">FK, CHECK &amp; domain</text>
+  <text x="490" y="176" text-anchor="middle" class="txt">rules stay valid always</text>
+
+  <rect x="650" y="85" width="270" height="125" rx="14" fill="#111936" stroke="#a78bfa" stroke-width="2" />
+  <text x="785" y="122" text-anchor="middle" class="head">I — Isolation</text>
+  <text x="785" y="152" text-anchor="middle" class="txt">Concurrent sessions do</text>
+  <text x="785" y="176" text-anchor="middle" class="txt">not see half-written state</text>
+
+  <rect x="945" y="85" width="275" height="125" rx="14" fill="#111936" stroke="#34d399" stroke-width="2" />
+  <text x="1082" y="122" text-anchor="middle" class="head">D — Durability</text>
+  <text x="1082" y="152" text-anchor="middle" class="txt">Write-Ahead Log persists</text>
+  <text x="1082" y="176" text-anchor="middle" class="txt">committed rows on disk</text>
+
+  <!-- Matrix Header -->
+  <rect x="60" y="245" width="1160" height="430" rx="16" fill="#0f172a" stroke="#334155" stroke-width="2" />
+  <text x="90" y="285" class="head">Isolation Level</text>
+  <text x="430" y="285" class="head">Dirty Read</text>
+  <text x="640" y="285" class="head">Non-Repeatable</text>
+  <text x="890" y="285" class="head">Phantom Read</text>
+  <text x="1085" y="285" class="head">Locks</text>
+  <line x1="80" y1="305" x2="1200" y2="305" stroke="#334155" stroke-width="2" />
+
+  <!-- Row 1 -->
+  <rect x="80" y="325" width="1120" height="72" rx="10" fill="#1e1b2e" />
+  <text x="96" y="367" class="head">1. READ UNCOMMITTED</text>
+  <text x="430" y="367" class="bad">Possible</text>
+  <text x="640" y="367" class="bad">Possible</text>
+  <text x="890" y="367" class="bad">Possible</text>
+  <text x="1085" y="367" class="txt">Lowest</text>
+
+  <!-- Row 2 -->
+  <rect x="80" y="410" width="1120" height="72" rx="10" fill="#132238" />
+  <text x="96" y="452" class="head">2. READ COMMITTED (Default)</text>
+  <text x="430" y="452" class="ok">Blocked</text>
+  <text x="640" y="452" class="warn">Possible</text>
+  <text x="890" y="452" class="warn">Possible</text>
+  <text x="1085" y="452" class="txt">Balanced</text>
+
+  <!-- Row 3 -->
+  <rect x="80" y="495" width="1120" height="72" rx="10" fill="#172544" />
+  <text x="96" y="537" class="head">3. REPEATABLE READ</text>
+  <text x="430" y="537" class="ok">Blocked</text>
+  <text x="640" y="537" class="ok">Blocked</text>
+  <text x="890" y="537" class="warn">Possible</text>
+  <text x="1085" y="537" class="txt">Row Shared</text>
+
+  <!-- Row 4 -->
+  <rect x="80" y="580" width="1120" height="72" rx="10" fill="#0d2b2b" />
+  <text x="96" y="622" class="head">4. SERIALIZABLE</text>
+  <text x="430" y="622" class="ok">Blocked</text>
+  <text x="640" y="622" class="ok">Blocked</text>
+  <text x="890" y="622" class="ok">Blocked</text>
+  <text x="1085" y="622" class="warn">Range Locks</text>
+</svg>
