@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">01. Azure Scope Hierarchy, Entra ID, RBAC &amp; Managed Identity</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">4-Level Resource &amp; Policy Inheritance Hierarchy</text>
+  <text x="85" y="176" class="ok">1. Management Groups (Org Policies + Compliance Guardrails)</text>
+  <text x="85" y="212" class="c">2. Subscriptions (Billing Boundary + API Quota Limits)</text>
+  <text x="85" y="248" class="p">3. Resource Groups (Lifecycle Container: dev / prod RG)</text>
+  <text x="85" y="284" class="p">4. Resources (SQL, Key Vault, AKS - inherit parent RBAC!)</text>
+  <text x="85" y="320" class="w">Apply Resource Locks (CanNotDelete) on Prod DB &amp; VNet RGs</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="675" y="138" class="h">Azure RBAC vs Entra ID Roles + Deny Assignments</text>
+  <text x="675" y="176" class="ok">RBAC Role Assignment = Security Principal + Role Def + Scope</text>
+  <text x="675" y="212" class="p">Least Privilege: Reader / Contributor vs Owner (can grant RBAC)</text>
+  <text x="675" y="248" class="w">Deny Wins! Explicit Azure Policy / Blueprint Deny overrides Owner</text>
+  <text x="675" y="284" class="c">Prefer Data-Plane RBAC (Storage Blob Data Reader) over SAS keys</text>
+  <text x="675" y="320" class="p">Assign RBAC to Entra Security Groups, NEVER individual users</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="440" class="h">Passwordless Cloud Auth: Managed Identity (IMDS) Beats Service Principal Secrets</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="115" y="504" class="ok">System-Assigned vs User-Assigned Identity</text>
+  <text x="115" y="538" class="p">System-Assigned: 1:1 with resource (auto-deleted with App)</text>
+  <text x="115" y="570" class="p">User-Assigned: Independent lifecycle, shared by N replicas/VMs</text>
+  <text x="115" y="602" class="c">Zero secrets in appsettings/env! Auto-rotates short tokens</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">DefaultAzureCredential Local -&gt; Cloud Chain</text>
+  <text x="685" y="538" class="p">Dev Laptop: Uses Env / Azure CLI / VS Code Entra login</text>
+  <text x="685" y="570" class="p">Azure Prod: Automatically switches to ManagedIdentity IMDS</text>
+  <text x="685" y="602" class="c">Same code hits Key Vault, SQL &amp; Storage with ZERO keys!</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 14.5px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14px Consolas,monospace;fill:#38bdf8}.ok{font:700 14.5px 'Segoe UI',Arial,sans-serif;fill:#34d399}.bad{font:700 14.5px 'Segoe UI',Arial,sans-serif;fill:#fb7185}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="52" text-anchor="middle" class="t">SQL Server Joins Comparison &amp; LEFT JOIN WHERE Filter Trap</text>
+
+  <rect x="60" y="90" width="275" height="260" rx="14" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="165" cy="185" r="55" fill="#1e3a8a" fill-opacity="0.5" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="225" cy="185" r="55" fill="#065f46" fill-opacity="0.5" stroke="#34d399" stroke-width="2"/>
+  <text x="195" y="118" text-anchor="middle" class="h">INNER JOIN</text>
+  <text x="195" y="275" text-anchor="middle" class="p">Only matching keys</text>
+  <text x="195" y="302" text-anchor="middle" class="c">Intersection A ∩ B</text>
+
+  <rect x="355" y="90" width="275" height="260" rx="14" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <circle cx="460" cy="185" r="55" fill="#059669" fill-opacity="0.7" stroke="#34d399" stroke-width="2"/>
+  <circle cx="520" cy="185" r="55" fill="#1e293b" fill-opacity="0.4" stroke="#94a3b8" stroke-width="2"/>
+  <text x="490" y="118" text-anchor="middle" class="h">LEFT JOIN</text>
+  <text x="490" y="275" text-anchor="middle" class="p">ALL Left + Right matches</text>
+  <text x="490" y="302" text-anchor="middle" class="ok">NULL if no Right row</text>
+
+  <rect x="650" y="90" width="275" height="260" rx="14" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <circle cx="755" cy="185" r="55" fill="#4c1d95" fill-opacity="0.7" stroke="#a78bfa" stroke-width="2"/>
+  <circle cx="815" cy="185" r="55" fill="#4c1d95" fill-opacity="0.7" stroke="#a78bfa" stroke-width="2"/>
+  <text x="785" y="118" text-anchor="middle" class="h">FULL OUTER</text>
+  <text x="785" y="275" text-anchor="middle" class="p">ALL from both tables</text>
+  <text x="785" y="302" text-anchor="middle" class="c">Fills NULL on either miss</text>
+
+  <rect x="945" y="90" width="275" height="260" rx="14" fill="#111936" stroke="#fbbf24" stroke-width="2"/>
+  <text x="1082" y="118" text-anchor="middle" class="h">CROSS / SELF</text>
+  <text x="1082" y="175" text-anchor="middle" class="c">CROSS: A x B rows</text>
+  <text x="1082" y="215" text-anchor="middle" class="c">SELF: Emp e JOIN Emp m</text>
+  <text x="1082" y="275" text-anchor="middle" class="p">Employee -&gt; Manager tree</text>
+  <text x="1082" y="302" text-anchor="middle" class="p">or all combinations</text>
+
+  <rect x="60" y="385" width="1160" height="285" rx="16" fill="#0f172a" stroke="#fb7185" stroke-width="2"/>
+  <text x="95" y="428" class="h">Most Common SQL Interview Trap: Putting Right-Table Filter in WHERE vs ON</text>
+  <rect x="95" y="455" width="520" height="180" rx="12" fill="#2a1521" stroke="#fb7185"/>
+  <text x="115" y="490" class="bad">WRONG (Converts LEFT JOIN to INNER!):</text>
+  <text x="115" y="528" class="c">FROM Customers c LEFT JOIN Orders o</text>
+  <text x="115" y="558" class="c">  ON o.CustomerId = c.CustomerId</text>
+  <text x="115" y="588" class="c">WHERE o.Status = 'Completed'; -- Drops NULLs!</text>
+
+  <rect x="655" y="455" width="530" height="180" rx="12" fill="#0d2b2b" stroke="#34d399"/>
+  <text x="675" y="490" class="ok">RIGHT (Preserves 0-Order Customers Safely):</text>
+  <text x="675" y="528" class="c">FROM Customers c LEFT JOIN Orders o</text>
+  <text x="675" y="558" class="c">  ON o.CustomerId = c.CustomerId</text>
+  <text x="675" y="588" class="c"> AND o.Status = 'Completed';  -- In ON clause!</text>
+</svg>

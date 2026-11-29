@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">10. CloudWatch Insights, OpenTelemetry (ADOT) &amp; AWS FinOps</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">CloudWatch Logs Insights, EMF &amp; Alarms</text>
+  <text x="85" y="176" class="ok">Structured JSON Logs + CloudWatch Logs Insights query in seconds!</text>
+  <text x="85" y="212" class="c">EMF (Embedded Metric Format): Log JSON -&gt; Zero-HTTP Metrics (cheaper!)</text>
+  <text x="85" y="248" class="w">Cost Trap: Default CloudWatch Log Retention = NEVER EXPIRE! Set 30-90d</text>
+  <text x="85" y="284" class="p">Use S3 Standard-IA / Glacier export for long-term compliance archives</text>
+  <text x="85" y="320" class="ok">Configure Composite Alarms + CloudTrail multi-region audit trail ON</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="675" y="138" class="h">Distributed Tracing: AWS X-Ray &amp; ADOT (OpenTelemetry)</text>
+  <text x="675" y="176" class="ok">ADOT = Vendor-neutral OpenTelemetry Collector exporting to X-Ray/AMP</text>
+  <text x="675" y="212" class="c">Propagate traceId across API GW -&gt; Lambda -&gt; SQS -&gt; RDS Service Map</text>
+  <text x="675" y="248" class="p">Subsegments spotlight cold starts, DynamoDB throttling &amp; slow SQL</text>
+  <text x="675" y="284" class="w">Don't put high-cardinality orderId/userId in Metric Dimensions!</text>
+  <text x="675" y="320" class="p">Use Infrequent Access Log Class (-50% ingest cost) for bulk debug logs</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="85" y="440" class="h">AWS FinOps &amp; Well-Architected Cost Optimization Playbook</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="115" y="504" class="ok">5 Immediate AWS Bill Reducers</text>
+  <text x="115" y="538" class="p">1. Deploy Gateway Endpoints for S3/DDB (cut NAT GW $.045/GB fee!)</text>
+  <text x="115" y="570" class="p">2. Migrate EC2/RDS/Lambda/Fargate to Graviton ARM64 (~20-40% off!)</text>
+  <text x="115" y="602" class="p">3. Delete unattached gp2/gp3 EBS volumes, old snapshots &amp; idle EIPs</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">Savings Plans, Spot &amp; Governance Alerts</text>
+  <text x="685" y="538" class="c">Compute Savings Plan covers EC2 + Fargate + Lambda dynamically</text>
+  <text x="685" y="570" class="p">EC2 Spot + Karpenter for stateless fault-tolerant batch/EKS pods</text>
+  <text x="685" y="602" class="c">AWS Budgets + Cost Anomaly Detection slack alerts + Required Tags</text>
+</svg>

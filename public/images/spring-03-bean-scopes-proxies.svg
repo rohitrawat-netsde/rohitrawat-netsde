@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">03. Bean Scopes (Singleton vs Prototype) &amp; Scoped Proxy Trap</text>
+
+  <rect x="60" y="100" width="560" height="260" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Spring Bean Scopes Matrix</text>
+  <text x="85" y="176" class="ok">1. singleton (Default): 1 instance PER IoC Container (NOT JVM-wide!)</text>
+  <text x="85" y="210" class="c">2. prototype: Brand new instance on every getBean() / injection point</text>
+  <text x="85" y="246" class="p">3. Web Scopes: request (1/HTTP req), session (1/User), application</text>
+  <text x="85" y="282" class="w">Singleton Thread Safety: Stateless = safe; mutable field = RACE BUG!</text>
+  <text x="85" y="318" class="w">Prototype Cleanup: Spring does NOT invoke @PreDestroy on prototype beans!</text>
+
+  <rect x="650" y="100" width="570" height="260" rx="14" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="675" y="138" class="h">The Classic Singleton -&gt; Prototype Injection Bug</text>
+  <text x="675" y="176" class="w">Singleton Service injects Prototype TaskBean via constructor ONCE at boot!</text>
+  <text x="675" y="212" class="p">Result: Every HTTP call reuses the SAME stale TaskBean forever!</text>
+  <text x="675" y="248" class="c">Why? Dependency resolution happens once when Singleton is constructed.</text>
+  <text x="675" y="284" class="ok">Fix 1: Inject ObjectProvider&lt;TaskBean&gt; -&gt; call provider.getObject()</text>
+  <text x="675" y="318" class="ok">Fix 2: @Scope(value="prototype", proxyMode=TARGET_CLASS) CGLIB Proxy</text>
+
+  <rect x="60" y="390" width="1160" height="280" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="430" class="h">How Scoped Proxy &amp; ObjectProvider Solve Scope Mismatch</text>
+  <rect x="90" y="458" width="530" height="180" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="115" y="494" class="ok">Cleanest: ObjectProvider&lt;T&gt; (No CGLIB Magic)</text>
+  <text x="115" y="530" class="c">private final ObjectProvider&lt;JobContext&gt; ctxProvider;</text>
+  <text x="115" y="564" class="c">void run() { var ctx = ctxProvider.getObject(); }</text>
+  <text x="115" y="598" class="p">Zero proxy overhead, explicit fresh instance per call</text>
+
+  <rect x="655" y="458" width="535" height="180" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="680" y="494" class="ok">Web Request Scope: ScopedProxyMode.TARGET_CLASS</text>
+  <text x="680" y="530" class="p">Singleton Controller holds a proxy stub, NOT real bean</text>
+  <text x="680" y="564" class="p">On each call, proxy fetches current HTTP request's bean</text>
+  <text x="680" y="598" class="c">@Lookup method injection also overrides via CGLIB</text>
+</svg>

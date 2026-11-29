@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Express Authentication: Sessions vs JWT Cookies, Refresh &amp; RBAC</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Stateful Session (Redis) vs Stateless JWT Access</text>
+  <text x="95" y="176" class="p">express-session + connect-redis: Stores tiny signed SessionID cookie;</text>
+  <text x="95" y="210" class="ok">Instant server logout + session revocation! Zero large token overhead.</text>
+  <text x="95" y="252" class="c">JWT Dual-Token: Short Access Token (10-15m) + HttpOnly Refresh Token</text>
+  <text x="95" y="286" class="p">- Scales cleanly across microservices without hitting Auth DB on every read.</text>
+  <text x="95" y="328" class="w">Reuse Detection: Rotate refresh tokens in DB; revoke family if replayed!</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Authentication vs Authorization (RBAC Middleware)</text>
+  <text x="695" y="176" class="c">Step 1: requireAuth(req, res, next) -&gt; 401 Unauthorized (Who are you?)</text>
+  <text x="695" y="214" class="ok">Step 2: requireRoles('Admin', 'Editor') -&gt; 403 Forbidden (Allowed?)</text>
+  <text x="695" y="254" class="p">Step 3: Ownership / IDOR Check inside service:</text>
+  <text x="695" y="288" class="w">WHERE order_id = $1 AND owner_id = req.user.id (Blocks IDOR hacks!)</text>
+  <text x="695" y="330" class="c">Store authenticated claims cleanly on req.user / res.locals.user.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Production Auth Checklist (Algorithm Pinning &amp; Cookie Clear Rules)</text>
+  <text x="95" y="504" class="w">JWT Verify Fix: Always pass explicit 'algorithms: ["HS256"]' to jwt.verify() to block 'alg: none' bypasses!</text>
+  <text x="95" y="544" class="ok">Clear Cookie Trap: res.clearCookie('rt') MUST pass identical path/domain/httpOnly/sameSite attributes as setCookie!</text>
+  <text x="95" y="584" class="p">For OAuth2 / Google Login, use Passport.js or Arctic PKCE flow with state CSRF validation cleanly.</text>
+  <text x="95" y="624" class="c">TypeScript Module Augmentation: Declare global Express.Request.user property cleanly in src/types/express.d.ts.</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">C# Compilation &amp; .NET CLR Runtime Execution Pipeline</text>
+  <rect x="60" y="130" width="250" height="175" rx="14" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="185" y="172" text-anchor="middle" class="h">1. C# Source</text>
+  <text x="185" y="206" text-anchor="middle" class="c">Program.cs</text>
+  <text x="185" y="240" text-anchor="middle" class="p">Top-level statements</text>
+  <text x="185" y="268" text-anchor="middle" class="p">Strongly typed code</text>
+  <line x1="310" y1="217" x2="365" y2="217" stroke="#38bdf8" stroke-width="3"/>
+  <rect x="365" y="130" width="265" height="175" rx="14" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="497" y="172" text-anchor="middle" class="h">2. Roslyn Compiler</text>
+  <text x="497" y="206" text-anchor="middle" class="c">dotnet build</text>
+  <text x="497" y="240" text-anchor="middle" class="p">Emits IL / MSIL +</text>
+  <text x="497" y="268" text-anchor="middle" class="p">Metadata inside .dll</text>
+  <line x1="630" y1="217" x2="685" y2="217" stroke="#a78bfa" stroke-width="3"/>
+  <rect x="685" y="130" width="265" height="175" rx="14" fill="#111936" stroke="#fbbf24" stroke-width="2"/>
+  <text x="817" y="172" text-anchor="middle" class="h">3. .NET CLR + JIT</text>
+  <text x="817" y="206" text-anchor="middle" class="c">Just-In-Time</text>
+  <text x="817" y="240" text-anchor="middle" class="p">Compiles IL -&gt; Native</text>
+  <text x="817" y="268" text-anchor="middle" class="p">x64/ARM CPU instructions</text>
+  <line x1="950" y1="217" x2="995" y2="217" stroke="#34d399" stroke-width="3"/>
+  <rect x="995" y="130" width="225" height="175" rx="14" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="1107" y="172" text-anchor="middle" class="h">4. OS / CPU</text>
+  <text x="1107" y="206" text-anchor="middle" class="ok">Machine Code</text>
+  <text x="1107" y="240" text-anchor="middle" class="p">Fast native exec</text>
+  <text x="1107" y="268" text-anchor="middle" class="p">Tiered PGO opt</text>
+
+  <rect x="60" y="365" width="1160" height="290" rx="16" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
+  <text x="95" y="408" class="h">CLR Core Services Running Under the Hood</text>
+  <text x="95" y="452" class="c">- Memory Management &amp; Garbage Collector (Gen 0 / Gen 1 / Gen 2)</text>
+  <text x="95" y="492" class="c">- Common Type System (CTS) &amp; Type Safety Verification</text>
+  <text x="95" y="532" class="c">- Structured Exception Handling &amp; ThreadPool Scheduling</text>
+  <text x="95" y="572" class="c">- Assembly Loading &amp; Native AOT / ReadyToRun Ahead-of-Time Option</text>
+  <text x="95" y="616" class="ok">Compile Once (IL) -&gt; Run Anywhere on Windows, Linux &amp; macOS via .NET Runtime!</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">C# Generic Collections: Big-O Speed &amp; Use-Case Map</text>
+  <rect x="60" y="100" width="560" height="170" rx="14" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="90" y="138" class="h">List&lt;T&gt; (Dynamic Contiguous Array)</text>
+  <text x="90" y="176" class="c">Index [i]: O(1) | Add(): Amortized O(1) | Find(): O(n)</text>
+  <text x="90" y="210" class="p">Use for ordered sequences; expose IReadOnlyList&lt;T&gt; in APIs</text>
+
+  <rect x="660" y="100" width="560" height="170" rx="14" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="690" y="138" class="h">Dictionary&lt;TKey, TValue&gt; (Hash Table)</text>
+  <text x="690" y="176" class="c">Lookup / Insert: Avg O(1) | dict.TryGetValue(k, out v)</text>
+  <text x="690" y="210" class="ok">Never use dict[k] directly on untrusted keys — throws KeyNotFound</text>
+
+  <rect x="60" y="300" width="560" height="170" rx="14" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="90" y="338" class="h">HashSet&lt;T&gt; (Unique Unordered Set)</text>
+  <text x="90" y="376" class="c">Add / Contains: Avg O(1) | UnionWith / IntersectWith</text>
+  <text x="90" y="410" class="ok">Ideal for deduplication &amp; StringComparer.OrdinalIgnoreCase</text>
+
+  <rect x="660" y="300" width="560" height="170" rx="14" fill="#111936" stroke="#fbbf24" stroke-width="2"/>
+  <text x="690" y="338" class="h">Queue&lt;T&gt; (FIFO) vs Stack&lt;T&gt; (LIFO)</text>
+  <text x="690" y="376" class="c">Queue: Enqueue / Dequeue O(1)  |  Stack: Push / Pop O(1)</text>
+  <text x="690" y="410" class="p">Queue for background job workers; Stack for undo/bracket match</text>
+
+  <rect x="60" y="500" width="1160" height="170" rx="16" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
+  <text x="95" y="542" class="h">Production Best Practice: Avoid Legacy ArrayList / Hashtable (Use Generics)</text>
+  <text x="95" y="582" class="w">ArrayList boxes ints into objects; List&lt;int&gt; gives compile-time safety + zero boxing!</text>
+  <text x="95" y="618" class="p">For multi-threaded updates, use ConcurrentDictionary or ImmutableList&lt;T&gt; cleanly.</text>
+</svg>

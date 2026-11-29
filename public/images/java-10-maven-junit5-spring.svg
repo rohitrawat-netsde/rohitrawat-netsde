@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">10. Build (Maven/Gradle), JUnit 5 Testing &amp; Modern Spring Boot</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Maven Lifecycle &amp; Gradle Wrapper</text>
+  <text x="85" y="176" class="c">validate -&gt; compile -&gt; test -&gt; package -&gt; verify -&gt; install</text>
+  <text x="85" y="212" class="ok">Maven BOM (&lt;dependencyManagement&gt;) aligns transitive versions</text>
+  <text x="85" y="248" class="p">Gradle: incremental build cache + faster multi-module builds</text>
+  <text x="85" y="284" class="w">Always commit ./mvnw or ./gradlew wrapper for reproducible CI!</text>
+  <text x="85" y="320" class="p">Multi-stage Docker builds + jlink / Spring Boot layered JARs</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="675" y="138" class="h">JUnit 5 + Mockito + Testcontainers Strategy</text>
+  <text x="675" y="176" class="ok">Unit: @ExtendWith(MockitoExtension.class) + constructor injection</text>
+  <text x="675" y="212" class="c">@ParameterizedTest + @CsvSource / @MethodSource edge cases</text>
+  <text x="675" y="248" class="p">Slice: @WebMvcTest (fast controller) / @DataJpaTest (repo SQL)</text>
+  <text x="675" y="284" class="ok">Integration: Testcontainers runs real Postgres/Kafka, NOT H2!</text>
+  <text x="675" y="320" class="w">Avoid @SpringBootTest on every unit test (keeps CI blazing fast)</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="85" y="440" class="h">Production Spring Boot Architecture, Security &amp; AOT / GraalVM</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="115" y="504" class="c">Constructor DI + Bean Validation (@Valid) + ProblemDetail</text>
+  <text x="115" y="538" class="p">@RestControllerAdvice returns RFC 9457 ProblemDetail JSON</text>
+  <text x="115" y="570" class="p">Spring Security FilterChain: Stateless JWT / OAuth2 Resource Server</text>
+  <text x="115" y="602" class="ok">Never log secrets; expose /actuator/health probes + Micrometer</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">Startup &amp; Cloud Efficiency (Java 21-25 Era)</text>
+  <text x="685" y="538" class="p">1. AppCDS / Project Leyden AOT cache cuts warm boot time</text>
+  <text x="685" y="570" class="p">2. GraalVM Native Image: &lt;100ms startup (no dynamic reflection)</text>
+  <text x="685" y="602" class="c">3. Standard HotSpot + Virtual Threads wins peak throughput!</text>
+</svg>

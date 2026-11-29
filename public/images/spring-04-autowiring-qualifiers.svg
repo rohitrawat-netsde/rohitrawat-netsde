@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">04. Autowiring, @Configuration CGLIB Proxies &amp; Circular Deps</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Stereotypes &amp; Resolving Ambiguity (byType -&gt; byName)</text>
+  <text x="85" y="176" class="p">@Component -&gt; @Service, @Repository (adds SQL exception translation!)</text>
+  <text x="85" y="212" class="w">2+ beans implement PaymentGateway? NoUniqueBeanDefinitionException!</text>
+  <text x="85" y="248" class="ok">Fix A: @Primary on default implementation</text>
+  <text x="85" y="284" class="ok">Fix B: @Qualifier("stripe") on specific injection parameter</text>
+  <text x="85" y="320" class="c">Inject ALL strategies cleanly: Map&lt;String, Gateway&gt; / List&lt;Gateway&gt;</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="675" y="138" class="h">@Configuration Full Mode vs Lite Mode (@Component)</text>
+  <text x="675" y="176" class="ok">@Configuration (proxyBeanMethods = true): Wraps class in CGLIB!</text>
+  <text x="675" y="212" class="c">Calling repo() inside service() intercepts and returns SAME Singleton!</text>
+  <text x="675" y="248" class="w">@Component / proxyBeanMethods=false (Lite Mode): Direct method call</text>
+  <text x="675" y="284" class="w">creates a NEW raw object bypasses Spring container cache!</text>
+  <text x="675" y="320" class="p">Set proxyBeanMethods=false when @Bean methods don't inter-call (faster boot)</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="85" y="440" class="h">Circular Dependencies (A &lt;--&gt; B) &amp; Spring 3-Level Cache</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="115" y="504" class="w">Spring Boot 2.6+ Disables Circular Deps by Default!</text>
+  <text x="115" y="538" class="p">Constructor Cycle (A(B) &amp; B(A)): BeanCurrentlyInCreationException</text>
+  <text x="115" y="570" class="p">3-Level Cache (singletonFactories ObjectFactory) only solves</text>
+  <text x="115" y="602" class="p">setter/field cycles (early raw/AOP proxy exposure)</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">Right Fixes (Don't Enable allow-circular-references!)</text>
+  <text x="685" y="538" class="p">1. BEST: Extract shared dependency into Service C or use Events</text>
+  <text x="685" y="570" class="c">2. Break cycle cleanly with @Lazy on one constructor param</text>
+  <text x="685" y="602" class="p">3. Avoid hiding bad architecture behind setter injection</text>
+</svg>

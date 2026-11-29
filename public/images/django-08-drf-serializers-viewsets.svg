@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Django REST Framework (DRF): Serializers, ViewSets &amp; Auth</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Serializers, ModelSerializer &amp; N+1 Trap</text>
+  <text x="95" y="176" class="c">is_valid(raise_exception=True) -&gt; validate_&lt;field&gt;() -&gt; validate() -&gt; save()</text>
+  <text x="95" y="212" class="ok">Use write_only=True on passwords &amp; read_only_fields on audit/id columns!</text>
+  <text x="95" y="250" class="w">DRF Perf Trap: Nested SerializerMethodField often triggers hidden N+1 SQL!</text>
+  <text x="95" y="286" class="p">Fix: Optimize ViewSet get_queryset() with select_related / prefetch_related.</text>
+  <text x="95" y="328" class="c">Split WriteInputSerializer vs ReadOutputSerializer for clean nested payloads.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. APIView vs GenericAPIView vs ModelViewSet</text>
+  <text x="695" y="176" class="p">- APIView: Maximum flexibility for custom non-CRUD workflows/webhooks</text>
+  <text x="695" y="212" class="ok">- ModelViewSet + DefaultRouter: Instant list/create/retrieve/patch/delete!</text>
+  <text x="695" y="250" class="c">- @action(detail=True, methods=['post']) adds custom endpoints cleanly</text>
+  <text x="695" y="288" class="p">- Dynamic serializer per action via get_serializer_class() override.</text>
+  <text x="695" y="328" class="w">Pagination: Always set CursorPagination / PageNumberPagination globally!</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. DRF Permissions (has_object_permission Trap), Throttling &amp; JWT</text>
+  <text x="95" y="504" class="w">Permission Trap: has_object_permission() ONLY executes inside get_object(), NOT on list views or custom get()!</text>
+  <text x="95" y="544" class="ok">Fix: Filter list queries inside get_queryset() AND invoke check_object_permissions(req, obj) explicitly!</text>
+  <text x="95" y="584" class="c">JWT + Schema: Pair 'djangorestframework-simplejwt' (access + rotated refresh) with 'drf-spectacular' OpenAPI 3!</text>
+  <text x="95" y="624" class="p">Protect APIs globally via AnonRateThrottle / UserRateThrottle backed by Redis Cache (and custom exception_handler).</text>
+</svg>

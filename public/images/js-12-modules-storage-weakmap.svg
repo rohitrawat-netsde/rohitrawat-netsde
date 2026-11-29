@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>
+    .t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}
+    .p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}
+    .ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}
+  </style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">ES6 Modules, Map/WeakMap, Error Handling &amp; Web Storage</text>
+
+  <rect x="60" y="95" width="560" height="275" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">ES Modules (ESM) vs CommonJS (CJS)</text>
+  <text x="95" y="178" class="ok">ESM: import/export (Static, Async, Tree-Shakable by Vite)</text>
+  <text x="95" y="212" class="c">Named: export function sum() | import { sum } from './math'</text>
+  <text x="95" y="246" class="c">Default: export default App   | import App from './App'</text>
+  <text x="95" y="286" class="w">CJS: require()/module.exports (Sync dynamic load in Node)</text>
+  <text x="95" y="322" class="p">Dynamic import('./Chart') splits heavy chunks on demand</text>
+
+  <rect x="660" y="95" width="560" height="275" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="695" y="135" class="h">Map vs WeakMap &amp; Set vs WeakSet (Memory / GC)</text>
+  <text x="695" y="178" class="c">Map: Any key type, ordered, iterable (.size), strong refs</text>
+  <text x="695" y="216" class="ok">WeakMap: Object keys ONLY — weak ref lets GC free memory!</text>
+  <text x="695" y="254" class="p">No .size or iteration on WeakMap/WeakSet (GC safety)</text>
+  <text x="695" y="294" class="c">Set: Unique values -&gt; [...new Set(arr)] deduplicates in O(n)</text>
+
+  <rect x="60" y="400" width="560" height="270" rx="16" fill="#111936" stroke="#fbbf24" stroke-width="2"/>
+  <text x="95" y="440" class="h">Error Handling: try / catch / finally &amp; Custom Errors</text>
+  <text x="95" y="484" class="c">class ApiError extends Error { constructor(msg, status) ... }</text>
+  <text x="95" y="520" class="p">try { await run(); } catch (err) { log(err); }</text>
+  <text x="95" y="556" class="p">finally { cleanup(); } // ALWAYS executes even after return!</text>
+  <text x="95" y="600" class="ok">Note: try/catch catches async await errors, not detached timers</text>
+
+  <rect x="660" y="400" width="560" height="270" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="440" class="h">Browser Storage: localStorage vs sessionStorage vs Cookies</text>
+  <text x="695" y="484" class="c">localStorage: ~5MB, persists after browser close, JS-readable</text>
+  <text x="695" y="520" class="c">sessionStorage: ~5MB, scoped to single browser tab lifetime</text>
+  <text x="695" y="556" class="ok">Cookies (HttpOnly; Secure; SameSite): ~4KB, auto-sent in HTTP</text>
+  <text x="695" y="600" class="w">Never store sensitive JWTs in localStorage if XSS risk exists</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">C# Delegates: Func&lt;&gt;, Action&lt;&gt;, Predicate&lt;&gt; &amp; Events</text>
+  <rect x="60" y="95" width="365" height="260" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="90" y="135" class="h">Action&lt;T1, T2&gt;</text>
+  <text x="90" y="178" class="c">Returns: void</text>
+  <text x="90" y="216" class="c">Action&lt;string&gt; log =</text>
+  <text x="90" y="248" class="c">  m =&gt; Console.WriteLine(m);</text>
+  <text x="90" y="298" class="p">0 to 16 input args, no return</text>
+
+  <rect x="455" y="95" width="380" height="260" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="485" y="135" class="h">Func&lt;TIn, TOut&gt;</text>
+  <text x="485" y="178" class="ok">Last type arg = Return Type</text>
+  <text x="485" y="216" class="c">Func&lt;decimal, decimal&gt;</text>
+  <text x="485" y="248" class="c">  addTax = p =&gt; p * 1.18m;</text>
+  <text x="485" y="298" class="p">Powers LINQ Where &amp; Select</text>
+
+  <rect x="865" y="95" width="355" height="260" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="895" y="135" class="h">Predicate&lt;T&gt;</text>
+  <text x="895" y="178" class="c">Always returns: bool</text>
+  <text x="895" y="216" class="c">Predicate&lt;int&gt; isEven =</text>
+  <text x="895" y="248" class="c">  n =&gt; n % 2 == 0;</text>
+  <text x="895" y="298" class="p">Used by Array.FindAll/List</text>
+
+  <rect x="60" y="390" width="1160" height="280" rx="16" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+  <text x="95" y="432" class="h">Raw Multicast Delegate vs Encapsulated 'event' Keyword (Observer Pattern)</text>
+  <text x="95" y="476" class="c">public event EventHandler&lt;OrderArgs&gt;? OrderPlaced; // Safe Publisher Contract</text>
+  <text x="95" y="516" class="ok">- Subscribers can ONLY attach (+=) or detach (-=) handlers safely</text>
+  <text x="95" y="556" class="w">- Prevents external callers from doing `OrderPlaced = null;` or calling Invoke() directly!</text>
+  <text x="95" y="596" class="p">- Remember to unsubscribe (-=) on long-lived publishers to avoid listener memory leaks</text>
+</svg>

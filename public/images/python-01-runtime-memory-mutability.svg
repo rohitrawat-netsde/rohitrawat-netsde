@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Python Runtime: Bytecode PVM, Variables, Mutability &amp; Memory GC</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Source -&gt; .pyc Bytecode -&gt; PVM Execution</text>
+  <text x="95" y="176" class="c">.py Source -&gt; Parser/AST -&gt; Compiler -&gt; __pycache__/*.pyc</text>
+  <text x="95" y="212" class="p">- Python Virtual Machine (PVM) interprets bytecode step-by-step</text>
+  <text x="95" y="248" class="ok">- CPython Reference Counting: Frees object immediately at refcount == 0</text>
+  <text x="95" y="286" class="c">- Cyclic Garbage Collector (gc module): Breaks reference cycles (A &lt;-&gt; B)</text>
+  <text x="95" y="328" class="w">Everything is an object on Heap; names are just bound labels (pointers)!</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Mutability, 'is' vs '==' &amp; Classic Traps</text>
+  <text x="695" y="176" class="p">Immutable: int, float, str, tuple, frozenset, bytes</text>
+  <text x="695" y="212" class="p">Mutable:   list, dict, set, bytearray, custom objects</text>
+  <text x="695" y="250" class="c">'==' checks Value Equality  |  'is' checks Memory Identity (id(a) == id(b))</text>
+  <text x="695" y="288" class="w">Never use '==' for None; use 'if x is None:' (and avoid 'is' for big ints!)</text>
+  <text x="695" y="328" class="ok">Mutable Default Arg Trap: def add(x, arr=[]): shares 1 list across calls!</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Shallow Copy vs Deep Copy &amp; Late-Binding Closure Trap</text>
+  <text x="95" y="504" class="c">copy.copy(nested_list): Outer list copied, INNER dicts/lists STILL shared!  |  copy.deepcopy(): Clones full tree cleanly.</text>
+  <text x="95" y="544" class="w">Pass-by-Object-Reference: Rebinding local parameter doesn't alter caller; calling list.append() DOES mutate caller!</text>
+  <text x="95" y="584" class="ok">Loop Closure Trap: [lambda: i for i in range(3)] returns [2, 2, 2]! Fix: [lambda i=i: i for i in range(3)] -&gt; [0, 1, 2]</text>
+  <text x="95" y="624" class="p">Use 'def f(items=None): items = [] if items is None else items' on every function taking collections.</text>
+</svg>

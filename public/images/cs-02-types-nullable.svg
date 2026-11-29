@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">C# Data Types, var vs dynamic, TryParse &amp; Null-Safety</text>
+  <rect x="60" y="95" width="560" height="275" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">Numeric Precision: decimal vs double</text>
+  <text x="95" y="178" class="c">decimal price = 0.1m + 0.2m; // 0.3m (Exact Base-10)</text>
+  <text x="95" y="216" class="w">double  val   = 0.1  + 0.2;  // 0.30000000000000004!</text>
+  <text x="95" y="262" class="ok">Rule: Money/Tax/Banking = decimal (128-bit); Physics = double</text>
+  <text x="95" y="302" class="p">Explicit cast (int)9.8 truncates; Convert.ToInt32(9.8) rounds to 10</text>
+
+  <rect x="660" y="95" width="560" height="275" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="695" y="135" class="h">var vs dynamic (Static vs Runtime Binding)</text>
+  <text x="695" y="178" class="c">var count = 5;    // Compiler locks type = System.Int32</text>
+  <text x="695" y="216" class="p">Full IntelliSense &amp; compile-time error checks preserved</text>
+  <text x="695" y="262" class="w">dynamic payload = obj; // Skips compile checks until runtime!</text>
+  <text x="695" y="302" class="p">Typo in dynamic property throws RuntimeBinderException at runtime</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="442" class="h">Safe Parsing (TryParse) &amp; Null-Safety Operators (?, ?., ??, ??=)</text>
+  <text x="95" y="486" class="c">int.TryParse(rawInput, out int age)  --&gt; Safe bool check (zero exception crash)</text>
+  <text x="95" y="526" class="c">string display = user?.Name?.Trim() ?? "Guest"; // Null-conditional + fallback</text>
+  <text x="95" y="566" class="c">list ??= new List&lt;string&gt;();         // Assign only if list is currently null</text>
+  <text x="95" y="612" class="ok">Enable &lt;Nullable&gt;enable&lt;/Nullable&gt; so compiler flags possible NullReferenceException risks early</text>
+</svg>

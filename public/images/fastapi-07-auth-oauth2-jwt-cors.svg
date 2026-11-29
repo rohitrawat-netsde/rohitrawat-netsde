@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">FastAPI Security: OAuth2, JWT Scopes, Argon2id &amp; CORSMiddleware</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. OAuth2PasswordBearer, JWT &amp; Password Hashing</text>
+  <text x="95" y="176" class="c">oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/token")</text>
+  <text x="95" y="212" class="p">- Extracts Bearer JWT + auto-enables Swagger UI Authorize padlock!</text>
+  <text x="95" y="250" class="ok">Passlib / pwdlib[argon2]: Memory-hard salted hashing (never plain SHA-256!)</text>
+  <text x="95" y="288" class="w">Pin algorithm in jwt.decode(..., algorithms=["HS256"]) to block 'alg: none'.</text>
+  <text x="95" y="328" class="c">Dual Tokens: 15m Access JWT + HttpOnly Secure Refresh Cookie rotation.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Fine-Grained Permission Dependencies &amp; SecurityScopes</text>
+  <text x="695" y="176" class="c">Depends(get_current_user) -&gt; HTTP 401 WWW-Authenticate: Bearer</text>
+  <text x="695" y="214" class="ok">Security(check_user, scopes=["orders:write"]) -&gt; HTTP 403 Forbidden!</text>
+  <text x="695" y="252" class="p">- Use Security() instead of Depends() when declaring OAuth2 permission scopes.</text>
+  <text x="695" y="292" class="w">API Keys / Webhooks: Check signatures using hmac.compare_digest() cleanly!</text>
+  <text x="695" y="330" class="p">IDOR Defense: Always scope DB queries by current_user.id ownership check.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#f87171" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. FastAPI CORSMiddleware Trap &amp; Outer Middleware Ordering</text>
+  <text x="95" y="504" class="w">CORSMiddleware Trap: Adding custom middleware AFTER CORSMiddleware OR setting allow_origins=["*"] + allow_credentials=True!</text>
+  <text x="95" y="544" class="ok">Fix A: Specify explicit allow_origins=["https://app.example.com"] when allow_credentials=True.</text>
+  <text x="95" y="584" class="c">Fix B: Register CORSMiddleware LAST (outermost in Starlette ASGI stack) so error responses STILL get CORS headers!</text>
+  <text x="95" y="624" class="p">OAuth2 spec sends login credentials as application/x-www-form-urlencoded (OAuth2PasswordRequestForm), NOT JSON.</text>
+</svg>

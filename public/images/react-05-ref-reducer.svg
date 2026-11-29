@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">useRef (Mutable Box + DOM), forwardRef / React 19 Ref &amp; useReducer</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. useState vs useRef (Re-Render Behavior)</text>
+  <text x="95" y="178" class="c">useState(val): Updates trigger FULL re-render + UI sync</text>
+  <text x="95" y="216" class="ok">useRef(val): { current: val } survives renders WITHOUT re-rendering!</text>
+  <text x="95" y="260" class="p">Use Cases for useRef:</text>
+  <text x="95" y="294" class="p">- DOM Imperative access (inputRef.current?.focus(), scrollIntoView)</text>
+  <text x="95" y="326" class="p">- Storing timerId, WebSocket, previous value without re-rendering</text>
+  <text x="95" y="362" class="w">Warning: Never read/write ref.current inside render JSX body!</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Passing Refs &amp; Accessibility useId</text>
+  <text x="695" y="178" class="p">React 18: Needed forwardRef((props, ref) =&gt; ...) + useImperativeHandle</text>
+  <text x="695" y="216" class="ok">React 19: ref is now a standard prop on function components directly!</text>
+  <text x="695" y="262" class="c">const emailId = useId();</text>
+  <text x="695" y="296" class="p">Generates collision-free SSR+Client IDs (&lt;label htmlFor={emailId}&gt;)</text>
+  <text x="695" y="340" class="w">Never use useId() for list iteration keys — only ARIA/label IDs!</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. useReducer: Predictable State Machine for Interdependent Fields</text>
+  <text x="95" y="504" class="c">(state, action) =&gt; newState   |   dispatch({ type: 'SUBMIT_SUCCESS', payload })</text>
+  <text x="95" y="544" class="p">- When 3+ boolean/data states update together (loading + error + data + retryCount), useReducer prevents</text>
+  <text x="95" y="578" class="p">  impossible UI states like loading=true &amp;&amp; error="Failed" happening simultaneously.</text>
+  <text x="95" y="622" class="ok">- Bonus: dispatch reference is ALWAYS stable (no useCallback needed when passing dispatch to children!)</text>
+</svg>

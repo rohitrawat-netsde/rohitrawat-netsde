@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">ASP.NET MVC 4 / MVC 5 (.NET 4.6-4.8): Filters, Routing &amp; State</text>
+
+  <rect x="60" y="95" width="1160" height="175" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">MVC 4/5 Filter Execution Pipeline (Order: Auth -&gt; Action -&gt; Result -&gt; Exception)</text>
+  <text x="95" y="178" class="c">Request -&gt; UrlRoutingModule -&gt; 1. IAuthorizationFilter -&gt; ModelBinding -&gt; 2. ActionFilter (Before)</text>
+  <text x="95" y="218" class="c">  -&gt; Controller Action() -&gt; 2b. ActionFilter (After) -&gt; 3. ResultFilter (Razor View) -&gt; Response</text>
+  <text x="95" y="250" class="w">4. IExceptionFilter / HandleErrorAttribute catches unhandled exceptions across actions &amp; filters</text>
+
+  <rect x="60" y="300" width="560" height="370" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="340" class="h">Data Passing: ViewData vs ViewBag vs TempData</text>
+  <text x="95" y="384" class="c">ViewData["Title"] -&gt; ViewDataDictionary (Needs casting, 1 req)</text>
+  <text x="95" y="424" class="c">ViewBag.Title     -&gt; dynamic wrapper over ViewData (same store!)</text>
+  <text x="95" y="464" class="ok">TempData["Msg"]   -&gt; Survives ONE RedirectToAction (PRG pattern!)</text>
+  <text x="95" y="504" class="p">- Backed by Session/Cookie; `.Keep()` or `.Peek()` preserves across extra hops</text>
+  <text x="95" y="556" class="ok">Best Practice: Always pass strongly-typed `@model OrderVm` ViewModel to Razor!</text>
+  <text x="95" y="594" class="p">Avoid HTML helpers pitfalls: use `@Html.AntiForgeryToken()` against CSRF</text>
+
+  <rect x="660" y="300" width="560" height="370" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="695" y="340" class="h">MVC 4 / 5 Key Enterprise Features (.NET 4.6-4.8)</text>
+  <text x="695" y="384" class="c">- RouteConfig: MapRoute("{controller}/{action}/{id}") + Attribute Routing (MVC 5)</text>
+  <text x="695" y="424" class="c">- BundleConfig: Bundles &amp; minifies JS/CSS natively</text>
+  <text x="695" y="464" class="c">- Model Validation: [Required], DataAnnotations + ModelState.IsValid</text>
+  <text x="695" y="504" class="c">- Child Actions: @Html.Action() (Replaced by ViewComponents in Core)</text>
+  <text x="695" y="556" class="w">Auth Evolution: MVC 4 SimpleMembership -&gt; MVC 5 OWIN + ASP.NET Identity</text>
+</svg>

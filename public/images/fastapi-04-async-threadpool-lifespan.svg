@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Async vs Sync Endpoints, AnyIO ThreadPool &amp; Lifespan Events</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. How FastAPI Executes 'async def' vs 'def'</text>
+  <text x="95" y="176" class="ok">'async def endpoint():' -&gt; Runs directly on ASGI Main Event Loop!</text>
+  <text x="95" y="212" class="w">Trap: Calling time.sleep() / requests.get() / sync ORM FREEZES ALL users!</text>
+  <text x="95" y="252" class="c">'def endpoint():' -&gt; Runs inside AnyIO ThreadPool (default 40 tokens)!</text>
+  <text x="95" y="288" class="p">- Event loop stays free while sync DB/SDK executes in worker thread.</text>
+  <text x="95" y="328" class="ok">Same rule applies to Depends(): sync dependencies run on AnyIO threads too!</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#fbbf24" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. CPU-Bound Trap &amp; AnyIO Tuning</text>
+  <text x="695" y="176" class="p">If heavy pure-Python CPU runs inside 'def', GIL still slows threads.</text>
+  <text x="695" y="214" class="c">CPU Work Fix: ProcessPoolExecutor or Celery / ARQ async worker queue!</text>
+  <text x="695" y="252" class="ok">Offload inside async route: await asyncio.to_thread(pdf_build, data)</text>
+  <text x="695" y="292" class="w">Note: Under heavy sync traffic, raise AnyIO total_tokens above default 40</text>
+  <text x="695" y="328" class="p">only intentionally while keeping DB connection pool &gt;= thread tokens.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Modern '@asynccontextmanager' Lifespan (Replaces Deprecated on_event)</text>
+  <text x="95" y="504" class="c">@asynccontextmanager async def lifespan(app: FastAPI):  # Init DB/HTTPX/ML -&gt; yield -&gt; Graceful Close!</text>
+  <text x="95" y="544" class="ok">Startup (Before yield): Create single shared httpx.AsyncClient, Redis client &amp; asyncpg Pool onto app.state.</text>
+  <text x="95" y="584" class="p">Shutdown (After yield): Close HTTPX connections &amp; dispose SQLAlchemy async engine cleanly on SIGTERM!</text>
+  <text x="95" y="624" class="w">In pytest, wrap 'with TestClient(app):' so lifespan startup &amp; shutdown actually execute during tests!</text>
+</svg>

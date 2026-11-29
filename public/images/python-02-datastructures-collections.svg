@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Python Data Structures, Comprehensions &amp; Collections Internals</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. List vs Tuple vs Dict vs Set Complexity</text>
+  <text x="95" y="176" class="c">list (Dynamic Array): append O(1) amort; pop(0)/insert(0) is O(n) slow!</text>
+  <text x="95" y="212" class="ok">collections.deque: popleft()/appendleft() is true O(1) doubly-linked blocks!</text>
+  <text x="95" y="248" class="c">dict (3.7+ Ordered Hash Table): Lookup O(1) + preserves insertion order</text>
+  <text x="95" y="284" class="c">set (Hash Table): O(1) 'x in seen' membership (vs O(n) in lists!)</text>
+  <text x="95" y="328" class="p">tuple: Fixed immutable size, smaller RAM, hashable as dict key cleanly.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Comprehensions, Slicing &amp; Structural Matching</text>
+  <text x="695" y="176" class="c">[x * x for x in nums if x &gt; 0]   // Faster C-loop vs manual .append()</text>
+  <text x="695" y="212" class="ok">(x * x for x in nums)           // Generator expr: O(1) lazy memory!</text>
+  <text x="695" y="250" class="p">Slicing arr[::-1] or arr[start:stop:step] creates a shallow copy safely.</text>
+  <text x="695" y="288" class="c">Unpacking: head, *middle, tail = [10, 20, 30, 40]</text>
+  <text x="695" y="328" class="w">dict.get(k, default) / collections.Counter / defaultdict eliminate KeyError!</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Hashability Rule &amp; Python 3.10+ Structural Pattern Matching</text>
+  <text x="95" y="504" class="w">Hashable Contract: Only immutable types (or frozen dataclasses) work as dict keys / set items (list raises TypeError!).</text>
+  <text x="95" y="544" class="ok">match event: case {"type": "click", "pos": (x, y)} if x &gt; 0: -&gt; Cleans complex nested JSON parsing!</text>
+  <text x="95" y="584" class="c">Dictionary Merge (3.9+): merged = defaults | overrides  |  heapq gives O(log n) priority queues.</text>
+  <text x="95" y="624" class="p">Use 'enumerate()' &amp; 'zip(..., strict=True)' (3.10+) instead of manual range(len(arr)) indexing.</text>
+</svg>

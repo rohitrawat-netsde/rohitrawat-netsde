@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.bad{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fb7185}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">C# Bidirectional Conversion: String &lt;-&gt; string[] &amp; char[]</text>
+  <rect x="60" y="95" width="560" height="275" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">String --&gt; string[]  (Delimited Words)</text>
+  <text x="95" y="178" class="c">" C#, , SQL , React ".Split(',',</text>
+  <text x="95" y="210" class="c">  StringSplitOptions.RemoveEmptyEntries |</text>
+  <text x="95" y="242" class="c">  StringSplitOptions.TrimEntries)</text>
+  <text x="95" y="292" class="ok">Output: ["C#", "SQL", "React"] (clean tokens!)</text>
+
+  <rect x="660" y="95" width="560" height="275" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">string[] / int[] --&gt; String</text>
+  <text x="695" y="178" class="c">string.Join(" | ", ["C#", "SQL", "React"])</text>
+  <text x="695" y="216" class="ok">Output: "C# | SQL | React"</text>
+  <text x="695" y="260" class="c">string.Concat("A", "B", 123) -&gt; "AB123"</text>
+  <text x="695" y="298" class="p">Works on any IEnumerable&lt;T&gt; with zero trailing comma</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="442" class="h">String &lt;--&gt; char[] (Character-Level In-Place Editing)</text>
+  <text x="95" y="488" class="c">char[] chars = "DotNet".ToCharArray();  // ['D','o','t','N','e','t']</text>
+  <text x="95" y="528" class="c">Array.Reverse(chars);                   // ['t','e','N','t','o','D']</text>
+  <text x="95" y="568" class="ok">string rev = new string(chars);         // Output: "teNtoD"</text>
+  <text x="95" y="614" class="bad">Common Bug: chars.ToString() returns "System.Char[]", NOT "teNtoD" — always use new string(chars)!</text>
+</svg>

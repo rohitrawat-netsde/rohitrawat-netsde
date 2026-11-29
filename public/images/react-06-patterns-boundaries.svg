@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Custom Hooks, Composition, Compound Components &amp; Error Boundaries</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Custom Hooks: Share Stateful Logic, Not State</text>
+  <text x="95" y="176" class="c">function useDebouncedValue&lt;T&gt;(value: T, delay = 300): T</text>
+  <text x="95" y="214" class="p">- Must start with 'use' so ESLint enforces Rules of Hooks</text>
+  <text x="95" y="248" class="ok">- Two components calling useFetch() get INDEPENDENT state slots!</text>
+  <text x="95" y="286" class="p">- Replaces legacy HOC / Render Props wrapper hell with flat composition</text>
+  <text x="95" y="330" class="w">Always clean up timers/listeners inside the custom hook's useEffect.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Children Composition &amp; Compound Components</text>
+  <text x="695" y="176" class="c">&lt;Modal&gt;&lt;Modal.Header /&gt;&lt;Modal.Body /&gt;&lt;/Modal&gt;</text>
+  <text x="695" y="214" class="p">- Avoids "prop explosion" (showHeader, headerTitle, footerActions...)</text>
+  <text x="695" y="250" class="ok">- Passing {children} from parent naturally shields children from parent</text>
+  <text x="695" y="284" class="p">  re-renders because the children React element reference stays identical!</text>
+  <text x="695" y="330" class="c">Parent Context connects compound sub-components silently.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#f87171" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Error Boundaries: Isolating Crashes Without White Screen of Death</text>
+  <text x="95" y="504" class="c">Class Component: static getDerivedStateFromError(err) + componentDidCatch(err, info)</text>
+  <text x="95" y="544" class="ok">Catches: Render throws, Lifecycle errors, Constructor crashes inside child tree -&gt; shows Fallback UI.</text>
+  <text x="95" y="584" class="w">Does NOT catch: Async callbacks, setTimeout, Event handlers (onClick), or errors inside Boundary itself!</text>
+  <text x="95" y="624" class="p">Production pattern: Wrap route sections independently with 'react-error-boundary' + resetKeys.</text>
+</svg>

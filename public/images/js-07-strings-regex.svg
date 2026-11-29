@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>
+    .t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}
+    .p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}
+    .ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}
+  </style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">JS Strings (Immutable UTF-16) &amp; Essential Manipulation APIs</text>
+  <rect x="60" y="95" width="1160" height="175" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">Index Map: const s = "NextGen"  (Length = 7, Immutable Characters)</text>
+  <text x="95" y="180" class="c">[0:'N']  [1:'e']  [2:'x']  [3:'t']  [4:'G']  [5:'e']  [6:'n']   |   at(-1) ==&gt; 'n'</text>
+  <text x="95" y="225" class="w">s[0] = 'X' silently fails (TypeError in strict mode) — every method returns a NEW string!</text>
+
+  <rect x="60" y="300" width="560" height="370" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="340" class="h">Slicing, Searching &amp; Cleaning Methods</text>
+  <text x="95" y="382" class="c">slice(0, 4) -&gt; "Next"  |  slice(-3) -&gt; "Gen" (negative OK!)</text>
+  <text x="95" y="420" class="c">trim() / trimStart() / padStart(5, '0') -&gt; "00042"</text>
+  <text x="95" y="458" class="c">includes("Gen") / startsWith("Ne") / endsWith("en")</text>
+  <text x="95" y="496" class="c">replaceAll('-', ' ')  vs  replace('-', ' ') (1st match!)</text>
+  <text x="95" y="534" class="c">split(' ') -&gt; Array   |   words.join('-') -&gt; String</text>
+  <text x="95" y="584" class="ok">Use slice() over substring() because slice supports -ve indexes</text>
+
+  <rect x="650" y="300" width="570" height="370" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="685" y="340" class="h">Template Literals, Regex &amp; Case Normalization</text>
+  <text x="685" y="382" class="c">Template: `Hello ${user}, Total: ${qty * price}`</text>
+  <text x="685" y="420" class="c">Regex Test: /^[a-z0-9_]+$/i.test(username)</text>
+  <text x="685" y="458" class="c">matchAll(/\d+/g) -&gt; Extracts all regex capture matches cleanly</text>
+  <text x="685" y="496" class="c">localeCompare() -&gt; Accurate alphabetical sorting with accents</text>
+  <text x="685" y="544" class="w">Watch out: Stateful RegExp with /g advances lastIndex per call</text>
+  <text x="685" y="582" class="ok">Unicode Emojis: [...'A🚀'].length === 2 vs 'A🚀'.length === 3</text>
+</svg>

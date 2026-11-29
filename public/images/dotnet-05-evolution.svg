@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 19px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 14.5px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14px Consolas,monospace;fill:#38bdf8}.ok{font:700 14.5px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 14.5px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="52" text-anchor="middle" class="t">.NET Evolution Timeline: Core 3.1 -&gt; 5 -&gt; 6 -&gt; 8 -&gt; 9 -&gt; 10 -&gt; 11</text>
+
+  <rect x="55" y="95" width="370" height="255" rx="14" fill="#111936" stroke="#94a3b8" stroke-width="2"/>
+  <text x="80" y="132" class="h">.NET Core 3.1 (LTS) &amp; .NET 5 (2020)</text>
+  <text x="80" y="168" class="c">3.1: Generic Host + Startup.cs + Worker Svc</text>
+  <text x="80" y="200" class="c">     System.Text.Json + Blazor Server</text>
+  <text x="80" y="238" class="c">5.0: Rebrand ("Core" dropped) unified BCL</text>
+  <text x="80" y="270" class="c">     C# 9 records, init, top-level stmt</text>
+  <text x="80" y="310" class="w">Still needed Program.cs + Startup.cs split</text>
+
+  <rect x="455" y="95" width="370" height="255" rx="14" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="480" y="132" class="h">.NET 6 (LTS) &amp; .NET 7 (2021-22)</text>
+  <text x="480" y="168" class="ok">6.0: Startup.cs GONE -&gt; WebApplication.CreateBuilder</text>
+  <text x="480" y="200" class="c">     Minimal APIs (app.MapGet), Hot Reload</text>
+  <text x="480" y="232" class="c">     DateOnly / TimeOnly, Global Usings</text>
+  <text x="480" y="270" class="c">7.0: Native AOT start, Output Caching,</text>
+  <text x="480" y="302" class="c">     Built-in Rate Limiting middleware</text>
+
+  <rect x="855" y="95" width="370" height="255" rx="14" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="880" y="132" class="ok">.NET 8 (LTS) — Production Benchmark</text>
+  <text x="880" y="168" class="ok">IExceptionHandler + Keyed DI Services</text>
+  <text x="880" y="200" class="c">FrozenDictionary, SearchValues&lt;T&gt;, Dynamic PGO</text>
+  <text x="880" y="232" class="c">Blazor Full-Stack SSR + Stream Rendering</text>
+  <text x="880" y="264" class="c">C# 12 Primary Constructors &amp; [1, 2, 3] spreads</text>
+  <text x="880" y="310" class="ok">3-Year Long Term Support (Even = LTS)</text>
+
+  <rect x="55" y="385" width="570" height="285" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="85" y="425" class="h">.NET 9 (STS) -&gt; .NET 10 (LTS) -&gt; .NET 11 Roadmap</text>
+  <text x="85" y="468" class="c">.NET 9 (2024): HybridCache (L1+L2 Stampede fix), System.Threading.Lock,</text>
+  <text x="85" y="498" class="c">               Built-in Microsoft.AspNetCore.OpenApi (Scalar replaces Swagger)</text>
+  <text x="85" y="538" class="ok">.NET 10 (LTS, Nov 2025): 3-Yr LTS, C# 14 Extension Members/field keyword,</text>
+  <text x="85" y="568" class="ok">               Server-Sent Events (SSE), Validation &amp; JIT/AVX10.2 boosts</text>
+  <text x="85" y="608" class="w">.NET 11 (Nov 2026 STS): Next annual wave focusing on Cloud-Native AOT, AI</text>
+  <text x="85" y="636" class="p">               Microsoft.Extensions.AI abstractions &amp; lean runtime throughput</text>
+
+  <rect x="655" y="385" width="570" height="285" rx="16" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+  <text x="685" y="425" class="h">Framework -&gt; Modern .NET Upgrade Strategy</text>
+  <text x="685" y="468" class="p">1. Replace Web.config -&gt; appsettings.json + IOptions&lt;T&gt;</text>
+  <text x="685" y="504" class="p">2. Replace System.Web HttpContext.Current -&gt; DI IHttpContextAccessor</text>
+  <text x="685" y="540" class="p">3. Replace WCF/ASMX -&gt; Minimal APIs / gRPC / CoreWCF</text>
+  <text x="685" y="576" class="ok">4. Zero-downtime incremental cutover via YARP Strangler Fig Proxy!</text>
+  <text x="685" y="616" class="c">Rule: Even .NET versions (6, 8, 10) = 3-yr LTS | Odd (5, 7, 9, 11) = STS</text>
+</svg>

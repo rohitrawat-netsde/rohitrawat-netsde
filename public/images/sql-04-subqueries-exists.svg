@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.bad{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fb7185}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">SQL Subqueries, NOT IN NULL Trap vs EXISTS &amp; UNION ALL</text>
+  <rect x="60" y="95" width="560" height="305" rx="16" fill="#1b1220" stroke="#fb7185" stroke-width="2"/>
+  <text x="95" y="135" class="bad">NOT IN Bug: Fails Silently If Subquery Contains NULL!</text>
+  <text x="95" y="178" class="c">WHERE CustomerId NOT IN (SELECT CustomerId FROM Returns)</text>
+  <text x="95" y="220" class="p">If Returns has even ONE NULL CustomerId:</text>
+  <text x="95" y="254" class="c">x &lt;&gt; 1 AND x &lt;&gt; NULL  ===&gt;  UNKNOWN (0 rows returned!)</text>
+  <text x="95" y="310" class="ok">Fix: Use NOT EXISTS — NULL-safe &amp; stops at 1st match!</text>
+
+  <rect x="660" y="95" width="560" height="305" rx="16" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="ok">NOT EXISTS / EXISTS (Short-Circuit Semi-Join)</text>
+  <text x="695" y="178" class="c">WHERE NOT EXISTS (</text>
+  <text x="695" y="210" class="c">  SELECT 1 FROM dbo.Orders o</text>
+  <text x="695" y="242" class="c">  WHERE o.CustomerId = c.CustomerId)</text>
+  <text x="695" y="294" class="ok">- Immune to NULL values</text>
+  <text x="695" y="330" class="p">- Optimizer converts to fast Left Anti-Semi Join</text>
+
+  <rect x="60" y="430" width="1160" height="240" rx="16" fill="#111936" stroke="#818cf8" stroke-width="2"/>
+  <text x="95" y="472" class="h">UNION vs UNION ALL &amp; INTERSECT / EXCEPT</text>
+  <text x="95" y="516" class="bad">UNION: Merges sets + runs costly DISTINCT Sort to remove duplicates</text>
+  <text x="95" y="554" class="ok">UNION ALL: Appends directly with ZERO sort overhead (default choice if disjoint!)</text>
+  <text x="95" y="592" class="c">INTERSECT = Common rows across queries  |  EXCEPT = Rows in Query A not in Query B</text>
+</svg>

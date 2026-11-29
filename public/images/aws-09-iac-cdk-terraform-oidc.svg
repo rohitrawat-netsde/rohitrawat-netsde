@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">09. AWS IaC (CDK vs Terraform) &amp; Secretless GitHub OIDC CI/CD</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">AWS CDK (TypeScript/Python/Java) vs CloudFormation</text>
+  <text x="85" y="176" class="ok">CDK synthesizes CloudFormation YAML via L2/L3 Constructs!</text>
+  <text x="85" y="212" class="c">10 lines of CDK L2 Construct generates 300 lines of VPC/IAM best practices</text>
+  <text x="85" y="248" class="p">cdk diff shows exact resource + IAM permission changes before deploy</text>
+  <text x="85" y="284" class="p">CloudFormation Drift Detection catches console ClickOps changes</text>
+  <text x="85" y="320" class="w">Use RemovalPolicy.RETAIN + DeletionProtection on Prod Databases/S3!</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="675" y="138" class="h">Terraform on AWS — Remote S3 State + Native Locking</text>
+  <text x="675" y="176" class="ok">HCL Multi-Cloud + Explicit terraform plan -&gt; apply review loop</text>
+  <text x="675" y="212" class="c">Store terraform.tfstate in encrypted S3 bucket (Versioning + KMS ON!)</text>
+  <text x="675" y="248" class="ok">Terraform 1.10+: use_lockfile = true (S3 native .tflock replaces DynamoDB!)</text>
+  <text x="675" y="284" class="p">Avoid mega monolithic state files -&gt; split network / data / app states</text>
+  <text x="675" y="320" class="w">Never run apply blindly without inspecting destroy/replace plan lines!</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="85" y="440" class="h">Secretless CI/CD: GitHub Actions AWS IAM OIDC Identity Provider</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="115" y="504" class="w">Old Danger: Static AWS_ACCESS_KEY_ID Secrets</text>
+  <text x="115" y="538" class="p">Long-lived AKIA keys leak in logs/repos &amp; ignore branch scope</text>
+  <text x="115" y="570" class="ok">OIDC Flow: GitHub mints signed JWT -&gt; aws sts AssumeRoleWithWebIdentity</text>
+  <text x="115" y="602" class="ok">Returns 15m-1h temporary STS credentials with ZERO static keys!</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="685" y="504" class="c">Strict Trust Policy Sub Condition</text>
+  <text x="685" y="538" class="c">"StringEquals": { "token.actions...sub":</text>
+  <text x="685" y="570" class="c">  "repo:org/app:environment:production" }</text>
+  <text x="685" y="602" class="p">Forked PRs &amp; feature branches cannot assume prod deploy role!</text>
+</svg>

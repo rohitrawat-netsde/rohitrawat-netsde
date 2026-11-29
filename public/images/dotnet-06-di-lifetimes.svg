@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.bad{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fb7185}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">ASP.NET Core DI Lifetimes, Keyed Services &amp; Captive Dependency</text>
+
+  <rect x="60" y="95" width="365" height="275" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="90" y="135" class="h">1. AddTransient&lt;T&gt;()</text>
+  <text x="90" y="176" class="c">New instance EVERY injection</text>
+  <text x="90" y="214" class="p">- Stateless lightweight helpers</text>
+  <text x="90" y="246" class="p">- Email formatter, ID generator</text>
+  <text x="90" y="286" class="p">- Disposed at end of request scope</text>
+
+  <rect x="455" y="95" width="380" height="275" rx="16" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="485" y="135" class="ok">2. AddScoped&lt;T&gt;()</text>
+  <text x="485" y="176" class="c">1 shared instance PER HTTP Request</text>
+  <text x="485" y="214" class="ok">- EF Core DbContext &amp; UnitOfWork</text>
+  <text x="485" y="246" class="p">- Repositories &amp; CurrentUserContext</text>
+  <text x="485" y="286" class="p">- Guarantees thread-safety per request</text>
+
+  <rect x="865" y="95" width="355" height="275" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="895" y="135" class="h">3. AddSingleton&lt;T&gt;()</text>
+  <text x="895" y="176" class="c">1 instance for WHOLE App lifetime</text>
+  <text x="895" y="214" class="p">- IMemoryCache, Configuration, Metrics</text>
+  <text x="895" y="246" class="p">- Must be 100% Thread-Safe!</text>
+  <text x="895" y="286" class="p">- .NET 8+: AddKeyedSingleton("stripe")</text>
+
+  <rect x="60" y="405" width="1160" height="265" rx="16" fill="#1b1220" stroke="#fb7185" stroke-width="2"/>
+  <text x="95" y="446" class="bad">Critical Architecture Trap: Captive Dependency Bug (Scoped inside Singleton!)</text>
+  <text x="95" y="490" class="c">BAD:  public sealed class BgWorker(AppDbContext db) // Registered as AddSingleton!</text>
+  <text x="95" y="526" class="p">- Traps the Scoped DbContext forever inside the Singleton -&gt; stale data + concurrency crashes!</text>
+  <text x="95" y="572" class="ok">FIX:  Inject IServiceScopeFactory -&gt; `using var scope = _factory.CreateScope();`</text>
+  <text x="95" y="612" class="p">- ValidateScopes (enabled in Development) detects Captive Dependency immediately on startup!</text>
+</svg>

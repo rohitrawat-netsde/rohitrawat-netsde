@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">04. Validation, RFC 9457 ProblemDetail &amp; Modern RestClient</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Jakarta Bean Validation (@Valid vs @Validated)</text>
+  <text x="85" y="176" class="c">@PostMapping void create(@Valid @RequestBody OrderReq req)</text>
+  <text x="85" y="212" class="p">@NotBlank, @Email, @Positive, @Size + nested @Valid on child DTOs</text>
+  <text x="85" y="248" class="ok">@Validated supports Validation Groups (OnCreate vs OnUpdate)</text>
+  <text x="85" y="284" class="p">@Validated on @PathVariable/@RequestParam validates constraints</text>
+  <text x="85" y="320" class="w">Invalid body -&gt; MethodArgumentNotValidException (400 Bad Request)</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="675" y="138" class="h">@RestControllerAdvice + RFC 9457 ProblemDetail</text>
+  <text x="675" y="176" class="ok">Spring Boot 3+ Native ProblemDetail standard JSON errors:</text>
+  <text x="675" y="212" class="c">{ "type", "title", "status", "detail", "instance", "errors" }</text>
+  <text x="675" y="248" class="p">Extend ResponseEntityExceptionHandler or use @ExceptionHandler</text>
+  <text x="675" y="284" class="w">Security Rule: Never return stack traces or SQL errors in JSON!</text>
+  <text x="675" y="320" class="p">Include traceId / correlationId in ProblemDetail properties</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="85" y="440" class="h">Spring HTTP Clients Evolution: RestTemplate (Maintenance) -&gt; RestClient &amp; @HttpExchange</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="115" y="504" class="ok">Spring 6.1 / Boot 3.2+ Synchronous Fluent RestClient</text>
+  <text x="115" y="538" class="c">restClient.get().uri("/users/{id}", id).retrieve()</text>
+  <text x="115" y="570" class="c">  .onStatus(HttpStatusCode::is4xxClientError, ...)</text>
+  <text x="115" y="602" class="p">Pairs cleanly with Java 21 Virtual Threads! (No Reactor needed)</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">Declarative HTTP Interface + Mandatory Timeouts</text>
+  <text x="685" y="538" class="c">@GetExchange("/items/{id}") ItemDto fetch(@PathVariable long id);</text>
+  <text x="685" y="570" class="w">CRITICAL: Always configure connectTimeout &amp; readTimeout!</text>
+  <text x="685" y="602" class="p">Zero timeout = infinite hung thread when upstream stalls</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>
+    .t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}
+    .p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}
+    .ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}
+  </style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">JS Array Pipeline: Immutable Transformations vs Mutating Methods</text>
+  <rect x="60" y="95" width="1160" height="255" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">Immutable Pipeline (Returns New Value — Safe for React &amp; Redux)</text>
+  <rect x="95" y="165" width="230" height="145" rx="12" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="210" y="198" text-anchor="middle" class="c">[10, 25, 30, 5]</text>
+  <text x="210" y="232" text-anchor="middle" class="p">Input Source Array</text>
+  <text x="210" y="264" text-anchor="middle" class="ok">Never Mutated</text>
+  <line x1="325" y1="238" x2="365" y2="238" stroke="#38bdf8" stroke-width="3"/>
+  <rect x="365" y="165" width="245" height="145" rx="12" fill="#0f172a" stroke="#a78bfa"/>
+  <text x="487" y="198" text-anchor="middle" class="c">.filter(x =&gt; x &gt;= 20)</text>
+  <text x="487" y="232" text-anchor="middle" class="c">-&gt; [25, 30]</text>
+  <text x="487" y="268" text-anchor="middle" class="p">Selects matching subset</text>
+  <line x1="610" y1="238" x2="650" y2="238" stroke="#38bdf8" stroke-width="3"/>
+  <rect x="650" y="165" width="245" height="145" rx="12" fill="#0f172a" stroke="#fbbf24"/>
+  <text x="772" y="198" text-anchor="middle" class="c">.map(x =&gt; x * 2)</text>
+  <text x="772" y="232" text-anchor="middle" class="c">-&gt; [50, 60]</text>
+  <text x="772" y="268" text-anchor="middle" class="p">1-to-1 element transform</text>
+  <line x1="895" y1="238" x2="935" y2="238" stroke="#38bdf8" stroke-width="3"/>
+  <rect x="935" y="165" width="250" height="145" rx="12" fill="#0d2b2b" stroke="#34d399"/>
+  <text x="1060" y="198" text-anchor="middle" class="c">.reduce((s,x)=&gt;s+x, 0)</text>
+  <text x="1060" y="232" text-anchor="middle" class="ok">-&gt; 110 (Single Output)</text>
+  <text x="1060" y="268" text-anchor="middle" class="p">Always pass initialValue!</text>
+
+  <rect x="60" y="380" width="560" height="290" rx="16" fill="#1b1220" stroke="#fb7185" stroke-width="2"/>
+  <text x="95" y="422" class="h">Mutates Original In-Place (Watch Out!)</text>
+  <text x="95" y="462" class="c">push / pop / shift / unshift / splice</text>
+  <text x="95" y="498" class="c">sort()  &lt;-- sorts as STRINGS unless (a,b) =&gt; a-b!</text>
+  <text x="95" y="534" class="c">reverse()</text>
+  <text x="95" y="582" class="ok">ES2023 Non-Mutating Twins: toSorted(), toReversed(), toSpliced()</text>
+  <text x="95" y="618" class="p">Or clone first with [...arr].sort((a, b) =&gt; a - b)</text>
+
+  <rect x="650" y="380" width="570" height="290" rx="16" fill="#111936" stroke="#818cf8" stroke-width="2"/>
+  <text x="685" y="422" class="h">Short-Circuit Search &amp; Flatten Helpers</text>
+  <text x="685" y="462" class="c">find(fn) / findIndex(fn) -&gt; First match or undefined/-1</text>
+  <text x="685" y="498" class="c">some(fn) -&gt; True if ANY passes (stops early)</text>
+  <text x="685" y="534" class="c">every(fn) -&gt; True if ALL pass (stops early)</text>
+  <text x="685" y="570" class="c">flat(depth) / flatMap(fn) -&gt; Map + flatten 1 level cleanly</text>
+  <text x="685" y="618" class="w">Includes handles NaN properly: [NaN].includes(NaN) === true</text>
+</svg>

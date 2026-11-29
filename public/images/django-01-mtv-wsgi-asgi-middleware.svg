@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Django Core: MTV Architecture, WSGI vs ASGI &amp; Middleware Pipeline</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. MVT / MTV Pattern (vs Traditional MVC)</text>
+  <text x="95" y="176" class="c">Model (ORM Schema/DB) &lt;-&gt; View (Python Logic!) &lt;-&gt; Template (HTML)</text>
+  <text x="95" y="212" class="ok">Django framework ITSELF acts as Controller (URL Dispatcher + WSGI/ASGI)!</text>
+  <text x="95" y="248" class="p">- "Django View" corresponds to Controller action in Rails/MVC</text>
+  <text x="95" y="286" class="p">- "Django Template" handles pure presentation (auto-XSS HTML escaping!)</text>
+  <text x="95" y="328" class="c">Clean App Layout: config/ (settings, urls) + modular domain apps/</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Onion Middleware Request / Response Flow</text>
+  <text x="695" y="176" class="c">Req Top-Down: Security -&gt; Session -&gt; Common -&gt; CSRF -&gt; Auth -&gt; View</text>
+  <text x="695" y="214" class="c">Res Bottom-Up: View -&gt; Auth -&gt; CSRF -&gt; Common -&gt; Security -&gt; Client</text>
+  <text x="695" y="254" class="ok">Modern Factory Middleware: def __call__(request): pre -&gt; get_response -&gt; post</text>
+  <text x="695" y="294" class="w">Order Trap: SessionMiddleware MUST sit ABOVE AuthenticationMiddleware!</text>
+  <text x="695" y="330" class="p">SecurityMiddleware goes first for HSTS &amp; SSL redirect protection.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. WSGI (wsgi.py) vs ASGI (asgi.py) &amp; Environment Split Settings</text>
+  <text x="95" y="504" class="c">WSGI (Gunicorn sync workers): Standard for classic synchronous CRUD + DRF apps cleanly.</text>
+  <text x="95" y="544" class="ok">ASGI (Uvicorn / Daphne): Enables Django 5 async views, SSE streams &amp; Django Channels WebSockets!</text>
+  <text x="95" y="584" class="p">Settings Split: settings/base.py + dev.py + prod.py loaded via DJANGO_SETTINGS_MODULE + env secrets.</text>
+  <text x="95" y="624" class="w">Prod Guard: Always set DEBUG=False, explicit ALLOWED_HOSTS=[...], and fail-fast SECRET_KEY checks!</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">FastAPI Dependency Injection: Depends(), Caching &amp; yield Teardown</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Recursive Dependency Graph &amp; Request Caching</text>
+  <text x="95" y="176" class="c">Endpoint -&gt; get_current_user -&gt; get_db_session + decode_jwt</text>
+  <text x="95" y="214" class="ok">use_cache=True (Default!): Even if 3 sub-deps call Depends(get_db),</text>
+  <text x="95" y="248" class="p">FastAPI executes get_db() ONLY ONCE per HTTP request &amp; shares session!</text>
+  <text x="95" y="290" class="w">Pass use_cache=False ONLY when fresh unique values (e.g. nonces) needed.</text>
+  <text x="95" y="330" class="c">Callable Class Dependencies: class Paginator: def __call__(...) cleanest!</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Dependency Injection With 'yield' Teardown</text>
+  <text x="695" y="176" class="c">async def get_db(): async with Session() as s: try: yield s finally: ...</text>
+  <text x="695" y="214" class="p">- Setup runs BEFORE endpoint; finally runs cleanly even on exceptions!</text>
+  <text x="695" y="252" class="w">Streaming / Cleanup Subtlety (0.106+ vs 0.118):</text>
+  <text x="695" y="288" class="ok">Keep errors explicit inside yield dependencies (raise HTTPException -&gt; catch/rollback)</text>
+  <text x="695" y="328" class="p">and avoid leaking DB connections when StreamingResponse consumes cursors!</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Global/Router-Level Dependencies &amp; Zero-Mock Testing Overrides</text>
+  <text x="95" y="504" class="c">APIRouter(dependencies=[Depends(verify_api_key)]) runs guards without injecting unused return values!</text>
+  <text x="95" y="544" class="ok">Testing Magic: app.dependency_overrides[get_db] = get_test_db replaces production SQL/Auth cleanly!</text>
+  <text x="95" y="584" class="p">Always clear overrides in fixture teardown ('app.dependency_overrides.clear()') so tests never pollute each other.</text>
+  <text x="95" y="624" class="w">Prefer injecting repositories/services via Depends() rather than importing mutable global module singletons.</text>
+</svg>

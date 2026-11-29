@@ -3,6 +3,7 @@ import {
   BLOG_LEVELS,
   COURSE_CATALOG,
   getCourseBySlug,
+  resolveBlogAssetUrl,
   type BlogLevel,
 } from '../data/blogsPortal';
 import { selectBlogs } from '../store/adminSlice';
@@ -181,6 +182,16 @@ export function CourseTopicsPage({
 
                   <h3>{topic.title}</h3>
                   <p className="blog-summary">{topic.summary}</p>
+                  {topic.diagramImage ? (
+                    <div className="course-topic-thumb-wrap">
+                      <img
+                        className="course-topic-thumb"
+                        src={resolveBlogAssetUrl(topic.diagramImage)}
+                        alt={topic.diagramCaption || `${topic.title} diagram`}
+                        loading="lazy"
+                      />
+                    </div>
+                  ) : null}
                   <TagList tags={topic.tags} />
                 </div>
 

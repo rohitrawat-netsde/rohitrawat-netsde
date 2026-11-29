@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">04. Amazon S3: Storage Classes, Lifecycle, Presigned URLs &amp; Security</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">S3 Durability (11 9s) &amp; Storage Classes</text>
+  <text x="85" y="176" class="ok">S3 Standard: Multi-AZ (>=3 AZs), frequent access, strong consistency!</text>
+  <text x="85" y="212" class="ok">S3 Intelligent-Tiering: Auto-moves objects (zero retrieval fee!)</text>
+  <text x="85" y="248" class="c">Standard-IA (30d min) &amp; Glacier Instant Retrieval (ms latency!)</text>
+  <text x="85" y="284" class="w">Glacier Flexible (90d min, min-hrs) &amp; Deep Archive (180d, 12 hrs)</text>
+  <text x="85" y="320" class="p">S3 Express One Zone: Single-digit ms latency inside 1 AZ for ML</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="675" y="138" class="h">Direct Client Uploads: Presigned URLs &amp; Multipart</text>
+  <text x="675" y="176" class="ok">Don't proxy 2GB uploads through API server -&gt; issue Presigned URL!</text>
+  <text x="675" y="212" class="c">Client PUTs directly to S3 with 5-15 min signature expiry</text>
+  <text x="675" y="248" class="p">Files &gt; 100 MB? Always use Multipart Upload (parallel chunks!)</text>
+  <text x="675" y="284" class="w">Cost Trap: Incomplete multipart uploads still bill storage forever!</text>
+  <text x="675" y="320" class="ok">Fix: Lifecycle rule AbortIncompleteMultipartUpload after 7 days</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="85" y="440" class="h">S3 Hardening Checklist (Zero Public Exposure &amp; Ransomware Protection)</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="115" y="504" class="w">1. Block Public Access ON (Account + Bucket)</text>
+  <text x="115" y="538" class="p">Public static assets/SPAs? Serve via CloudFront OAC (private S3)</text>
+  <text x="115" y="570" class="c">Enforce Bucket Policy condition: aws:SecureTransport == false DENY</text>
+  <text x="115" y="602" class="p">Default SSE-S3 or SSE-KMS + Bucket Keys (cuts KMS API cost 99%!)</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">2. Versioning + S3 Object Lock (WORM)</text>
+  <text x="685" y="538" class="p">S3 Versioning retains deleted/overwritten backups cleanly</text>
+  <text x="685" y="570" class="p">Compliance-mode Object Lock blocks deletion even by Root User</text>
+  <text x="685" y="602" class="c">VPC Gateway Endpoint keeps S3 traffic free off public NAT GW</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">09. Observability: Actuator K8s Probes, Micrometer &amp; OpenTelemetry</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Actuator Endpoints &amp; Kubernetes Probe Split</text>
+  <text x="85" y="176" class="ok">/actuator/health/liveness  -&gt; App deadlock check (restart pod)</text>
+  <text x="85" y="212" class="ok">/actuator/health/readiness -&gt; DB/Redis ready (cut LB traffic ONLY)</text>
+  <text x="85" y="248" class="w">Trap: NEVER bundle external DB/API into Liveness probe!</text>
+  <text x="85" y="284" class="p">If Postgres blips, K8s restarts ALL pods causing cascading outage!</text>
+  <text x="85" y="320" class="w">Security: Never expose /env /heapdump publicly (bind mgmt port)</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="675" y="138" class="h">Micrometer Metrics &amp; High-Cardinality Trap</text>
+  <text x="675" y="176" class="ok">Counter, Gauge, Timer (p95/p99 percentiles) -&gt; Prometheus</text>
+  <text x="675" y="212" class="c">Auto-metrics: http.server.requests, hikaricp.connections, jvm.gc</text>
+  <text x="675" y="248" class="w">CARDINALITY BOMB: NEVER put userId/orderId in metric tags!</text>
+  <text x="675" y="284" class="p">1M unique tag values crash Prometheus RAM -&gt; use low-cardinality</text>
+  <text x="675" y="320" class="p">tags (status, tier, region); put userId in Logs/Traces instead!</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="85" y="440" class="h">Spring Boot 3 Micrometer Observation API + OpenTelemetry Tracing</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="115" y="504" class="ok">Unified Observation.createNotStarted(...).observe(...)</text>
+  <text x="115" y="538" class="p">One instrumentation emits BOTH Timer metric AND Trace span!</text>
+  <text x="115" y="570" class="c">W3C traceparent propagates via RestClient &amp; Kafka headers</text>
+  <text x="115" y="602" class="p">Auto-injects [traceId, spanId] into structured JSON logs</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">Tail-Latency Alerting Checklist</text>
+  <text x="685" y="538" class="c">management.metrics.distribution.percentiles-histogram=true</text>
+  <text x="685" y="570" class="p">Sample 10% traces in normal prod, 100% on error/dev</text>
+  <text x="685" y="602" class="p">Export OTLP spans directly to Jaeger / Grafana Tempo</text>
+</svg>

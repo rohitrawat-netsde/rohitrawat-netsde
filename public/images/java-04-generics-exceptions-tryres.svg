@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">04. Generics (PECS), Exceptions &amp; Try-With-Resources</text>
+
+  <rect x="60" y="100" width="560" height="275" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Generics Invariance &amp; PECS Rule</text>
+  <text x="85" y="175" class="w">List&lt;Integer&gt; is NOT a subtype of List&lt;Number&gt; (Invariant)</text>
+  <text x="85" y="212" class="ok">Producer Extends: List&lt;? extends Number&gt; -&gt; Read safely</text>
+  <text x="85" y="246" class="ok">Consumer Super:   List&lt;? super Integer&gt;  -&gt; Write safely</text>
+  <text x="85" y="284" class="c">Type Erasure: List&lt;String&gt; == List&lt;Integer&gt; at runtime</text>
+  <text x="85" y="320" class="p">Bridge methods preserve polymorphism after erasure</text>
+
+  <rect x="650" y="100" width="570" height="275" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="675" y="138" class="h">Throwable Hierarchy: Error vs Checked vs Unchecked</text>
+  <text x="675" y="175" class="w">Error (OOM, StackOverflow): JVM fatal, do NOT catch</text>
+  <text x="675" y="212" class="c">Checked (IOException, SQLException): compile-time checked</text>
+  <text x="675" y="246" class="ok">Unchecked (RuntimeException): NPE, IllegalArgument, domain</text>
+  <text x="675" y="284" class="p">Avoid checked exceptions inside Streams; wrap/translate cleanly</text>
+  <text x="675" y="320" class="p">Preserve root cause: throw new OrderEx("msg", cause)</text>
+
+  <rect x="60" y="405" width="1160" height="265" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="445" class="h">Try-With-Resources &amp; Suppressed Exceptions (AutoCloseable)</text>
+  <rect x="90" y="470" width="540" height="170" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="115" y="505" class="c">try (var conn = ds.getConnection();</text>
+  <text x="115" y="535" class="c">     var ps = conn.prepareStatement(sql)) {</text>
+  <text x="115" y="565" class="c">  ps.executeQuery();</text>
+  <text x="115" y="595" class="c">} // closes ps FIRST, then conn (reverse order)</text>
+
+  <rect x="660" y="470" width="530" height="170" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="685" y="505" class="ok">Why better than manual try-finally?</text>
+  <text x="685" y="538" class="p">1. No forgotten close() or null-check boilerplate</text>
+  <text x="685" y="570" class="p">2. If try AND close() both throw: try exception wins!</text>
+  <text x="685" y="602" class="w">close() exception attached via ex.getSuppressed()</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Angular Forms: Reactive vs Template-Driven, Validators &amp; CVA</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Template-Driven vs Typed Reactive Forms</text>
+  <text x="95" y="176" class="p">Template-Driven (FormsModule): [(ngModel)] in HTML; async directive tree;</text>
+  <text x="95" y="208" class="p">quick for simple 2-field login, harder for dynamic arrays &amp; unit tests.</text>
+  <text x="95" y="252" class="ok">Reactive Forms (ReactiveFormsModule + NonNullableFormBuilder):</text>
+  <text x="95" y="286" class="c">FormGroup, FormControl&lt;string&gt;, FormArray (strictly typed Angular 14+!)</text>
+  <text x="95" y="328" class="p">Synchronous control flow in TS class; super clean unit testing &amp; cross-fields.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Sync, Cross-Field &amp; Async Validators</text>
+  <text x="695" y="176" class="c">Sync Runs First -&gt; Only if valid, Async Validator executes (saves API!)</text>
+  <text x="695" y="214" class="p">- Email uniqueness check: timer(300).pipe(switchMap(...)) + updateOn:'blur'</text>
+  <text x="695" y="252" class="ok">- Password Match Cross-Field: attach ValidatorFn onto parent FormGroup!</text>
+  <text x="695" y="294" class="w">setValue() checks ALL keys strictly; patchValue() updates partial keys safely.</text>
+  <text x="695" y="334" class="c">reset() returns values to initial defaults &amp; clears dirty/touched flags.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Custom Form Inputs via ControlValueAccessor (CVA) &amp; Form States</text>
+  <text x="95" y="504" class="c">ControlValueAccessor: writeValue(v), registerOnChange(fn), registerOnTouched(fn), setDisabledState(d)</text>
+  <text x="95" y="544" class="ok">Allows custom StarRating or DatePicker component to plug straight into formControlName / ngModel!</text>
+  <text x="95" y="584" class="p">States tracked cleanly: valid / invalid / pending | pristine / dirty | untouched / touched.</text>
+  <text x="95" y="624" class="w">Pro Tip: Prefer statusChanges + markAllAsTouched() on submit so invalid helper messages display immediately.</text>
+</svg>

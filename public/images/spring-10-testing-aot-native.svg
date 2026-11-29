@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">10. Spring Core Testing: Context Caching &amp; AOT Compilation</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Spring TestContext Framework &amp; Context Caching</text>
+  <text x="85" y="176" class="ok">TestContext caches ApplicationContext across tests by config key!</text>
+  <text x="85" y="212" class="c">Key = (ActiveProfiles + ContextLocations + MockBeans + Props)</text>
+  <text x="85" y="248" class="w">Trap: Different @MockitoBean / @DirtiesContext per class REBOOTS</text>
+  <text x="85" y="284" class="w">entire Spring Context repeatedly -&gt; CI suite slows 10x!</text>
+  <text x="85" y="320" class="ok">Fix: Pure JUnit+Mockito unit tests first; share 1 base IT config</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="675" y="138" class="h">@MockBean -&gt; Spring Boot 3.4 @MockitoBean Migration</text>
+  <text x="675" y="176" class="c">@MockitoBean (Spring Framework 6.2+) replaces deprecated @MockBean</text>
+  <text x="675" y="212" class="p">Replaces bean inside ApplicationContext (vs pure @Mock unit test)</text>
+  <text x="675" y="248" class="ok">@MockitoSpyBean wraps real bean to verify interactions</text>
+  <text x="675" y="284" class="p">@SpringJUnitConfig tests lightweight pure Spring Core @Configuration</text>
+  <text x="675" y="320" class="p">without booting full Spring Boot auto-config web stack</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="85" y="440" class="h">Spring Framework 6+ AOT Processing &amp; Native Image Readiness</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="115" y="504" class="ok">Runtime Reflection -&gt; Build-Time Generated Code</text>
+  <text x="115" y="538" class="p">Traditional boot scans annotations &amp; @Conditions via reflection</text>
+  <text x="115" y="570" class="c">Spring AOT generates BeanDefinition Java code + Reflection Hints</text>
+  <text x="115" y="602" class="p">Requires fixed config at build time (profiles evaluated via runtime tips)</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">Production Architectural Checklist</text>
+  <text x="685" y="538" class="p">1. Constructor injection + zero field @Autowired</text>
+  <text x="685" y="570" class="p">2. Declare RuntimeHints / @RegisterReflectionForBinding if native</text>
+  <text x="685" y="602" class="c">3. Combine with Java 21 Virtual Threads or GraalVM Native Image</text>
+</svg>

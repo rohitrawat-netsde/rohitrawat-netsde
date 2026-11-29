@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Change Detection: Zone.js Default vs OnPush vs Modern Zoneless</text>
+
+  <rect x="60" y="95" width="370" height="295" rx="16" fill="#111936" stroke="#fbbf24" stroke-width="2"/>
+  <text x="90" y="135" class="h">1. Default (Zone.js Tree Check)</text>
+  <text x="90" y="176" class="w">Monkey-patches click, timer, fetch.</text>
+  <text x="90" y="210" class="p">Every async tick traverses FULL</text>
+  <text x="90" y="242" class="p">App Root -&gt; ALL child components!</text>
+  <text x="90" y="286" class="p">Even unrelated scroll / mousemove</text>
+  <text x="90" y="318" class="p">listeners can burn CPU cycles.</text>
+  <text x="90" y="356" class="c">checkAlways (slow at scale)</text>
+
+  <rect x="455" y="95" width="370" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="485" y="135" class="h">2. OnPush Strategy (Fast)</text>
+  <text x="485" y="176" class="ok">Re-checks subtree ONLY when:</text>
+  <text x="485" y="210" class="c">1. @Input reference changes</text>
+  <text x="485" y="244" class="c">2. Event fires inside component</text>
+  <text x="485" y="278" class="c">3. AsyncPipe emits new value</text>
+  <text x="485" y="312" class="c">4. Read Signal changes (v17+!)</text>
+  <text x="485" y="352" class="w">5. cdr.markForCheck() called</text>
+
+  <rect x="850" y="95" width="370" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="880" y="135" class="h">3. Zoneless (Angular 18/19)</text>
+  <text x="880" y="176" class="ok">provideExperimentalZoneless</text>
+  <text x="880" y="208" class="ok">ChangeDetection() removes zone.js!</text>
+  <text x="880" y="246" class="p">- Zero monkey-patching (-15KB+)</text>
+  <text x="880" y="278" class="p">- Clean async/await stack traces</text>
+  <text x="880" y="310" class="c">- Driven by Signals, AsyncPipe,</text>
+  <text x="880" y="344" class="c">  Events &amp; markForCheck() ONLY!</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">4. Golden Performance Guards (MarkForCheck vs DetectChanges + Local CD)</text>
+  <text x="95" y="504" class="c">cdr.markForCheck(): Marks component + ancestors dirty cleanly for next CD pass (safe inside OnPush).</text>
+  <text x="95" y="544" class="w">cdr.detectChanges(): Runs synchronous local CD immediately (use rarely, e.g. outside-zone callbacks).</text>
+  <text x="95" y="584" class="ok">Angular 17+ Local Change Detection: When a Signal changes in an OnPush tree, ancestors stay SKIPPED!</text>
+  <text x="95" y="624" class="p">Always mutate @Input arrays immutably + add '@for (...; track item.id)' so DOM nodes aren't rebuilt!</text>
+</svg>

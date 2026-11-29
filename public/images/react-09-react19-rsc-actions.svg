@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">React 19 Modern Stack: Server Components, Actions, Optimistic &amp; use()</text>
+
+  <rect x="60" y="95" width="560" height="285" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. React Server Components (RSC) vs 'use client'</text>
+  <text x="95" y="176" class="ok">Server Component (Default in Next.js App Router):</text>
+  <text x="95" y="208" class="p">- Zero JS bundle sent to browser! Direct SQL/ORM &amp; secret env access</text>
+  <text x="95" y="242" class="p">- Cannot use useState, useEffect, onClick, or browser window APIs</text>
+  <text x="95" y="286" class="c">'use client' Boundary (Leaf Interactive Islands):</text>
+  <text x="95" y="318" class="p">- Needed only for interactive state, event handlers, hooks &amp; DOM refs</text>
+  <text x="95" y="352" class="w">Rule: Keep heavy markdown/date libs Server-side; push 'use client' to leaves.</text>
+
+  <rect x="660" y="95" width="560" height="285" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. React 19 Form Actions &amp; Optimistic Hooks</text>
+  <text x="695" y="176" class="c">[state, submitAction, isPending] = useActionState(asyncFn, init)</text>
+  <text x="695" y="212" class="p">- Automatically tracks pending state, errors &amp; sequential form queue</text>
+  <text x="695" y="250" class="ok">useFormStatus(): Child SubmitButton reads parent form pending status</text>
+  <text x="695" y="288" class="c">useOptimistic(items, updateFn): Instant UI update; auto-rolls back on fail</text>
+  <text x="695" y="336" class="w">'use server' Actions turn &lt;form action={saveFn}&gt; into typed RPC calls.</text>
+
+  <rect x="60" y="410" width="1160" height="260" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="452" class="h">3. React 19 DX Upgrades: 'use(promise/context)', No 'forwardRef' &amp; Compiler</text>
+  <text x="95" y="494" class="c">const data = use(dataPromise); // Unwraps Promise with Suspense OR reads Context conditionally!</text>
+  <text x="95" y="534" class="ok">Function Props ref: function Input({ ref, ...props }) works natively without forwardRef wrapper.</text>
+  <text x="95" y="574" class="p">Document Metadata (&lt;title&gt;, &lt;meta&gt;) hoists directly from components + Stylesheet precedence support.</text>
+  <text x="95" y="616" class="w">React Compiler (Babel plugin): Auto-memoizes components &amp; values at build time, reducing manual useMemo!</text>
+</svg>

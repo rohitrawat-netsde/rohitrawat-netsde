@@ -2329,6 +2329,29 @@ dialog h2 {
   white-space: pre-line;
 }
 
+.course-topic-thumb-wrap,
+.blog-card-thumb-wrap {
+  margin: 10px 0 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: #0b1020;
+}
+
+.course-topic-thumb {
+  display: block;
+  width: 100%;
+  max-height: 210px;
+  object-fit: contain;
+}
+
+.blog-card-thumb {
+  display: block;
+  width: 100%;
+  max-height: 170px;
+  object-fit: contain;
+}
+
 .lesson-code-head {
   display: flex;
   align-items: flex-start;

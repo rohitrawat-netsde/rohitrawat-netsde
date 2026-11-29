@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Async SQLAlchemy 2.0 + AsyncPG: N+1, expire_on_commit &amp; Alembic</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. AsyncEngine, AsyncSession &amp; Critical Async Pitfalls</text>
+  <text x="95" y="176" class="c">create_async_engine("postgresql+asyncpg://...", pool_size=10)</text>
+  <text x="95" y="212" class="ok">async_sessionmaker(engine, expire_on_commit=False) // MANDATORY!</text>
+  <text x="95" y="250" class="w">MissingGreenlet Crash Trap: Accessing lazy relationship 'user.orders'</text>
+  <text x="95" y="284" class="p">or expired attributes AFTER commit() fails synchronously in async mode!</text>
+  <text x="95" y="328" class="c">Always set expire_on_commit=False + eager loading in async queries.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Solving N+1 Queries Cleanly in SQLAlchemy 2.0</text>
+  <text x="695" y="176" class="c">select(User).options(selectinload(User.orders)) // 2 fast SQL queries!</text>
+  <text x="695" y="212" class="p">- selectinload(): Ideal for 1-to-Many lists (WHERE user_id IN (...))</text>
+  <text x="695" y="248" class="p">- joinedload(): Ideal for Many-to-1 / 1-to-1 single parent JOIN</text>
+  <text x="695" y="288" class="ok">- Enable 'pool_pre_ping=True' to drop stale Postgres TCP sockets cleanly.</text>
+  <text x="695" y="328" class="w">Use SQLAlchemy 2.0 Typed Mapped[T] + mapped_column() declarations.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Atomic Transactions &amp; Alembic Async Migrations</text>
+  <text x="95" y="504" class="c">async with session.begin(): -&gt; auto COMMITs on success, ROLLBACKs cleanly on any exception!</text>
+  <text x="95" y="544" class="ok">Alembic Migrations: NEVER use Base.metadata.create_all() in production; track DDL changes via 'alembic revision --autogenerate'.</text>
+  <text x="95" y="584" class="p">Always review generated Alembic downgrade/upgrade scripts carefully before applying to production Postgres.</text>
+  <text x="95" y="624" class="w">Bound total DB connections across Gunicorn workers: workers * (pool_size + max_overflow) &lt; DB max_connections!</text>
+</svg>

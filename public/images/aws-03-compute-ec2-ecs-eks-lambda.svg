@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">03. AWS Compute: EC2/ASG vs ECS Fargate vs EKS vs Lambda</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">EC2 Auto Scaling vs ECS on Fargate</text>
+  <text x="85" y="176" class="p">EC2 + ASG: Full OS/kernel control; Graviton ARM64 cuts cost ~20-40%</text>
+  <text x="85" y="212" class="p">Purchasing: On-Demand -&gt; Savings Plans -&gt; Spot (stateless batch 70% off)</text>
+  <text x="85" y="248" class="ok">ECS with Fargate: AWS-native Serverless Containers (NO EC2 patching!)</text>
+  <text x="85" y="284" class="c">Task Definition + Task IAM Role + ALB Target Tracking Scaling</text>
+  <text x="85" y="320" class="ok">Fastest AWS container sweet spot for 90% of microservices teams</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="675" y="138" class="h">Amazon EKS (Managed Kubernetes) Trade-offs</text>
+  <text x="675" y="176" class="ok">Pick EKS for multi-cloud K8s portability, Helm/ArgoCD, custom meshes</text>
+  <text x="675" y="212" class="p">Karpenter provisions right-sized EC2 Spot/Graviton nodes in seconds</text>
+  <text x="675" y="248" class="w">Complexity tax: ~$73/mo control plane + VPC CNI IP limits + K8s upgrades</text>
+  <text x="675" y="284" class="c">Use EKS Pod Identity / IRSA for fine-grained IAM per ServiceAccount</text>
+  <text x="675" y="320" class="p">Don't spin up EKS when App Runner or ECS Fargate solves it faster!</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="440" class="h">AWS Lambda Execution Model, Cold Starts, VPC Trap &amp; SnapStart</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="115" y="504" class="ok">Warm Container Reuse &amp; Memory Tuning</text>
+  <text x="115" y="538" class="p">Init DB clients/SDKs OUTSIDE handler() to reuse across invokes</text>
+  <text x="115" y="570" class="c">RAM allocation scales CPU proportionally (1769 MB = 1 full vCPU)</text>
+  <text x="115" y="602" class="ok">Java/Python/.NET cold start? Enable SnapStart or Provisioned Conc</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="685" y="504" class="w">Lambda + RDS Connection Explosion Trap</text>
+  <text x="685" y="538" class="p">1000 concurrent Lambdas = 1000 direct Postgres connections -&gt; CRASH!</text>
+  <text x="685" y="570" class="ok">Fix: Put Amazon RDS Proxy in front OR use DynamoDB HTTP API</text>
+  <text x="685" y="602" class="p">Note: Putting Lambda inside VPC does NOT give internet without NAT GW</text>
+</svg>

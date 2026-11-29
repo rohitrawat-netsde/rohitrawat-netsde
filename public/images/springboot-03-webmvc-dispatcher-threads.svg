@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">03. Spring MVC Request Pipeline, Jackson &amp; Virtual Threads</text>
+
+  <rect x="60" y="100" width="1160" height="250" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">HTTP Request Lifecycle (Filter -&gt; DispatcherServlet -&gt; Controller)</text>
+  <text x="85" y="176" class="c">HTTP Req --&gt; [Servlet Filters / Spring Security] --&gt; [DispatcherServlet Front Controller]</text>
+  <text x="85" y="214" class="ok">   --&gt; HandlerMapping (picks @RestController method) --&gt; HandlerInterceptor.preHandle()</text>
+  <text x="85" y="252" class="c">   --&gt; HttpMessageConverter (Jackson JSON &lt;-&gt; Java Record/DTO) --&gt; @Controller Method</text>
+  <text x="85" y="290" class="p">   --&gt; HandlerInterceptor.postHandle / afterCompletion() --&gt; Filter Exit --&gt; HTTP Resp</text>
+  <text x="85" y="324" class="w">Filter = Servlet-level (Security/CORS/MDC) | Interceptor = Spring MVC Handler-aware</text>
+
+  <rect x="60" y="380" width="560" height="290" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="418" class="h">Embedded Tomcat Pool vs Java 21 Virtual Threads</text>
+  <text x="85" y="456" class="p">Traditional Tomcat: server.tomcat.threads.max=200 (OS threads)</text>
+  <text x="85" y="492" class="w">200 slow blocking DB/HTTP calls = 201st user queues/times out!</text>
+  <text x="85" y="528" class="ok">Java 21 + Boot 3.2+: spring.threads.virtual.enabled=true</text>
+  <text x="85" y="564" class="c">Tomcat spawns 1 Virtual Thread per HTTP req (10k+ I/O scale!)</text>
+  <text x="85" y="600" class="p">Still protect DB with HikariCP max-pool-size &amp; timeouts!</text>
+  <text x="85" y="636" class="p">Configure server.tomcat.connection-timeout to drop stalled clients</text>
+
+  <rect x="650" y="380" width="570" height="290" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="675" y="418" class="h">Jackson Serialization &amp; MVC Best Practices</text>
+  <text x="675" y="456" class="ok">Use Java Records for Request/Response DTOs (NEVER JPA Entities!)</text>
+  <text x="675" y="492" class="w">Returning JPA Entities leaks sensitive fields &amp; LazyInitException</text>
+  <text x="675" y="528" class="c">FAIL_ON_UNKNOWN_PROPERTIES=false safe for forward compatibility</text>
+  <text x="675" y="564" class="p">Serialize timestamps as ISO-8601 Instant, avoid legacy java.util.Date</text>
+  <text x="675" y="600" class="p">@JsonInclude(NON_NULL) shrinks payloads; @JsonIgnore hides secrets</text>
+  <text x="675" y="636" class="ok">Set spring.mvc.throw-exception-if-no-handler-found / ProblemDetails</text>
+</svg>

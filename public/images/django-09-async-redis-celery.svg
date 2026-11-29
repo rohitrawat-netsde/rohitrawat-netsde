@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Django 5 Async ORM, Redis Caching &amp; Celery Background Workers</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Async Views (Django 4.1–5.x) &amp; Async ORM</text>
+  <text x="95" y="176" class="c">async def dashboard(request): user = await User.objects.aget(pk=1)</text>
+  <text x="95" y="212" class="ok">- Native async ORM methods: aget, acreate, asave, adelete, 'async for'</text>
+  <text x="95" y="250" class="w">SynchronousOnlyOperation Crash Trap: Sync ORM lazy field access inside async!</text>
+  <text x="95" y="286" class="p">- Fix: Use 'await sync_to_async(fn)()' OR select_related + async ORM cleanly.</text>
+  <text x="95" y="328" class="c">Run under ASGI (Uvicorn/Daphne); avoid mixing sync blocking middleware!</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Django Cache Framework + Redis Tiers</text>
+  <text x="695" y="176" class="p">4 Cache Tiers: Per-Site -&gt; @cache_page(60) View -&gt; {% cache %} Template</text>
+  <text x="695" y="212" class="ok">-&gt; Low-Level cache.get_or_set('key', build_fn, timeout=300)</text>
+  <text x="695" y="250" class="c">Django Built-In RedisCache (4.0+): Zero external cache wrapper required!</text>
+  <text x="695" y="290" class="w">Rule: Never use LocMemCache across Gunicorn workers (stale mismatch!)</text>
+  <text x="695" y="328" class="p">Use @vary_on_headers('Authorization') on cached API views carefully.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Celery Distributed Tasks, Retry Backoff &amp; Real-Time Channels</text>
+  <text x="95" y="504" class="c">@shared_task(bind=True, autoretry_for=(TimeoutError,), retry_backoff=True, max_retries=5)</text>
+  <text x="95" y="544" class="ok">Idempotent Task Rule: Pass primitive IDs (order_id=101), NOT serialized ORM models! Fetch fresh in worker.</text>
+  <text x="95" y="584" class="p">Schedule cron pipelines cleanly with Celery Beat; add Django Channels + channels-redis for WebSockets.</text>
+  <text x="95" y="624" class="w">Always enqueue Celery tasks via 'transaction.on_commit(lambda: task.delay(id))' so worker sees committed DB rows!</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Express Security Hardening: Helmet, CORS, Rate Limit &amp; Trust Proxy</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Helmet HTTP Security Headers &amp; CORS Matrix</text>
+  <text x="95" y="176" class="ok">app.use(helmet()) sets 10+ headers automatically:</text>
+  <text x="95" y="210" class="c">- Content-Security-Policy, HSTS, X-Content-Type-Options: nosniff</text>
+  <text x="95" y="248" class="w">CORS Trap: cors({ origin: '*', credentials: true }) FAILS in browsers!</text>
+  <text x="95" y="284" class="ok">Safe Allow-List: origin: (o, cb) =&gt; ALLOWED.has(o) ? cb(null,true) : deny</text>
+  <text x="95" y="328" class="p">Note: Preflight OPTIONS cache ('maxAge: 86400') cuts repeated OPTIONS calls!</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#fbbf24" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Proxy 'trust proxy' &amp; Rate-Limiter Trap</text>
+  <text x="695" y="176" class="w">Bug behind Nginx / Cloudflare / AWS ALB:</text>
+  <text x="695" y="210" class="p">Without app.set('trust proxy', 1), EVERY user looks like 127.0.0.1!</text>
+  <text x="695" y="246" class="w">1 noisy user triggers express-rate-limit -&gt; blocks ALL users globally!</text>
+  <text x="695" y="290" class="ok">Fix: app.set('trust proxy', 1) + RedisStore for multi-instance rate limits!</text>
+  <text x="695" y="328" class="c">Warn: Avoid trust proxy: true blindly (spoofable X-Forwarded-For!); pass hop count.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#f87171" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Additional Perimeter Defenses (HPP, Payload Caps &amp; CSRF)</text>
+  <text x="95" y="504" class="c">Apply stricter rate limiters specifically on '/api/auth/login' &amp; '/forgot-password' (e.g. 5 req / 15 min).</text>
+  <text x="95" y="544" class="ok">Cookie-Based APIs: Combine SameSite=Lax/Strict cookies + custom header or CSRF double-submit token on state writes.</text>
+  <text x="95" y="584" class="p">Block huge Slowloris / JSON attacks with bounded 'express.json({ limit: "100kb" })' &amp; reverse-proxy timeouts.</text>
+  <text x="95" y="624" class="w">Run 'npm audit' / Snyk in CI and never expose stack traces, .git, or .env routes statically.</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>
+    .t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}
+    .p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}
+    .ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}
+  </style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">DOM Event Flow: Capturing -&gt; Target -&gt; Bubbling &amp; Delegation</text>
+
+  <rect x="60" y="95" width="560" height="575" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="340" y="135" text-anchor="middle" class="h">3 Phases of DOM Event Propagation</text>
+  <rect x="115" y="165" width="450" height="90" rx="12" fill="#0f172a" stroke="#a78bfa"/>
+  <text x="340" y="200" text-anchor="middle" class="c">1. Capture Phase (Top Down)</text>
+  <text x="340" y="232" text-anchor="middle" class="p">document -&gt; &lt;ul&gt; -&gt; &lt;li&gt; (addEventListener(..., true))</text>
+
+  <line x1="340" y1="255" x2="340" y2="305" stroke="#a78bfa" stroke-width="3"/>
+  <rect x="115" y="305" width="450" height="90" rx="12" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="340" y="340" text-anchor="middle" class="ok">2. Target Phase (Clicked Button)</text>
+  <text x="340" y="372" text-anchor="middle" class="c">e.target === clicked &lt;button data-id="5"&gt;</text>
+
+  <line x1="340" y1="395" x2="340" y2="445" stroke="#fbbf24" stroke-width="3"/>
+  <rect x="115" y="445" width="450" height="95" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+  <text x="340" y="482" text-anchor="middle" class="w">3. Bubbling Phase (Bottom Up Default)</text>
+  <text x="340" y="514" text-anchor="middle" class="p">&lt;button&gt; -&gt; &lt;li&gt; -&gt; &lt;ul&gt; (e.currentTarget) -&gt; document</text>
+  <text x="340" y="595" text-anchor="middle" class="p">stopPropagation() stops parent bubbling; preventDefault() blocks</text>
+  <text x="340" y="622" text-anchor="middle" class="p">default form submit / anchor navigation</text>
+
+  <rect x="660" y="95" width="560" height="575" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="940" y="135" text-anchor="middle" class="h">Event Delegation Pattern (1 Listener vs 1,000)</text>
+  <rect x="695" y="175" width="490" height="190" rx="12" fill="#0f172a" stroke="#34d399"/>
+  <text x="715" y="210" class="c">ul.addEventListener('click', (e) =&gt; {</text>
+  <text x="715" y="242" class="c">  const btn = e.target.closest('button[data-id]');</text>
+  <text x="715" y="274" class="c">  if (!btn) return;</text>
+  <text x="715" y="306" class="c">  handleAction(btn.dataset.id);</text>
+  <text x="715" y="338" class="c">});</text>
+  <rect x="695" y="395" width="490" height="230" rx="12" fill="#0d2b2b" stroke="#38bdf8"/>
+  <text x="715" y="435" class="ok">Why Senior Devs Use Event Delegation:</text>
+  <text x="715" y="472" class="p">1. Memory O(1): 1 parent listener instead of 1,000 rows</text>
+  <text x="715" y="508" class="p">2. Dynamic Elements: New rows added via API work automatically</text>
+  <text x="715" y="544" class="p">3. closest() handles nested icons/spans inside buttons cleanly</text>
+  <text x="715" y="582" class="w">Note: blur / focus do not bubble — use focusin / focusout!</text>
+</svg>

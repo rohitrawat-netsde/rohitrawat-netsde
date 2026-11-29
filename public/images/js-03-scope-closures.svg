@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>
+    .t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}
+    .p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}
+    .ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}
+  </style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Lexical Scope Chain &amp; JavaScript Closures</text>
+  <rect x="60" y="95" width="600" height="575" rx="16" fill="#111936" stroke="#818cf8" stroke-width="2"/>
+  <text x="360" y="135" text-anchor="middle" class="h">Nested Lexical Scope &amp; Retained Heap Backpack</text>
+  <rect x="95" y="165" width="530" height="475" rx="14" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="115" y="198" class="c">Global Scope: const app = 'Shop';</text>
+  <rect x="130" y="220" width="460" height="390" rx="14" fill="#172554" stroke="#a78bfa" stroke-width="2"/>
+  <text x="150" y="255" class="c">function createCounter(start) { let count = start;</text>
+  <text x="150" y="284" class="ok">Outer frame pops, BUT 'count' moves to Heap Closure!</text>
+  <rect x="165" y="310" width="390" height="175" rx="12" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="185" y="346" class="c">return () =&gt; ++count;  // Inner Closure</text>
+  <text x="185" y="380" class="p">Keeps private access to 'count' across calls</text>
+  <text x="185" y="410" class="p">Lookup: Local -&gt; Outer Lexical -&gt; Global</text>
+  <text x="185" y="445" class="ok">Private encapsulation without exposing global var</text>
+  <text x="150" y="540" class="w">Classic Loop Pitfall:</text>
+  <text x="150" y="570" class="p">var shares 1 function binding (prints 3,3,3);</text>
+  <text x="150" y="596" class="ok">let creates fresh per-iteration binding (prints 0,1,2)</text>
+
+  <rect x="690" y="95" width="530" height="575" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="955" y="135" text-anchor="middle" class="h">Real-World Closure Use Cases</text>
+  <rect x="725" y="175" width="460" height="110" rx="12" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="745" y="210" class="c">1. Private State / Module Pattern</text>
+  <text x="745" y="242" class="p">Bank balance or API token hidden inside closure scope</text>
+  <rect x="725" y="305" width="460" height="110" rx="12" fill="#0f172a" stroke="#a78bfa"/>
+  <text x="745" y="340" class="c">2. Debounce / Throttle &amp; Memoize</text>
+  <text x="745" y="372" class="p">Retains timerId or cache Map between rapid UI calls</text>
+  <rect x="725" y="435" width="460" height="110" rx="12" fill="#0f172a" stroke="#fbbf24"/>
+  <text x="745" y="470" class="c">3. React Stale Closure Trap</text>
+  <text x="745" y="502" class="p">Use functional setCount(c =&gt; c + 1) inside stale effects</text>
+  <rect x="725" y="565" width="460" height="75" rx="12" fill="#064e3b"/>
+  <text x="955" y="608" text-anchor="middle" class="ok">Closure = Function + Captured Lexical Environment</text>
+</svg>

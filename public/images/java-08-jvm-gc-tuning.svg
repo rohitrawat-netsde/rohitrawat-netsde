@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">08. JVM Garbage Collectors: G1GC vs ZGC, Leaks &amp; JFR Profiling</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">G1GC (Default JDK 9-21+) Region Collector</text>
+  <text x="85" y="176" class="p">Divides Heap into ~2048 equal regions (Eden / Survivor / Old)</text>
+  <text x="85" y="212" class="ok">Targets predictable pause time (-XX:MaxGCPauseMillis=200)</text>
+  <text x="85" y="248" class="c">Mixed GC collects Young + highest-garbage Old regions first</text>
+  <text x="85" y="284" class="w">Humongous Objects (&gt;50% region) allocate straight in Old Gen!</text>
+  <text x="85" y="320" class="p">Evacuation failure triggers slow Full STW GC pause</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="675" y="138" class="h">Generational ZGC (JDK 21+: -XX:+UseZGC -XX:+ZGenerational)</text>
+  <text x="675" y="176" class="ok">Sub-millisecond pauses (&lt;1ms) independent of 100GB+ Heap!</text>
+  <text x="675" y="212" class="c">Colored pointers + Load Barriers compact concurrently</text>
+  <text x="675" y="248" class="p">Great for low-latency APIs, trading, huge in-memory caches</text>
+  <text x="675" y="284" class="p">Trade-off: slightly higher CPU overhead than G1/ParallelGC</text>
+  <text x="675" y="320" class="w">Container Rule: Use -XX:MaxRAMPercentage=75.0 (respects cgroups!)</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="85" y="440" class="h">Common Java Memory Leaks &amp; Production Profiling Workflow</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="115" y="504" class="w">Top 4 Production Heap Leaks</text>
+  <text x="115" y="538" class="p">1. Unbounded static Map / Guava cache without eviction</text>
+  <text x="115" y="570" class="p">2. ThreadLocal not cleared with remove() in pooled threads</text>
+  <text x="115" y="602" class="p">3. Custom equals/hashCode missing on Set/Map keys + listeners</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">Low-Overhead Diagnosis Toolkit</text>
+  <text x="685" y="538" class="c">-XX:+HeapDumpOnOutOfMemoryError + Eclipse MAT</text>
+  <text x="685" y="570" class="c">jcmd &lt;pid&gt; JFR.start duration=60s filename=app.jfr</text>
+  <text x="685" y="602" class="p">async-profiler flamegraphs (CPU + Allocation hotspots)</text>
+</svg>

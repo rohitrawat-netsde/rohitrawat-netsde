@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">10. Azure Monitor, Log Analytics KQL, App Insights &amp; FinOps</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Workspace-Based Application Insights + OpenTelemetry</text>
+  <text x="85" y="176" class="ok">Auto-correlates HTTP -&gt; Service Bus -&gt; SQL dependencies in App Map!</text>
+  <text x="85" y="212" class="c">Modern SDK: Azure Monitor OpenTelemetry Distro (replaced legacy AI)</text>
+  <text x="85" y="248" class="p">Logs &amp; traces land in central Log Analytics Workspace tables</text>
+  <text x="85" y="284" class="w">Cost Trap: 100% un-sampled Debug telemetry spikes Log Analytics bill!</text>
+  <text x="85" y="320" class="ok">Use Fixed/Adaptive Sampling (10-20%) + keep Daily Cap alert</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="675" y="138" class="h">KQL (Kusto Query Language) Incident Investigation</text>
+  <text x="675" y="176" class="c">AppRequests | where TimeGenerated &gt; ago(1h) and Success == false</text>
+  <text x="675" y="212" class="c">| summarize failCount=count(), p95=percentile(DurationMs,95) by Name</text>
+  <text x="675" y="248" class="p">Pivot by OperationId to trace failed request across microservices</text>
+  <text x="675" y="284" class="p">Configure Action Groups + Dynamic Threshold Metric Alerts</text>
+  <text x="675" y="320" class="w">Send Diagnostic Settings from Key Vault, SQL &amp; NSG to Log Analytics</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="85" y="440" class="h">Azure FinOps &amp; Well-Architected Cost Governance</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="115" y="504" class="ok">5 Quick Wins to Cut Cloud Spend 30-50%</text>
+  <text x="115" y="538" class="p">1. Tag everything (env, owner, costCenter) enforced via Azure Policy</text>
+  <text x="115" y="570" class="p">2. Auto-pause Dev SQL / Scale Dev AKS to 0 nodes overnight</text>
+  <text x="115" y="602" class="p">3. Delete unattached Managed Disks, unused Public IPs &amp; NAT GWs</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">Reservations, Savings Plans &amp; Ingestion Plans</text>
+  <text x="685" y="538" class="c">Azure Compute Savings Plan / 1-3yr Reserved Instances for prod</text>
+  <text x="685" y="570" class="p">Use Log Analytics Basic Logs tier for verbose audit/firewall dumps</text>
+  <text x="685" y="602" class="c">Set Subscription Budgets at 50% / 80% / 100% forecast alerts</text>
+</svg>

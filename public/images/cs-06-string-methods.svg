@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">C# System.String Complete Methods &amp; Zero-Copy ReadOnlySpan&lt;char&gt;</text>
+  <rect x="60" y="95" width="560" height="275" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Validation &amp; Trimming</text>
+  <text x="95" y="178" class="c">string.IsNullOrWhiteSpace("   ") -&gt; true</text>
+  <text x="95" y="216" class="c">string.IsNullOrEmpty("   ")      -&gt; false!</text>
+  <text x="95" y="254" class="c">raw.Trim() / TrimStart() / TrimEnd()</text>
+  <text x="95" y="298" class="ok">PadLeft(5, '0'): "42" -&gt; "00042"</text>
+
+  <rect x="660" y="95" width="560" height="275" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Searching &amp; Matching</text>
+  <text x="695" y="178" class="c">s.Contains(".net", StringComparison.OrdinalIgnoreCase)</text>
+  <text x="695" y="216" class="c">s.StartsWith("Ro") / EndsWith("Dev")</text>
+  <text x="695" y="254" class="c">s.IndexOf('|') / LastIndexOf('/') (-1 if missing)</text>
+  <text x="695" y="298" class="w">Always pass OrdinalIgnoreCase for safe fast checks</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="16" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="442" class="h">3. Slicing (Substring / Ranges) vs Zero-Allocation AsSpan()</text>
+  <text x="95" y="486" class="c">string name = clean[..5];          // Allocates new substring on Heap</text>
+  <text x="95" y="526" class="c">string fixed = clean.Replace("Dev", "Arch").Remove(12);</text>
+  <text x="95" y="566" class="ok">ReadOnlySpan&lt;char&gt; slice = clean.AsSpan(0, 5); // ZERO heap allocation!</text>
+  <text x="95" y="610" class="p">Every String method returns a NEW string because System.String is strictly immutable</text>
+</svg>

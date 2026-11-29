@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">FastAPI Routing: Path, Query, Body, Enums &amp; Modular APIRouter</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Parameter Binding Matrix &amp; Precedence Rule</text>
+  <text x="95" y="176" class="c">/items/{item_id}?q=fast  -&gt; Path vs Query inferred automatically!</text>
+  <text x="95" y="212" class="p">- BaseModel param -&gt; JSON Body (use Body(embed=True) for single fields)</text>
+  <text x="95" y="248" class="c">- Multi Query Lists: Annotated[list[str], Query()] -&gt; ?tag=a&amp;tag=b</text>
+  <text x="95" y="288" class="w">Route Order Trap: Declare '/users/me' BEFORE '/users/{user_id}'!</text>
+  <text x="95" y="328" class="ok">Enum Path Restriction: class Role(str, Enum) rejects invalid URL paths cleanly.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Modular Feature Routers ('APIRouter')</text>
+  <text x="695" y="176" class="c">router = APIRouter(prefix="/orders", tags=["Orders"],</text>
+  <text x="695" y="210" class="c">                   dependencies=[Depends(require_auth)])</text>
+  <text x="695" y="250" class="ok">Mount cleanly: app.include_router(orders.router, prefix="/api/v1")</text>
+  <text x="695" y="288" class="p">- Applies auth guards, OpenAPI tags &amp; 404 responses to all child routes at once!</text>
+  <text x="695" y="328" class="c">Header(..., convert_underscores=True) &amp; Cookie() parse headers natively.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Built-In Boundary Constraints, Union Bodies &amp; Status Codes</text>
+  <text x="95" y="504" class="c">Path(ge=1, le=99999) | Query(min_length=2, pattern="^[a-z]+$") | status.HTTP_201_CREATED</text>
+  <text x="95" y="544" class="ok">Auto Validation Errors: Invalid inputs return HTTP 422 Unprocessable Entity before endpoint code even executes!</text>
+  <text x="95" y="584" class="p">Use 'Annotated[FilterParams, Query()]' (FastAPI 0.115+!) to pack 6 query filters into one clean reusable BaseModel!</text>
+  <text x="95" y="624" class="w">Return Response(status_code=204) cleanly for DELETE routes with zero empty JSON serialization overhead.</text>
+</svg>

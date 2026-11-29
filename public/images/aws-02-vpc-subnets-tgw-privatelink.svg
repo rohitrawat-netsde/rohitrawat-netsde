@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">02. AWS VPC: Subnets, NAT vs IGW, Transit Gateway &amp; PrivateLink</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Public vs Private Subnet + 5 Reserved AWS IPs</text>
+  <text x="85" y="176" class="ok">Public Subnet: Route Table 0.0.0.0/0 -&gt; Internet Gateway (IGW)</text>
+  <text x="85" y="212" class="c">Private App Subnet: 0.0.0.0/0 -&gt; NAT Gateway (egress only!)</text>
+  <text x="85" y="248" class="p">Private Isolated DB Subnet: Zero 0.0.0.0/0 route (internal only)</text>
+  <text x="85" y="284" class="w">AWS reserves 5 IPs per subnet (.0, .1 GW, .2 DNS, .3 future, .255)</text>
+  <text x="85" y="320" class="w">Avoid IGW + NAT surprises: Deploy NAT GW in >= 2 AZs for HA!</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="675" y="138" class="h">Security Group (Stateful) vs NACL (Stateless)</text>
+  <text x="675" y="176" class="ok">Security Group (Instance/ENI): STATEFUL (auto-allows return)</text>
+  <text x="675" y="212" class="p">Supports Allow rules only; reference sg-app from sg-rds cleanly!</text>
+  <text x="675" y="248" class="w">NACL (Subnet Boundary): STATELESS (must open Ephemeral 1024-65535!)</text>
+  <text x="675" y="284" class="p">Evaluated in rule number order; supports explicit DENY blocks</text>
+  <text x="675" y="320" class="c">Never use SSH Bastion public IPs -&gt; Use AWS SSM Session Manager!</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="440" class="h">VPC Endpoints (Gateway vs Interface PrivateLink) &amp; Transit Gateway</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="115" y="504" class="ok">Stop Paying $0.045/GB NAT Gateway S3 Data Fees!</text>
+  <text x="115" y="538" class="c">Gateway Endpoint (FREE!): S3 &amp; DynamoDB via Route Table</text>
+  <text x="115" y="570" class="p">Interface Endpoint (AWS PrivateLink): Private ENI inside VPC</text>
+  <text x="115" y="602" class="p">for ECR, Secrets Manager, SQS, KMS &amp; SaaS producers</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">VPC Peering vs AWS Transit Gateway</text>
+  <text x="685" y="538" class="w">VPC Peering is non-transitive (N*(N-1)/2 mesh explodes at scale)</text>
+  <text x="685" y="570" class="ok">Transit Gateway: Regional Hub connecting 100s of VPCs + VPN/DX</text>
+  <text x="685" y="602" class="c">Enable VPC Flow Logs to S3/CloudWatch for packet audits</text>
+</svg>

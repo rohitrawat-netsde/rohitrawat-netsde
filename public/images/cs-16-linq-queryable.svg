@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.bad{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fb7185}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">C# LINQ: IEnumerable (In-Memory) vs IQueryable (SQL Tree)</text>
+  <rect x="60" y="95" width="560" height="335" rx="16" fill="#1b1220" stroke="#fb7185" stroke-width="2"/>
+  <text x="95" y="135" class="bad">IEnumerable&lt;T&gt; (Runs in C# RAM via Func&lt;&gt;)</text>
+  <text x="95" y="178" class="c">_db.Orders.ToList()       // Loads ALL 500k rows!</text>
+  <text x="95" y="212" class="c">  .Where(o =&gt; o.Total &gt; 100); // Filtered late in C#</text>
+  <text x="95" y="264" class="bad">SQL executed: SELECT * FROM Orders (No WHERE!)</text>
+  <text x="95" y="310" class="p">Calling .ToList() too early wastes network &amp; app RAM</text>
+  <text x="95" y="346" class="p">Use IEnumerable only for already-loaded in-memory lists</text>
+
+  <rect x="660" y="95" width="560" height="335" rx="16" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="ok">IQueryable&lt;T&gt; (Runs on SQL Server via Expression&lt;&gt;)</text>
+  <text x="695" y="178" class="c">_db.Orders.AsNoTracking()</text>
+  <text x="695" y="212" class="c">  .Where(o =&gt; o.Total &gt; 100).Take(5).ToListAsync();</text>
+  <text x="695" y="264" class="ok">SQL: SELECT TOP(5) ... FROM Orders WHERE Total &gt; 100</text>
+  <text x="695" y="310" class="p">Deferred Execution: builds 1 combined SQL until materialized</text>
+  <text x="695" y="346" class="p">Materializers: ToListAsync, FirstOrDefaultAsync, CountAsync</text>
+
+  <rect x="60" y="460" width="1160" height="210" rx="16" fill="#111936" stroke="#818cf8" stroke-width="2"/>
+  <text x="95" y="502" class="h">Deferred Execution Trap &amp; First vs Single</text>
+  <text x="95" y="542" class="c">Avoid enumerating same deferred query twice (runs DB SQL twice!) — materialize once when reused</text>
+  <text x="95" y="582" class="c">FirstOrDefault() = 0 or 1st match  |  SingleOrDefault() = 0 or throws InvalidOperation if &gt;1 match!</text>
+  <text x="95" y="620" class="ok">Always call .Any() instead of .Count() &gt; 0 to stop SQL Server on the first matched row!</text>
+</svg>

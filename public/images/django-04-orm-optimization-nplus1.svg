@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Django ORM Performance: N+1 Fixes, F()/Q(), &amp; Bulk Operations</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Eliminating N+1 Queries Cleanly</text>
+  <text x="95" y="176" class="ok">select_related('user', 'profile'): SQL INNER/LEFT JOIN (1 query!)</text>
+  <text x="95" y="210" class="p">- ONLY for ForeignKey &amp; OneToOneField single parent lookup.</text>
+  <text x="95" y="250" class="c">prefetch_related('tags', Prefetch('items', queryset=...)):</text>
+  <text x="95" y="284" class="p">- Emits 2 queries ('WHERE id IN (...)') + joins in Python! Best for M2M / reverse FK.</text>
+  <text x="95" y="328" class="w">Prefetch Trap: Calling .filter() later on prefetched set triggers NEW SQL query!</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Atomic F(), Q(), Annotations &amp; Projections</text>
+  <text x="695" y="176" class="c">F('stock') - 1: Compiles SQL 'SET stock = stock - 1' (zero race conditions!)</text>
+  <text x="695" y="214" class="ok">Q(paid=True) | ~Q(status='banned'): Complex OR / NOT SQL trees</text>
+  <text x="695" y="252" class="p">aggregate() returns 1 dict summary; annotate() adds field per row (Count/Sum).</text>
+  <text x="695" y="290" class="c">only() / defer() trim giant TEXT/JSON columns from SQL SELECT.</text>
+  <text x="695" y="328" class="w">values() / values_list(flat=True) return dicts/tuples skipping Model creation.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Bulk Operations, Connection Pooling (CONN_MAX_AGE) &amp; Profiling</text>
+  <text x="95" y="504" class="ok">bulk_create(objs, batch_size=1000) &amp; bulk_update() slash 1000 inserts from 5s down to ~40ms!</text>
+  <text x="95" y="544" class="w">Caveat: bulk_create / QuerySet.update() do NOT call Model.save() or trigger pre_save/post_save Signals!</text>
+  <text x="95" y="584" class="c">Postgres Connections: Set CONN_MAX_AGE=60 + CONN_HEALTH_CHECKS=True (4.1+) or pool via PgBouncer cleanly.</text>
+  <text x="95" y="624" class="p">Profile queries in dev using django-debug-toolbar / django-silk / connection.queries + EXPLAIN ANALYZE.</text>
+</svg>

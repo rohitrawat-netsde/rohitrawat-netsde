@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">C# Switch Expressions, Pattern Matching &amp; Iteration Loops</text>
+  <rect x="60" y="95" width="560" height="575" rx="16" fill="#111936" stroke="#818cf8" stroke-width="2"/>
+  <text x="95" y="138" class="h">Modern Pattern-Matching Switch Expressions</text>
+  <rect x="95" y="165" width="490" height="245" rx="12" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="115" y="200" class="c">string tier = order switch</text>
+  <text x="115" y="232" class="c">{</text>
+  <text x="115" y="264" class="c">  { IsVip: true, Total: &gt;= 5000m } =&gt; "Gold",</text>
+  <text x="115" y="296" class="c">  { Total: &gt;= 1000m and &lt; 5000m }  =&gt; "Silver",</text>
+  <text x="115" y="328" class="c">  null                             =&gt; "None",</text>
+  <text x="115" y="360" class="c">  _                                =&gt; "Standard"</text>
+  <text x="115" y="392" class="c">};</text>
+  <text x="95" y="455" class="ok">- Returns value directly; zero fall-through break bugs</text>
+  <text x="95" y="492" class="p">- Supports Relational (&gt;=), Logical (and/or/not), &amp; Property patterns</text>
+  <text x="95" y="529" class="w">- Compiler warns if a case is unreachable or non-exhaustive!</text>
+
+  <rect x="660" y="95" width="560" height="575" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="138" class="h">Choosing the Right Loop in C#</text>
+  <rect x="695" y="170" width="490" height="105" rx="12" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="715" y="205" class="c">for (int i = 0; i &lt; arr.Length; i++)</text>
+  <text x="715" y="238" class="p">Use when index access, reverse step, or in-place swap needed</text>
+  <rect x="695" y="295" width="490" height="105" rx="12" fill="#0d2b2b" stroke="#34d399"/>
+  <text x="715" y="330" class="c">foreach (var item in collection)</text>
+  <text x="715" y="363" class="ok">Safest read-only iteration over any IEnumerable; zero off-by-1</text>
+  <rect x="695" y="420" width="490" height="105" rx="12" fill="#0f172a" stroke="#a78bfa"/>
+  <text x="715" y="455" class="c">while (cond)  vs  do { ... } while (cond);</text>
+  <text x="715" y="488" class="p">while checks condition first; do-while runs body at least once</text>
+  <text x="695" y="575" class="w">Note: Modifying a List inside foreach throws InvalidOperationException!</text>
+  <text x="695" y="608" class="p">Use break (exit loop), continue (skip step), yield return (lazy stream)</text>
+</svg>

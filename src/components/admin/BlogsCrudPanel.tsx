@@ -164,9 +164,11 @@ export function BlogsCrudPanel() {
           <div>
             <h3>Course-Wise Hinglish Docs &amp; Interview Guides</h3>
             <p className="skill-summary">
-              Filter by course first (C#, SQL, .NET Core, JavaScript, React JS),
-              then search across Theory, Hinglish explanation, English interview
-              answers, and code examples.
+              Filter by course first (C#, SQL, .NET Core, JavaScript, React JS,
+              Angular, Node.js, Express.js, Python, FastAPI, Django, Java,
+              Spring Core, Spring Boot, Azure, AWS, DSA), then search across
+              Theory, Hinglish explanation, English interview answers, and code
+              examples.
             </p>
           </div>
           <div className="actions">
@@ -258,6 +260,17 @@ export function BlogsCrudPanel() {
 
                 <h4>{blog.title}</h4>
                 <p className="blog-summary">{blog.summary}</p>
+
+                {blog.diagramImage ? (
+                  <div className="blog-card-thumb-wrap">
+                    <img
+                      className="blog-card-thumb"
+                      src={resolveBlogAssetUrl(blog.diagramImage)}
+                      alt={blog.diagramCaption || `${blog.title} diagram`}
+                      loading="lazy"
+                    />
+                  </div>
+                ) : null}
 
                 <div className="blog-hinglish-box">
                   <span className="blog-box-label">Hinglish Explanation</span>

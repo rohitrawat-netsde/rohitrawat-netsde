@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Iterators, Lazy Generators (yield / yield from) &amp; Decorators</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Iterator Protocol &amp; Lazy Generators ('yield')</text>
+  <text x="95" y="176" class="c">Iterable: __iter__()  |  Iterator: __iter__() + __next__() (StopIteration)</text>
+  <text x="95" y="212" class="ok">yield pauses stack frame cleanly -&gt; produces 10M lines in O(1) RAM!</text>
+  <text x="95" y="248" class="p">- Single-Pass Exhaustion: Once consumed, looping twice yields nothing!</text>
+  <text x="95" y="286" class="c">- yield from sub_gen(): Delegates cleanly to nested sub-generators.</text>
+  <text x="95" y="328" class="w">itertools.islice / chain / batched (3.12+): Zero-copy lazy pipelines.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. LEGB Scope &amp; Decorators (@functools.wraps)</text>
+  <text x="695" y="176" class="c">Scope Order: Local -&gt; Enclosing (nonlocal) -&gt; Global -&gt; Built-in</text>
+  <text x="695" y="212" class="p">@dec stacks bottom-up: @A @B def f() === A(B(f))</text>
+  <text x="695" y="250" class="ok">ALWAYS add '@wraps(fn)' so __name__, __doc__ &amp; FastAPI signatures stay intact!</text>
+  <text x="695" y="288" class="c">Parameterized Decorator = 3-level closure: retry(n) -&gt; dec(fn) -&gt; wrap(*a)</text>
+  <text x="695" y="328" class="w">Built-ins: @functools.lru_cache(maxsize=256) / @cache memoize cleanly.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Coroutine Style '.send()' &amp; Decorator Method/Caching Traps</text>
+  <text x="95" y="504" class="w">lru_cache Memory Trap: Putting @lru_cache on an instance method pins 'self' forever preventing GC -&gt; Leak!</text>
+  <text x="95" y="544" class="ok">Fix: Put @lru_cache on standalone pure functions or store small bounded caches inside the instance.</text>
+  <text x="95" y="584" class="c">First-Class Functions: Forward arbitrary arguments flexibly using *args and **kwargs preserving call signatures.</text>
+  <text x="95" y="624" class="p">Typing Decorators (3.10+): Use ParamSpec ('P') &amp; TypeVar ('R') so IDE autocomplete works through wrappers!</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Angular Component Lifecycle Sequence, NG0100 Error &amp; DestroyRef</text>
+
+  <rect x="60" y="95" width="1160" height="195" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Exact Execution Timeline (Constructor -&gt; Init -&gt; View -&gt; Destroy)</text>
+  <text x="95" y="176" class="c">constructor() -&gt; ngOnChanges (on @Input changes) -&gt; ngOnInit (1x setup/API) -&gt; ngDoCheck</text>
+  <text x="95" y="214" class="ok">-&gt; ngAfterContentInit/Checked (projected &lt;ng-content&gt;) -&gt; ngAfterViewInit/Checked (DOM @ViewChild ready)</text>
+  <text x="95" y="254" class="w">-&gt; afterNextRender() / afterRender() [SSR-Safe DOM hooks in v17+] -&gt; ngOnDestroy / DestroyRef.onDestroy</text>
+
+  <rect x="60" y="320" width="560" height="350" rx="16" fill="#111936" stroke="#fbbf24" stroke-width="2"/>
+  <text x="95" y="360" class="h">2. Constructor vs ngOnInit + NG0100 Trap</text>
+  <text x="95" y="402" class="p">- Constructor: Only for DI ('inject()'); @Inputs NOT bound yet!</text>
+  <text x="95" y="438" class="ok">- ngOnInit: Inputs are populated; trigger HTTP / initial setup here.</text>
+  <text x="95" y="484" class="w">ExpressionChangedAfterItHasBeenCheckedError (NG0100):</text>
+  <text x="95" y="520" class="p">Thrown in Dev mode if ngAfterViewInit mutates bound parent state</text>
+  <text x="95" y="554" class="p">synchronously after Angular already checked template bindings!</text>
+  <text x="95" y="596" class="ok">Fix: Derive via Signals/computed() or avoid mutating in AfterViewInit.</text>
+
+  <rect x="660" y="320" width="560" height="350" rx="16" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="360" class="h">3. Modern Cleanup: DestroyRef &amp; takeUntilDestroyed()</text>
+  <text x="695" y="402" class="p">Legacy boilerplate needed a private destroy$ Subject + ngOnDestroy().</text>
+  <text x="695" y="444" class="ok">Angular 16–19 Clean Cleanup:</text>
+  <text x="695" y="484" class="c">private destroyRef = inject(DestroyRef);</text>
+  <text x="695" y="522" class="c">this.api.stream$.pipe(takeUntilDestroyed()).subscribe(...);</text>
+  <text x="695" y="566" class="p">Also works inside reusable utility functions by passing DestroyRef!</text>
+  <text x="695" y="608" class="ok">afterNextRender(() =&gt; initChart()) skips running on Node SSR server.</text>
+</svg>

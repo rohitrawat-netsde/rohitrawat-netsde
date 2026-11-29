@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">05. Azure Data Layer: Azure SQL, Cosmos DB &amp; Managed Redis</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Azure SQL Database (PaaS) — Architecture &amp; Auth</text>
+  <text x="85" y="176" class="ok">General Purpose (Remote Storage) vs Business Critical (Local SSD + Read Replica)</text>
+  <text x="85" y="212" class="c">Serverless Auto-Pause cuts cost in Dev/Test; Failover Groups give Geo-DR</text>
+  <text x="85" y="248" class="ok">Enable Entra-only Authentication + Managed Identity (Zero SQL passwords!)</text>
+  <text x="85" y="284" class="w">Cloud Retry Rule: Transient SQL throttling (40613) needs backoff retry!</text>
+  <text x="85" y="320" class="p">Keep Private Endpoint + Disable Public Access + TDE CMK encryption</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="675" y="138" class="h">Azure Cosmos DB — Global Distribution &amp; Partitioning</text>
+  <text x="675" y="176" class="ok">99.999% Multi-Region Writes SLA + Single-digit ms Point Reads (by id+PK)</text>
+  <text x="675" y="212" class="w">Hot Partition Trap: Poor PartitionKey (/country or /date) throttles (429)!</text>
+  <text x="675" y="248" class="ok">Pick high-cardinality balanced PK (/tenantId + /userId Hierarchical PK)</text>
+  <text x="675" y="284" class="c">5 Consistency Levels: Strong -&gt; Bounded Staleness -&gt; Session (Default) -&gt; Prefix -&gt; Eventual</text>
+  <text x="675" y="320" class="p">Change Feed streams inserts/updates atomically into Functions / Event Hubs</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="440" class="h">Azure Managed Redis / Cache for Redis &amp; RU Cost Discipline</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="115" y="504" class="ok">Cosmos DB RU Optimization</text>
+  <text x="115" y="538" class="p">Point Read (ReadItemAsync id + PK) = ~1 RU for 1KB!</text>
+  <text x="115" y="570" class="w">Cross-partition SELECT * fan-out burns huge RUs -&gt; avoid in hot path</text>
+  <text x="115" y="602" class="c">Trim Indexing Policy paths to only queried JSON fields</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">Azure Managed Redis Enterprise Patterns</text>
+  <text x="685" y="538" class="p">Use Entra ID token auth + Private Link + Zone Redundant Clustering</text>
+  <text x="685" y="570" class="p">Reuse singleton ConnectionMultiplexer; set maxmemory-policy volatile-lru</text>
+  <text x="685" y="602" class="c">Pair Read-Through / Cache-Aside with Cosmos Change Feed invalidation</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">05. AWS Databases: RDS/Aurora Multi-AZ, DynamoDB &amp; ElastiCache</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">RDS vs Aurora — Multi-AZ HA vs Read Replicas</text>
+  <text x="85" y="176" class="ok">RDS Multi-AZ (Sync Standby): High Availability failover ONLY (no reads!)</text>
+  <text x="85" y="212" class="c">Read Replicas (Async): Scale read-heavy reporting + cross-region DR</text>
+  <text x="85" y="248" class="ok">Amazon Aurora: Shared distributed 6-copy storage across 3 AZs!</text>
+  <text x="85" y="284" class="p">Aurora Serverless v2 scales ACUs in fractions of a second; up to 15 replicas</text>
+  <text x="85" y="320" class="w">Put RDS Proxy in front of Lambda/Serverless to prevent connection storms</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="675" y="138" class="h">Amazon DynamoDB — Single-Table &amp; Access Patterns</text>
+  <text x="675" y="176" class="ok">Design by Access Patterns FIRST! PK (Partition) + SK (Sort Key)</text>
+  <text x="675" y="212" class="w">NEVER Scan() in hot prod paths (reads entire table, slow &amp; pricey!)</text>
+  <text x="675" y="248" class="c">Use Query(PK, SK begins_with) + GSIs (Sparse indexes for alt queries)</text>
+  <text x="675" y="284" class="p">On-Demand Mode (spiky) vs Provisioned + Auto-Scaling (predictable)</text>
+  <text x="675" y="320" class="ok">DynamoDB Streams -> Lambda pipelines + TTL auto-expires items FREE!</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="440" class="h">ElastiCache (Valkey/Redis OSS) &amp; Consistency / Cost Hygiene</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="115" y="504" class="ok">ElastiCache Valkey (Drop-in Redis Open Source Fork)</text>
+  <text x="115" y="538" class="p">ElastiCache Serverless eliminates manual shard sizing &amp; ~33% cheaper on Valkey</text>
+  <text x="115" y="570" class="p">Enable In-Transit TLS + At-Rest KMS + IAM/AUTH token inside private subnet</text>
+  <text x="115" y="602" class="c">Use DAX in front of DynamoDB ONLY for microsecond read-heavy cache</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">Aurora Zero-ETL &amp; VPC Endpoint Rules</text>
+  <text x="685" y="538" class="p">Never expose RDS public IP -> isolated DB subnet + SG from app SG</text>
+  <text x="685" y="570" class="p">Always attach VPC Gateway Endpoint for DynamoDB (free backbone traffic)</text>
+  <text x="685" y="602" class="c">DynamoDB Strong Read (ConsistentRead=true) costs 2x Eventual RCU</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">06. Spring AOP Internals: JDK vs CGLIB Proxy &amp; Self-Invocation</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">JDK Dynamic Proxy vs CGLIB Subclass Proxy</text>
+  <text x="85" y="176" class="c">JDK Proxy (java.lang.reflect.Proxy): Requires interface</text>
+  <text x="85" y="210" class="p">Implements target interfaces; wraps InvocationHandler</text>
+  <text x="85" y="248" class="ok">CGLIB Proxy (Default in Spring Boot 2+ / 3+): Generates Subclass</text>
+  <text x="85" y="284" class="p">Works WITHOUT interface via MethodInterceptor</text>
+  <text x="85" y="320" class="w">CGLIB Limits: Cannot subclass final class or override final/private</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="675" y="138" class="h">The #1 Spring AOP Trap: Internal Self-Invocation</text>
+  <text x="675" y="176" class="p">Caller --&gt; [Proxy Wrapper] --&gt; target.outerMethod()</text>
+  <text x="675" y="212" class="w">Inside outerMethod(): this.innerTxMethod() bypasses Proxy!</text>
+  <text x="675" y="248" class="w">Result: @Transactional / @Async / @Cacheable SILENTLY IGNORED!</text>
+  <text x="675" y="284" class="ok">Fix 1 (Best): Move innerTxMethod() into separate Spring Bean</text>
+  <text x="675" y="320" class="c">Fix 2: Inject ObjectProvider&lt;Self&gt; or AopContext.currentProxy()</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="440" class="h">Aspect Vocabulary &amp; Advice Execution Order (@Order)</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="115" y="504" class="ok">@Around --&gt; @Before --&gt; Target Method</text>
+  <text x="115" y="538" class="c">Return? -&gt; @AfterReturning -&gt; @After -&gt; @Around tail</text>
+  <text x="115" y="570" class="w">Throws? -&gt; @AfterThrowing  -&gt; @After -&gt; @Around catch</text>
+  <text x="115" y="602" class="p">Lower @Order value = Outer Aspect (wraps first, exits last)</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">Spring AOP vs Full AspectJ Weaving</text>
+  <text x="685" y="538" class="p">Spring AOP: Runtime proxy, method-execution join points ONLY</text>
+  <text x="685" y="570" class="p">AspectJ: Compile/Load-time bytecode weaving (fields, private calls)</text>
+  <text x="685" y="602" class="c">Prefer custom @Timed / @Audit annotation pointcuts over broad *</text>
+</svg>

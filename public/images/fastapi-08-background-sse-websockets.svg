@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">BackgroundTasks vs Celery/ARQ, StreamingResponse, SSE &amp; WebSockets</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#fbbf24" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. FastAPI BackgroundTasks vs Celery / ARQ Workers</text>
+  <text x="95" y="176" class="c">BackgroundTasks: Runs AFTER HTTP response sent in SAME Uvicorn worker!</text>
+  <text x="95" y="212" class="p">- Best for tiny quick fire-and-forget work (&lt;1s audit log, small email).</text>
+  <text x="95" y="250" class="w">Trap: No retries, lost if container restarts, sync fn eats AnyIO threads!</text>
+  <text x="95" y="290" class="ok">Heavy Jobs (Video, ML, Invoices, Retries): Push to ARQ (async Redis) or Celery!</text>
+  <text x="95" y="328" class="p">Keep FastAPI HTTP pods lean and scale background worker pods separately.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. StreamingResponse &amp; Server-Sent Events (SSE / AI Tokens)</text>
+  <text x="695" y="176" class="c">return StreamingResponse(async_gen(), media_type="text/event-stream")</text>
+  <text x="695" y="212" class="ok">- Streams LLM tokens or 1GB CSV exports cleanly with flat O(1) RAM!</text>
+  <text x="695" y="250" class="w">Nginx Proxy Trap: Set 'X-Accel-Buffering: no' so Nginx doesn't delay chunks!</text>
+  <text x="695" y="290" class="c">Check 'await request.is_disconnected()' inside generator loop to stop early!</text>
+  <text x="695" y="328" class="p">Avoid consuming async DB sessions opened by yield Depends after response finishes!</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Real-Time Duplex WebSockets &amp; Multi-Worker Redis Pub/Sub Scaling</text>
+  <text x="95" y="504" class="c">@app.websocket("/ws/{room_id}") -&gt; await ws.accept() -&gt; while True: await ws.receive_text() / except WebSocketDisconnect:</text>
+  <text x="95" y="544" class="w">Multi-Worker Trap: Storing active sockets in a Python list breaks when running 4 Uvicorn workers (User A != Worker B!).</text>
+  <text x="95" y="584" class="ok">Solution: Broadcast cross-worker messages cleanly over Redis Pub/Sub (or Postgres LISTEN/NOTIFY).</text>
+  <text x="95" y="624" class="p">Always handle WebSocketDisconnect gracefully + authenticate handshake via Cookie or query subprotocol cleanly.</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">.NET 8+ Global Exception Handling: IExceptionHandler &amp; ProblemDetails</text>
+
+  <rect x="60" y="100" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="140" class="h">Chain of Handlers (Ordered in DI)</text>
+  <text x="95" y="182" class="c">app.UseExceptionHandler(); // Registers pipeline hook</text>
+  <text x="95" y="222" class="ok">Handler 1: ValidationExceptionHandler -&gt; 400 BadRequest</text>
+  <text x="95" y="256" class="p">Returns `true` if handled (stops chain cleanly!)</text>
+  <text x="95" y="294" class="c">Handler 2: GlobalFallbackHandler      -&gt; 500 Internal</text>
+  <text x="95" y="328" class="p">If Handler 1 returns `false`, passes down to Handler 2</text>
+
+  <rect x="660" y="100" width="560" height="295" rx="16" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="140" class="ok">Standardized RFC 7807 ProblemDetails JSON</text>
+  <text x="695" y="182" class="c">{</text>
+  <text x="695" y="212" class="c">  "type": "https://httpstatuses.io/404",</text>
+  <text x="695" y="242" class="c">  "title": "Order Not Found",</text>
+  <text x="695" y="272" class="c">  "status": 404,</text>
+  <text x="695" y="302" class="c">  "traceId": "00-8f3c...a1b"  // Correlates Serilog!</text>
+  <text x="695" y="332" class="c">}</text>
+
+  <rect x="60" y="425" width="1160" height="245" rx="16" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+  <text x="95" y="466" class="h">Why IExceptionHandler Beats Try-Catch in Controllers</text>
+  <text x="95" y="508" class="p">- Eliminates repetitive try-catch boilerplate across controllers and Minimal API endpoints</text>
+  <text x="95" y="546" class="ok">- Full Dependency Injection support inside handler (ILogger, IHostEnvironment, Metrics)</text>
+  <text x="95" y="584" class="w">- Security Rule: Hide exception.StackTrace in Production; expose `Detail` only in Development!</text>
+</svg>

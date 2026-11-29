@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Node Database Layer: Connection Pooling, Transactions &amp; Caching</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Connection Pools (pg / mysql2 / Prisma / Drizzle)</text>
+  <text x="95" y="176" class="w">Anti-Pattern: Opening a fresh DB TCP+TLS connection per HTTP route!</text>
+  <text x="95" y="212" class="ok">Solution: Single shared Pool initialized on boot, reused across requests</text>
+  <text x="95" y="250" class="c">- Formula check: Max Pool Connections across ALL pods &lt; DB limit</text>
+  <text x="95" y="286" class="p">- Always set connectionTimeoutMillis &amp; statement_timeout cleanly</text>
+  <text x="95" y="328" class="w">CRITICAL: In manual transactions, ALWAYS 'client.release()' inside finally!</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Redis Caching &amp; Stampede Protection</text>
+  <text x="695" y="176" class="c">Cache-Aside: Check Redis -&gt; Miss -&gt; Query DB -&gt; SET key EX ttl + jitter</text>
+  <text x="695" y="214" class="ok">TTL Jitter: Add random seconds to prevent mass simultaneous expiration!</text>
+  <text x="695" y="252" class="p">Single-Flight / Lock: Coalesce duplicate hot cache-miss fetches into 1 DB query</text>
+  <text x="695" y="294" class="c">Streams/Keyset Pagination: Avoid deep OFFSET 50000; use cursor WHERE id &gt; lastId</text>
+  <text x="695" y="334" class="w">Idempotency Keys: Prevent double charges on client network retries cleanly.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Atomic DB Transactions &amp; Event-Loop-Safe ORMs (Prisma / Drizzle / Knex)</text>
+  <text x="95" y="504" class="c">BEGIN -&gt; SELECT FOR UPDATE / Atomic UPDATE -&gt; COMMIT | catch -&gt; ROLLBACK -&gt; finally release()</text>
+  <text x="95" y="544" class="ok">Prevent N+1 Queries: Use JOINs, IN ($1) batching, or DataLoader instead of awaiting inside a 'for' loop!</text>
+  <text x="95" y="584" class="p">Drizzle ORM compiles zero-overhead SQL; Prisma excels in schema migrations &amp; strongly typed DX.</text>
+  <text x="95" y="624" class="w">Always wrap multi-row writes inside a transaction + retry transient deadlocks cleanly.</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Node.js API Security: Auth, JWT/Cookies, Hashing, CORS &amp; Rate Limiting</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Password Hashing &amp; Timing-Safe Tokens</text>
+  <text x="95" y="176" class="ok">Passwords: NEVER plain SHA-256! Use Argon2id or bcrypt (slow salted work!)</text>
+  <text x="95" y="212" class="c">HMAC / API Key Compare: crypto.timingSafeEqual() prevents timing side-channel</text>
+  <text x="95" y="250" class="w">JWT Warning: Payload is Base64Url ENCODED (readable!), NOT encrypted!</text>
+  <text x="95" y="286" class="p">Never put secrets in JWT claims; set short expiry (15m) + HttpOnly Refresh.</text>
+  <text x="95" y="328" class="ok">Rotate &amp; revoke Refresh Tokens in Redis/DB to support instant logout.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. CORS, Helmet Headers &amp; Cookie Defense</text>
+  <text x="695" y="176" class="c">Cookies: httpOnly: true, secure: true, sameSite: 'lax' / 'strict'</text>
+  <text x="695" y="212" class="w">CORS Trap: origin: '*' + credentials: true is INVALID &amp; dangerous!</text>
+  <text x="695" y="248" class="ok">Allow-list explicit frontend origins cleanly in CORS middleware.</text>
+  <text x="695" y="292" class="p">Helmet sets X-Content-Type-Options, HSTS &amp; strict CSP headers.</text>
+  <text x="695" y="328" class="c">Validate req.body with Zod / Joi BEFORE hitting DB controllers.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#f87171" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Rate Limiting (Redis), ReDoS &amp; Injection Defenses</text>
+  <text x="95" y="504" class="c">Distributed Rate Limiting: Store counters in Redis (not in-memory) so multi-pod clusters enforce globally!</text>
+  <text x="95" y="544" class="w">Avoid Prototype Pollution: Never merge raw req.body blindly into target['__proto__']; use Zod allow-listed fields.</text>
+  <text x="95" y="584" class="ok">Prevent SQL/NoSQL Injection: Always use parameterized queries ($1, @p1) &amp; reject raw object operators ($gt).</text>
+  <text x="95" y="624" class="p">Watch out for ReDoS (Catastrophic backtracking Regex) that freezes the single-threaded Event Loop!</text>
+</svg>

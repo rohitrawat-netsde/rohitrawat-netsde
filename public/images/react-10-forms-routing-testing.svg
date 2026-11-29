@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">React Production Engineering: Forms, Routing, Security &amp; Testing</text>
+
+  <rect x="60" y="95" width="560" height="285" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Controlled vs Uncontrolled Forms (React Hook Form)</text>
+  <text x="95" y="176" class="c">Controlled: value={text} + onChange =&gt; instant validation / masking</text>
+  <text x="95" y="212" class="ok">Uncontrolled: ref + FormData / React Hook Form =&gt; zero per-key render!</text>
+  <text x="95" y="252" class="p">- Large 40-field enterprise forms freeze if controlled via parent useState</text>
+  <text x="95" y="294" class="ok">Best Stack: React Hook Form + Zod schema (typed client + server rules)</text>
+  <text x="95" y="336" class="w">File inputs (&lt;input type="file"&gt;) are ALWAYS uncontrolled read-only refs.</text>
+
+  <rect x="660" y="95" width="560" height="285" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. SPA Routing, Protected Routes &amp; GitHub Pages</text>
+  <text x="695" y="176" class="c">BrowserRouter: Clean /blogs/react-js URLs (needs server 404-&gt;index fallback)</text>
+  <text x="695" y="212" class="p">HashRouter: Uses /#/blogs/react-js -&gt; safe zero-config on static hosts</text>
+  <text x="695" y="252" class="ok">ProtectedRoute: Checks Auth state -&gt; &lt;Outlet /&gt; or &lt;Navigate replace /&gt;</text>
+  <text x="695" y="294" class="w">Auth Token Security: Prefer HttpOnly Secure SameSite Cookies over localStorage</text>
+  <text x="695" y="336" class="p">(prevents XSS scripts from exfiltrating JWT tokens cleanly).</text>
+
+  <rect x="60" y="410" width="1160" height="260" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="452" class="h">3. Security Hardening &amp; Testing Strategy (Vitest + React Testing Library)</text>
+  <text x="95" y="494" class="w">Security: Never trust raw dangerouslySetInnerHTML without DOMPurify; validate href protocols (block javascript:)</text>
+  <text x="95" y="536" class="ok">RTL Philosophy: "Test how users interact, NOT internal component state or private methods!"</text>
+  <text x="95" y="576" class="c">getByRole('button', { name: /save/i }) -&gt; await userEvent.click(btn) -&gt; expect(screen.getByText(...)).toBeVisible()</text>
+  <text x="95" y="618" class="p">Use MSW (Mock Service Worker) to stub network HTTP calls cleanly instead of mocking fetch implementation details.</text>
+</svg>

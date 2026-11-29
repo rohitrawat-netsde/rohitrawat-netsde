@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">06. Spring Security 6: FilterChain Lambda DSL, JWT &amp; CORS</text>
+
+  <rect x="60" y="100" width="1160" height="255" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Spring Security 6 Architecture (DelegatingFilterProxy -&gt; SecurityFilterChain)</text>
+  <text x="85" y="176" class="c">Req -&gt; CorsFilter -&gt; SecurityContextHolderFilter -&gt; BearerTokenAuthFilter (JWT) -&gt; AuthorizationFilter</text>
+  <text x="85" y="214" class="ok">Modern Boot 3 Bean Style: @Bean SecurityFilterChain (NO WebSecurityConfigurerAdapter!)</text>
+  <text x="85" y="250" class="c">.sessionManagement(s -&gt; s.sessionCreationPolicy(STATELESS)) + .csrf(CsrfConfigurer::disable) for pure Bearer APIs</text>
+  <text x="85" y="286" class="w">Trap: Cookie auth MUST keep CSRF ON! Disable CSRF ONLY when tokens never auto-send via browser cookies</text>
+  <text x="85" y="320" class="p">401 Unauthorized (AuthenticationEntryPoint) vs 403 Forbidden (AccessDeniedHandler)</text>
+
+  <rect x="60" y="385" width="560" height="285" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="423" class="h">OAuth2 Resource Server vs Custom OncePerRequestFilter</text>
+  <text x="85" y="460" class="ok">oauth2ResourceServer(o -&gt; o.jwt(Customizer.withDefaults()))</text>
+  <text x="85" y="496" class="p">Built-in JWKS key rotation + signature + exp claim checks</text>
+  <text x="85" y="532" class="p">Custom JwtFilter extends OncePerRequestFilter -&gt; populates</text>
+  <text x="85" y="566" class="c">SecurityContextHolder.getContext().setAuthentication(...)</text>
+  <text x="85" y="602" class="w">NEVER register JwtFilter as both @Component AND inside FilterChain</text>
+  <text x="85" y="636" class="p">without FilterRegistrationBean.setEnabled(false) -&gt; runs twice!</text>
+
+  <rect x="650" y="385" width="570" height="285" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="675" y="423" class="h">CORS Order + @EnableMethodSecurity (@PreAuthorize)</text>
+  <text x="675" y="460" class="c">Always enable .cors(withDefaults()) BEFORE AuthFilter</text>
+  <text x="675" y="496" class="p">so browser OPTIONS preflight passes without 401 rejection!</text>
+  <text x="675" y="532" class="ok">@PreAuthorize("hasRole('ADMIN') or #userId == authentication.name")</text>
+  <text x="675" y="566" class="p">Passwords MUST use PasswordEncoderFactories (BCrypt/Argon2)</text>
+  <text x="675" y="602" class="c">Virtual Threads safe: SecurityContext uses ThreadLocal cleanup</text>
+  <text x="675" y="636" class="p">Use SecurityMockMvcRequestPostProcessors.jwt() in tests</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.bad{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fb7185}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">C# Async/Await: Task.WhenAll, ValueTask &amp; Deadlock Safety</text>
+  <rect x="60" y="95" width="560" height="310" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">Non-Blocking I/O State Machine</text>
+  <text x="95" y="178" class="c">await httpClient.GetAsync(url, ct);</text>
+  <text x="95" y="216" class="ok">- Frees ThreadPool thread back to serve other HTTP users</text>
+  <text x="95" y="254" class="p">- When network completes, continuation resumes cleanly</text>
+  <text x="95" y="294" class="c">Task.WhenAll(t1, t2) -&gt; Parallel I/O latency = max(t1, t2)</text>
+  <text x="95" y="332" class="p">Pass CancellationToken (ct) so aborted client requests stop DB work</text>
+
+  <rect x="660" y="95" width="560" height="310" rx="16" fill="#1b1220" stroke="#fb7185" stroke-width="2"/>
+  <text x="695" y="135" class="bad">Dangerous Anti-Patterns (.Result &amp; async void)</text>
+  <text x="695" y="178" class="c">var data = GetDataAsync().Result;  // BLOCKS thread!</text>
+  <text x="695" y="216" class="bad">- Causes ThreadPool starvation &amp; UI/legacy ASP.NET deadlocks</text>
+  <text x="695" y="256" class="c">async void Save() { throw ... }  // CRASHES process!</text>
+  <text x="695" y="294" class="p">- Callers cannot await; exceptions bypass try/catch blocks</text>
+  <text x="695" y="332" class="ok">Fix: "Async all the way" returning Task / Task&lt;T&gt;</text>
+
+  <rect x="60" y="435" width="1160" height="235" rx="16" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="476" class="h">ValueTask&lt;T&gt; Optimization &amp; ConfigureAwait</text>
+  <text x="95" y="518" class="c">public ValueTask&lt;User?&gt; GetCachedAsync(int id) =&gt; cache.TryGet(id, out var u) ? new(u) : new(LoadAsync(id));</text>
+  <text x="95" y="558" class="ok">- Zero Task heap allocation when result returns synchronously from hot memory cache!</text>
+  <text x="95" y="596" class="p">- Never await a ValueTask twice; convert with .AsTask() if shared concurrency is needed</text>
+</svg>

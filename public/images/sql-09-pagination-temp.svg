@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.bad{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fb7185}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">SQL Server Pagination (OFFSET vs Keyset) &amp; Temp Storage</text>
+  <rect x="60" y="95" width="560" height="285" rx="16" fill="#1b1220" stroke="#fb7185" stroke-width="2"/>
+  <text x="95" y="135" class="bad">OFFSET-FETCH Deep Page Slowdown</text>
+  <text x="95" y="178" class="c">ORDER BY OrderId OFFSET 500000 ROWS FETCH NEXT 20</text>
+  <text x="95" y="218" class="p">Engine still scans &amp; discards 500,000 rows every call!</text>
+  <text x="95" y="264" class="p">Fine for admin pages 1..50; slow for million-row feeds</text>
+
+  <rect x="660" y="95" width="560" height="285" rx="16" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="ok">Keyset / Seek Pagination — O(log N)</text>
+  <text x="695" y="178" class="c">WHERE OrderId &gt; @LastSeenId ORDER BY OrderId</text>
+  <text x="695" y="218" class="ok">Jumps straight via Index Seek regardless of page depth!</text>
+  <text x="695" y="264" class="p">Zero duplicate/skipped rows if new rows insert live</text>
+
+  <rect x="60" y="410" width="1160" height="260" rx="16" fill="#111936" stroke="#818cf8" stroke-width="2"/>
+  <text x="95" y="452" class="h">#LocalTemp vs ##GlobalTemp vs @TableVariable vs CTE</text>
+  <text x="95" y="494" class="c">#TempTable: Lives in tempdb, supports Indexes &amp; Stats (BEST for 1,000+ intermediate rows)</text>
+  <text x="95" y="534" class="c">@TableVar:  Scoped to batch, NO statistics (historically estimates 1 row), stays intact on ROLLBACK</text>
+  <text x="95" y="574" class="c">##Global:   Shared across all sessions until creator drops | CTE: Zero temp persistence (single query)</text>
+</svg>

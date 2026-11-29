@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>
+    .t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}
+    .p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}
+    .ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}
+  </style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">JavaScript Event Loop: Call Stack, Microtasks vs Macrotasks</text>
+
+  <rect x="60" y="95" width="350" height="390" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="235" y="135" text-anchor="middle" class="h">1. Call Stack (Sync First)</text>
+  <rect x="90" y="170" width="290" height="70" rx="10" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="235" y="210" text-anchor="middle" class="c">console.log('1: Start')</text>
+  <rect x="90" y="260" width="290" height="70" rx="10" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="235" y="300" text-anchor="middle" class="c">console.log('2: End')</text>
+  <text x="235" y="390" text-anchor="middle" class="ok">All synchronous lines</text>
+  <text x="235" y="418" text-anchor="middle" class="ok">must empty Stack FIRST</text>
+
+  <rect x="455" y="95" width="370" height="390" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="640" y="135" text-anchor="middle" class="h">2. Browser Web APIs &amp; Event Loop</text>
+  <rect x="485" y="170" width="310" height="90" rx="12" fill="#0f172a" stroke="#a78bfa"/>
+  <text x="640" y="206" text-anchor="middle" class="p">Web APIs run timers / fetch</text>
+  <text x="640" y="234" text-anchor="middle" class="c">setTimeout(fn, 0) | fetch()</text>
+  <rect x="485" y="295" width="310" height="150" rx="14" fill="#1e1b4b" stroke="#34d399" stroke-width="2"/>
+  <text x="640" y="335" text-anchor="middle" class="ok">EVENT LOOP RULE</text>
+  <text x="640" y="368" text-anchor="middle" class="p">Stack empty? --&gt;</text>
+  <text x="640" y="396" text-anchor="middle" class="ok">1) Drain ALL Microtasks first!</text>
+  <text x="640" y="424" text-anchor="middle" class="w">2) Take ONE Macrotask</text>
+
+  <rect x="865" y="95" width="355" height="185" rx="16" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="1042" y="135" text-anchor="middle" class="ok">High Priority: Microtask Queue</text>
+  <text x="895" y="172" class="c">- Promise.then / catch / finally</text>
+  <text x="895" y="204" class="c">- await continuation</text>
+  <text x="895" y="236" class="c">- queueMicrotask() / MutationObserver</text>
+
+  <rect x="865" y="300" width="355" height="185" rx="16" fill="#1b1220" stroke="#fbbf24" stroke-width="2"/>
+  <text x="1042" y="340" text-anchor="middle" class="w">Normal Priority: Macrotask Queue</text>
+  <text x="895" y="376" class="c">- setTimeout / setInterval</text>
+  <text x="895" y="408" class="c">- UI Click / Scroll DOM Events</text>
+  <text x="895" y="440" class="c">- MessageChannel / I/O callbacks</text>
+
+  <rect x="60" y="515" width="1160" height="155" rx="16" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
+  <text x="95" y="555" class="h">Guaranteed Execution Order Summary</text>
+  <text x="95" y="595" class="c">Sync Stack  ---&gt;  Entire Microtask Queue (incl. nested Promises)  ---&gt;  Next Render / 1 Macrotask</text>
+  <text x="95" y="632" class="w">Pitfall: Infinite nested microtasks can starve UI painting &amp; setTimeout!</text>
+</svg>

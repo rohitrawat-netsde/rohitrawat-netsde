@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Pydantic v2 Models, Response Filtering &amp; Data Leak Prevention</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Request In vs DB Entity vs Response Out Split</text>
+  <text x="95" y="176" class="c">UserIn (email, plain_password) -&gt; hashes before SQLAlchemy UserInDB</text>
+  <text x="95" y="212" class="ok">UserOut (id, email, created_at) -&gt; NEVER includes hashed_password!</text>
+  <text x="95" y="252" class="w">Why 'response_model=UserOut' Matters Even With Return Type Hints:</text>
+  <text x="95" y="288" class="p">- Filters OUT unlisted ORM attributes automatically so secrets NEVER leak!</text>
+  <text x="95" y="328" class="c">- Set 'model_config = ConfigDict(from_attributes=True)' for ORM objects.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Pydantic v2 Validators, Config &amp; Computed Fields</text>
+  <text x="695" y="176" class="c">@field_validator('email') -&gt; normalize / check single field cleanly</text>
+  <text x="695" y="212" class="c">@model_validator(mode='after') -&gt; cross-field password_match check</text>
+  <text x="695" y="250" class="ok">ConfigDict(extra='forbid') -&gt; Rejects unknown Mass-Assignment fields (422!)</text>
+  <text x="695" y="288" class="p">@computed_field derives dynamic API response properties cleanly.</text>
+  <text x="695" y="328" class="w">Strict Mode: ConfigDict(strict=True) blocks "123" -&gt; int silent coercion.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Performance Serialization, Discriminated Unions &amp; Partial PATCH</text>
+  <text x="95" y="504" class="c">response_model_exclude_unset=True -&gt; Skips serializing default None fields for lean JSON payloads!</text>
+  <text x="95" y="544" class="ok">PATCH Rule: Use 'payload.model_dump(exclude_unset=True)' so omitted JSON keys don't overwrite DB values with None!</text>
+  <text x="95" y="584" class="p">Discriminated Union: Annotated[CardPay | UpiPay, Field(discriminator="method")] gives O(1) Rust union parsing!</text>
+  <text x="95" y="624" class="w">BaseSettings ('pydantic-settings') + @lru_cache loads &amp; validates .env secrets cleanly once at startup.</text>
+</svg>

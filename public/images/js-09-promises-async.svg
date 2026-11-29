@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>
+    .t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}
+    .p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}
+    .ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.bad{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fb7185}
+  </style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">JS Promises Lifecycle, Async/Await &amp; 4 Combinators</text>
+
+  <rect x="60" y="95" width="1160" height="165" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">Promise State Machine (Settled Once — Never Changes Again)</text>
+  <rect x="130" y="165" width="230" height="68" rx="12" fill="#1e293b" stroke="#fbbf24"/>
+  <text x="245" y="205" text-anchor="middle" class="c">PENDING</text>
+  <line x1="360" y1="185" x2="510" y2="168" stroke="#34d399" stroke-width="3"/>
+  <rect x="515" y="140" width="290" height="52" rx="12" fill="#0d2b2b" stroke="#34d399"/>
+  <text x="660" y="172" text-anchor="middle" class="ok">FULFILLED (value) -&gt; .then / await</text>
+  <line x1="360" y1="215" x2="510" y2="232" stroke="#fb7185" stroke-width="3"/>
+  <rect x="515" y="204" width="290" height="52" rx="12" fill="#2a1521" stroke="#fb7185"/>
+  <text x="660" y="236" text-anchor="middle" class="bad">REJECTED (err) -&gt; .catch / try-catch</text>
+  <rect x="855" y="160" width="320" height="80" rx="12" fill="#0f172a" stroke="#a78bfa"/>
+  <text x="1015" y="194" text-anchor="middle" class="c">.finally(() =&gt; cleanup())</text>
+  <text x="1015" y="222" text-anchor="middle" class="p">Runs for both resolve &amp; reject</text>
+
+  <rect x="60" y="290" width="560" height="380" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="330" class="h">4 Promise Combinators Comparison</text>
+  <text x="95" y="375" class="ok">Promise.all([p1, p2])</text>
+  <text x="95" y="400" class="p">Waits for ALL; fails fast on FIRST rejection</text>
+  <text x="95" y="445" class="ok">Promise.allSettled([p1, p2])</text>
+  <text x="95" y="470" class="p">Waits for ALL; returns status+value/reason for each</text>
+  <text x="95" y="515" class="c">Promise.race([p1, timeout])</text>
+  <text x="95" y="540" class="p">Settles with FIRST settled promise (resolve OR reject)</text>
+  <text x="95" y="585" class="c">Promise.any([cdn1, cdn2])</text>
+  <text x="95" y="610" class="p">Resolves on FIRST fulfillment; AggregateError if all fail</text>
+
+  <rect x="650" y="290" width="570" height="380" rx="16" fill="#111936" stroke="#818cf8" stroke-width="2"/>
+  <text x="685" y="330" class="h">Sequential vs Parallel Async/Await Performance</text>
+  <rect x="685" y="360" width="500" height="125" rx="12" fill="#2a1521" stroke="#fb7185"/>
+  <text x="705" y="394" class="bad">Slow Waterfall (Sequential 400ms + 400ms = 800ms):</text>
+  <text x="705" y="428" class="c">const user = await fetchUser();</text>
+  <text x="705" y="456" class="c">const orders = await fetchOrders();</text>
+  <rect x="685" y="510" width="500" height="125" rx="12" fill="#0d2b2b" stroke="#34d399"/>
+  <text x="705" y="544" class="ok">Fast Parallel Execution (Max 400ms Total):</text>
+  <text x="705" y="578" class="c">const [user, orders] = await Promise.all([</text>
+  <text x="705" y="606" class="c">  fetchUser(), fetchOrders()]);</text>
+</svg>

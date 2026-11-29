@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Performance Optimization: Referential Equality, Memoization &amp; Lazy Split</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#fbbf24" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Why React.memo Breaks Without Stable Refs</text>
+  <text x="95" y="176" class="c">Parent Re-Renders -&gt; Every inline {} and () =&gt; {} gets NEW address!</text>
+  <text x="95" y="212" class="w">Object.is(prevProps.onSave, nextProps.onSave) === FALSE</text>
+  <text x="95" y="248" class="p">Result: React.memo(Child) STILL re-renders (memo wasted!)</text>
+  <text x="95" y="294" class="ok">Solution Trio:</text>
+  <text x="95" y="328" class="c">React.memo(Child) + useCallback(fn, deps) + useMemo(obj, deps)</text>
+  <text x="95" y="362" class="p">Cheaper fix: Move fast-changing state DOWN or pass JSX children.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. useMemo vs useCallback (Mental Model)</text>
+  <rect x="695" y="160" width="490" height="86" rx="10" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="715" y="195" class="c">useMemo(() =&gt; computeHeavy(list), [list])</text>
+  <text x="715" y="226" class="p">Caches the RETURN VALUE (array, stats, style object)</text>
+  <rect x="695" y="266" width="490" height="86" rx="10" fill="#0f172a" stroke="#a78bfa"/>
+  <text x="715" y="301" class="c">useCallback((id) =&gt; toggle(id), [toggle])</text>
+  <text x="715" y="332" class="p">Caches the FUNCTION REFERENCE itself (for memo children)</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Code Splitting with React.lazy + Suspense &amp; React Compiler (19)</text>
+  <text x="95" y="504" class="c">const AdminCharts = lazy(() =&gt; import('./AdminCharts')); // Separate JS chunk loaded on demand!</text>
+  <text x="95" y="544" class="p">&lt;Suspense fallback={&lt;Spinner /&gt;}&gt;&lt;AdminCharts /&gt;&lt;/Suspense&gt; -&gt; Shrinks initial FCP/LCP bundle size</text>
+  <text x="95" y="586" class="ok">Large Lists: Virtualization (@tanstack/react-virtual) renders only ~15 visible DOM rows out of 50,000.</text>
+  <text x="95" y="626" class="w">Note: Don't spam useMemo everywhere on cheap math; profile wasted renders with React DevTools Profiler first!</text>
+</svg>

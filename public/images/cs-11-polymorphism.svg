@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.bad{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fb7185}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">C# Polymorphism: virtual + override vs Method Hiding (new)</text>
+  <rect x="60" y="95" width="560" height="340" rx="16" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="ok">Runtime Polymorphism: virtual + override</text>
+  <text x="95" y="178" class="c">Base:    public virtual string Notify() =&gt; "Base";</text>
+  <text x="95" y="214" class="c">Derived: public override string Notify() =&gt; "Email";</text>
+  <text x="95" y="264" class="c">Base obj = new EmailNotification();</text>
+  <text x="95" y="300" class="c">obj.Notify();  --&gt;  "Email" (Runtime Type!)</text>
+  <text x="95" y="352" class="ok">V-Table dispatches dynamically to actual heap instance type</text>
+
+  <rect x="660" y="95" width="560" height="340" rx="16" fill="#1b1220" stroke="#fb7185" stroke-width="2"/>
+  <text x="695" y="135" class="bad">Compile-Time Shadowing: new Modifier</text>
+  <text x="695" y="178" class="c">Base:    public string Notify() =&gt; "Base";</text>
+  <text x="695" y="214" class="c">Derived: public new string Notify() =&gt; "Email";</text>
+  <text x="695" y="264" class="c">Base obj = new EmailNotification();</text>
+  <text x="695" y="300" class="c">obj.Notify();  --&gt;  "Base" (Variable Type Trap!)</text>
+  <text x="695" y="352" class="bad">Ignores derived method when held via Base variable</text>
+
+  <rect x="60" y="465" width="1160" height="205" rx="16" fill="#111936" stroke="#818cf8" stroke-width="2"/>
+  <text x="95" y="505" class="h">abstract class vs sealed class</text>
+  <text x="95" y="546" class="c">abstract class: Cannot be instantiated; shares state, constructors &amp; abstract contracts</text>
+  <text x="95" y="584" class="c">sealed class: Prevents further inheritance (gives JIT devirtualization speed boost!)</text>
+  <text x="95" y="622" class="ok">Favor Composition ("has-a") + Interfaces over deep multi-level inheritance chains</text>
+</svg>

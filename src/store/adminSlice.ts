@@ -353,7 +353,22 @@ const adminSlice = createSlice({
         state.blogsSeededInRtdb = false;
       } else {
         state.blogsSeededInRtdb = true;
-        state.blogs = action.payload;
+        const defaultById = new Map(DEFAULT_BLOGS.map((b) => [b.id, b]));
+        const rtdbById = new Map(action.payload.map((b) => [b.id, b]));
+
+        // Keep RTDB posts (upgrading starter entries that lack newly added diagrams)
+        const mergedRtdb = action.payload.map((rtdbBlog) => {
+          const starter = defaultById.get(rtdbBlog.id);
+          if (!starter) return rtdbBlog;
+          if (!rtdbBlog.diagramImage && starter.diagramImage) {
+            return { ...rtdbBlog, ...starter };
+          }
+          return { ...starter, ...rtdbBlog };
+        });
+
+        // Include newly added built-in course lessons not yet synced to RTDB
+        const missingDefaults = DEFAULT_BLOGS.filter((d) => !rtdbById.has(d.id));
+        state.blogs = [...mergedRtdb, ...missingDefaults];
       }
     },
     setDailyLogsFromRtdb(

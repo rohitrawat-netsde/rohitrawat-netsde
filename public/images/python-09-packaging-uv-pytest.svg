@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Modern Python Packaging (pyproject.toml &amp; uv) &amp; Pytest Mastery</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. pyproject.toml &amp; Ultra-Fast 'uv' Stack</text>
+  <text x="95" y="176" class="p">Unified PEP 517/621 standard replaces messy setup.py + requirements.txt!</text>
+  <text x="95" y="212" class="ok">'uv' (Astral Rust toolchain): Replaces pip + venv + pyenv + poetry (10-100x faster!)</text>
+  <text x="95" y="250" class="c">uv sync --locked   // Reproducible uv.lock exact wheel installs in CI</text>
+  <text x="95" y="288" class="p">'src/' layout prevents tests accidentally importing unbuilt local root code!</text>
+  <text x="95" y="328" class="w">Lint &amp; Format in milliseconds via 'ruff check' + 'ruff format'.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Import Resolution &amp; Relative Import Rules</text>
+  <text x="695" y="176" class="c">sys.path order: Script dir / CWD -&gt; PYTHONPATH -&gt; venv site-packages</text>
+  <text x="695" y="212" class="w">Shadowing Trap: NEVER name a file 'random.py' or 'json.py' (blocks stdlib!)</text>
+  <text x="695" y="250" class="p">Run packages as modules: 'python -m my_pkg.cli' (keeps __package__ intact).</text>
+  <text x="695" y="288" class="ok">Never use 'if __name__ == "__main__":' without protecting scripts cleanly.</text>
+  <text x="695" y="328" class="p">Isolate dependencies strictly per project inside '.venv' virtual environments.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Pytest Engineering: Fixtures (yield Teardown), Parametrize &amp; Mocking</text>
+  <text x="95" y="504" class="c">@pytest.fixture(scope="function" | "session"): Injects DB/TestClient &amp; yields cleanup deterministically!</text>
+  <text x="95" y="544" class="ok">@pytest.mark.parametrize("qty,expected", [(1,100), (0,0), (-1,"err")]): Tests N edge cases cleanly with 1 test!</text>
+  <text x="95" y="584" class="p">Mock WHERE THE FUNCTION IS LOOKED UP ('monkeypatch.setattr("app.service.fetch", ...)') + spec=True guards!</text>
+  <text x="95" y="624" class="w">Keep unit tests isolated via tmp_path fixture + pytest-asyncio cleanly without touching real external APIs.</text>
+</svg>

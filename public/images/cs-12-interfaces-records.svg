@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">C# Interfaces, Generics &lt;T&gt; &amp; Immutable Record Types</text>
+  <rect x="60" y="95" width="560" height="275" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Interface Contracts &amp; Multiple Implementation</text>
+  <text x="95" y="178" class="c">class SqlOrderService : IOrderService, IDisposable</text>
+  <text x="95" y="216" class="p">- Single class inheritance, MANY interfaces allowed</text>
+  <text x="95" y="254" class="ok">- Enables Dependency Injection &amp; xUnit Mocking</text>
+  <text x="95" y="292" class="p">- Supports explicit implementation when signatures collide</text>
+
+  <rect x="660" y="95" width="560" height="275" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Generics &lt;T&gt; with Type Constraints</text>
+  <text x="695" y="178" class="c">public class Repo&lt;T&gt; where T : class, IEntity</text>
+  <text x="695" y="216" class="p">- Compile-time type safety without casting</text>
+  <text x="695" y="254" class="ok">- Zero Boxing on value types (unlike legacy object)</text>
+  <text x="695" y="292" class="p">- Constraints: class, struct, new(), notnull, IComparable</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="16" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="442" class="h">3. C# Records vs Classes (Value-Based Equality &amp; 'with' Expressions)</text>
+  <text x="95" y="486" class="c">public sealed record UserDto(int Id, string Name);</text>
+  <text x="95" y="526" class="ok">new UserDto(1, "A") == new UserDto(1, "A")  --&gt;  true! (Class gives false!)</text>
+  <text x="95" y="566" class="c">var updated = dto with { Name = "B" };  // Non-destructive immutable copy</text>
+  <text x="95" y="610" class="w">Use record for DTOs/Value Objects; use class for EF Core stateful Entities</text>
+</svg>

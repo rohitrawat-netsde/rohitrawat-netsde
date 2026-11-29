@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Concurrent React 18: Auto Batching, Transitions &amp; Streaming Suspense</text>
+
+  <rect x="60" y="95" width="560" height="285" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Automatic Batching (React 17 vs React 18+)</text>
+  <text x="95" y="176" class="w">React 17: Only batched inside onClick; setTimeout / fetch caused 2 renders!</text>
+  <text x="95" y="214" class="ok">React 18 createRoot(): Batches ALL updates (Promises, timers, native)</text>
+  <text x="95" y="254" class="c">setTimeout(() =&gt; { setCount(c=&gt;c+1); setFlag(true); }) =&gt; 1 Render!</text>
+  <text x="95" y="302" class="p">Opt-out only when DOM scroll/focus needs instant sync: flushSync()</text>
+  <text x="95" y="340" class="c">StrictMode runs dev setup+cleanup twice to catch side-effect bugs.</text>
+
+  <rect x="660" y="95" width="560" height="285" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Interruptible Priority: Urgent vs Transition</text>
+  <text x="695" y="176" class="ok">Urgent Update: setQuery(e.target.value) -&gt; Instant cursor typing!</text>
+  <text x="695" y="214" class="c">Transition: startTransition(() =&gt; setResults(filter20k(value)))</text>
+  <text x="695" y="252" class="p">Fiber pauses heavy filter render if user presses next key, then restarts.</text>
+  <text x="695" y="294" class="ok">[isPending, startTransition] = useTransition() -&gt; shows loading indicator</text>
+  <text x="695" y="336" class="p">useDeferredValue(query) -&gt; when you don't own the setter (props/store).</text>
+
+  <rect x="60" y="410" width="1160" height="260" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="452" class="h">3. Declarative Loading &amp; Streaming SSR with &lt;Suspense&gt;</text>
+  <text x="95" y="494" class="c">&lt;Suspense fallback={&lt;CardSkeleton /&gt;}&gt; &lt;HeavyAsyncPanel /&gt; &lt;/Suspense&gt;</text>
+  <text x="95" y="536" class="ok">Streaming SSR + Selective Hydration: Fast shell HTML + skeleton streams immediately; slow DB widget</text>
+  <text x="95" y="574" class="p">streams later, and React prioritizes hydrating whichever Suspense zone the user clicks first!</text>
+  <text x="95" y="618" class="w">vs Debounce: Debounce waits idle delay ms; Transition starts immediately &amp; yields to urgent keystrokes.</text>
+</svg>

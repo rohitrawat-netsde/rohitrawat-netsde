@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">03. Collections Internals: HashMap 8+ Treeify &amp; ConcurrentHashMap</text>
+
+  <rect x="60" y="100" width="1160" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Java 8+ HashMap Bucket Lifecycle (Default Cap=16, LoadFactor=0.75)</text>
+  <text x="85" y="175" class="c">Index = (n - 1) &amp; (h = key.hashCode() ^ (h &gt;&gt;&gt; 16))   // spread high bits into low bits</text>
+  <rect x="85" y="200" width="330" height="140" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="105" y="232" class="ok">1. Linked List Bucket</text>
+  <text x="105" y="264" class="p">Size &lt; 8 nodes in bucket</text>
+  <text x="105" y="294" class="c">Lookup: O(1) avg, O(k)</text>
+
+  <rect x="455" y="200" width="360" height="140" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="475" y="232" class="w">2. Treeify Threshold = 8</text>
+  <text x="475" y="264" class="p">If bucket &gt;= 8 AND table &gt;= 64:</text>
+  <text x="475" y="294" class="c">Converts to Red-Black Tree!</text>
+
+  <rect x="855" y="200" width="340" height="140" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="875" y="232" class="ok">3. Balanced Search Tree</text>
+  <text x="875" y="264" class="p">Worst-case O(log n) vs O(n)</text>
+  <text x="875" y="294" class="c">Untreeify below 6 nodes</text>
+
+  <rect x="60" y="400" width="560" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="438" class="h">ConcurrentHashMap (Java 8+)</text>
+  <text x="85" y="476" class="ok">No Segments! Uses CAS + synchronized(bucketHead)</text>
+  <text x="85" y="512" class="p">Reads (get) are lock-free via volatile Node.val/next</text>
+  <text x="85" y="548" class="w">Null keys &amp; null values FORBIDDEN (avoids get() ambiguity)</text>
+  <text x="85" y="584" class="c">Weakly consistent iterators (no ConcurrentModificationEx)</text>
+  <text x="85" y="620" class="p">Use computeIfAbsent() carefully (never mutate map inside lambda)</text>
+
+  <rect x="650" y="400" width="570" height="270" rx="14" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="675" y="438" class="h">ArrayList vs LinkedList &amp; Fail-Fast vs Fail-Safe</text>
+  <text x="675" y="476" class="c">ArrayList: contiguous array, 1.5x growth, O(1) random access</text>
+  <text x="675" y="512" class="p">LinkedList: double pointers (high cache-miss &amp; RAM overhead)</text>
+  <text x="675" y="548" class="w">Fail-Fast (modCount != expected): throws CME during loop</text>
+  <text x="675" y="584" class="ok">Fail-Safe (CopyOnWriteArrayList): iterates snapshot copy</text>
+  <text x="675" y="620" class="p">Remove safely via Iterator.remove() or list.removeIf()</text>
+</svg>

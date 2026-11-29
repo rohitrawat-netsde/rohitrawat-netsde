@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">07. Event-Driven AWS: SQS, SNS, EventBridge &amp; Kinesis Streams</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="138" class="h">Amazon SQS (Pull Queue) &amp; SNS Fan-Out Pattern</text>
+  <text x="85" y="176" class="ok">SNS Topic (1:N Push) --&gt; Multiple SQS Queues (Independent consumers!)</text>
+  <text x="85" y="212" class="c">Standard SQS: Massive scale, at-least-once, best-effort order</text>
+  <text x="85" y="248" class="c">FIFO SQS: MessageGroupId strict order + DeduplicationId (5m window)</text>
+  <text x="85" y="284" class="p">Use Long Polling (WaitTimeSeconds=20) to slash empty Receive calls!</text>
+  <text x="85" y="320" class="w">VisibilityTimeout &gt;= 6x Lambda timeout! Always attach Redrive DLQ</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="675" y="138" class="h">Amazon EventBridge vs SNS + Kinesis Data Streams</text>
+  <text x="675" y="176" class="ok">EventBridge: Serverless Event Bus with JSON Content Filtering Rules</text>
+  <text x="675" y="212" class="p">Routes AWS service events + custom SaaS/microservices to 20+ targets</text>
+  <text x="675" y="248" class="c">EventBridge Pipes connects SQS/DDB Streams directly to Step Functions</text>
+  <text x="675" y="284" class="ok">Kinesis Data Streams / MSK: Ordered shards + multi-consumer Replay!</text>
+  <text x="675" y="320" class="p">1MB/s write or 2MB/s read per shard (On-Demand scales shards auto)</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="85" y="440" class="h">Lambda SQS Partial Batch Failures &amp; AWS Step Functions Orchestration</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="115" y="504" class="w">SQS Batch Trap: 1 Failed Msg Retries All 10!</text>
+  <text x="115" y="538" class="p">If message #7 fails in a 10-msg batch, raising exception</text>
+  <text x="115" y="570" class="p">replays #1-#6 too -&gt; duplicate work unless handled!</text>
+  <text x="115" y="602" class="ok">Fix: Enable ReportBatchItemFailures (return failed IDs ONLY!)</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">Step Functions (Saga Workflow Orchestrator)</text>
+  <text x="685" y="538" class="p">Standard Workflows: Exact-once audit history up to 1 year (orders!)</text>
+  <text x="685" y="570" class="p">Express Workflows: High-rate &lt;5m async microservice choreography</text>
+  <text x="685" y="602" class="c">Never sleep inside Lambda -&gt; Wait states in Step Functions cost $0!</text>
+</svg>

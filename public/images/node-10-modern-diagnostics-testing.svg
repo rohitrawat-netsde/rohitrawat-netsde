@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Modern Node.js 20/22/24: Diagnostics, Memory Leaks &amp; node:test</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Modern Built-In Node Stack (Fewer npm Deps!)</text>
+  <text x="95" y="176" class="ok">Native fetch(), WebSocket, FormData &amp; --watch (bye-bye nodemon!)</text>
+  <text x="95" y="212" class="c">Node 22.6+ TypeScript Stripping: 'node app.ts' runs TS directly!</text>
+  <text x="95" y="248" class="ok">node --test: Native zero-config Test Runner + node:assert + Mock timers!</text>
+  <text x="95" y="286" class="c">--permission Model: Restrict --allow-fs-read / --allow-net sandbox flags</text>
+  <text x="95" y="328" class="p">AsyncLocalStorage: Request-scoped traceId/tenant propagation cleanly.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#f87171" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Finding Memory Leaks &amp; Event Loop Lag</text>
+  <text x="695" y="176" class="w">Top Memory Leak Culprits in Node Production:</text>
+  <text x="695" y="210" class="p">- Unbounded global Maps / caches (use LRU cache with max size!)</text>
+  <text x="695" y="244" class="p">- Forgotten setInterval / EventEmitter listeners on shared singletons</text>
+  <text x="695" y="278" class="p">- Closures capturing huge Buffers inside lingering timers</text>
+  <text x="695" y="324" class="ok">Tools: monitorEventLoopDelay() + --heap-prof + Chrome DevTools Snapshot Diff!</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Observability, Structured Logging &amp; Built-In SQLite (Node 22+)</text>
+  <text x="95" y="504" class="c">Logging: Use Pino JSON structured logs (minimal Event Loop overhead vs slow console.log sync writes!).</text>
+  <text x="95" y="544" class="ok">OpenTelemetry: Auto-instrument HTTP spans, DB latency &amp; Event Loop lag histograms in Grafana/Datadog.</text>
+  <text x="95" y="584" class="p">Node 22.5+ built-in 'node:sqlite' DatabaseSync gives zero-native-build local storage &amp; blazing fast integration tests!</text>
+  <text x="95" y="624" class="w">Tune V8 GC limit in containers intentionally with --max-old-space-size below Pod cgroup RAM limit.</text>
+</svg>

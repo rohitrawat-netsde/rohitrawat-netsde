@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">React Fundamentals: JSX Compilation, Props vs State &amp; Data Flow</text>
+
+  <rect x="60" y="95" width="1160" height="190" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. JSX Transformation Pipeline (Build Time -&gt; Runtime React Element)</text>
+  <rect x="95" y="160" width="320" height="92" rx="10" fill="#0f172a" stroke="#a78bfa"/>
+  <text x="255" y="196" text-anchor="middle" class="c">&lt;Button label="Save" /&gt;</text>
+  <text x="255" y="228" text-anchor="middle" class="p">Developer writes JSX syntax</text>
+  <text x="445" y="212" text-anchor="middle" class="ok">--&gt;</text>
+  <rect x="475" y="160" width="330" height="92" rx="10" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="640" y="196" text-anchor="middle" class="c">_jsx(Button, { label: "Save" })</text>
+  <text x="640" y="228" text-anchor="middle" class="p">Babel / SWC / Vite Transform</text>
+  <text x="835" y="212" text-anchor="middle" class="ok">--&gt;</text>
+  <rect x="865" y="160" width="320" height="92" rx="10" fill="#0f172a" stroke="#34d399"/>
+  <text x="1025" y="196" text-anchor="middle" class="c">{ $$typeof, type, props, key }</text>
+  <text x="1025" y="228" text-anchor="middle" class="ok">Plain Immutable JS Object</text>
+
+  <rect x="60" y="315" width="560" height="355" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="355" class="h">2. Props (Read-Only Input) vs State (Local Memory)</text>
+  <text x="95" y="398" class="c">Props (Parent -&gt; Child):</text>
+  <text x="95" y="428" class="p">- Passed downward like function parameters; strictly IMMUTABLE</text>
+  <text x="95" y="458" class="p">- Never write props.count = 5 inside child (causes bugs)</text>
+  <text x="95" y="504" class="ok">State (Owned Inside Component):</text>
+  <text x="95" y="534" class="p">- Managed via useState; updating via setter schedules re-render</text>
+  <text x="95" y="564" class="p">- Derived values (total, filtered) should be computed, NOT duplicated</text>
+  <text x="95" y="616" class="w">Rule: Lifting State Up shares state between sibling components cleanly</text>
+
+  <rect x="660" y="315" width="560" height="355" rx="16" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+  <text x="695" y="355" class="h">3. Unidirectional Data Flow &amp; Auto XSS Escaping</text>
+  <text x="695" y="398" class="c">Data Flows Down: Parent State ---(props)---&gt; Child UI</text>
+  <text x="695" y="432" class="ok">Events Flow Up:  Child Click ---(onAction())---&gt; Parent Setter</text>
+  <text x="695" y="480" class="p">- JSX {userInput} auto-escapes HTML characters (&lt;script&gt; safe!)</text>
+  <text x="695" y="514" class="w">- Avoid dangerouslySetInnerHTML without DOMPurify sanitization</text>
+  <text x="695" y="558" class="c">Component Purity: Same (props, state) =&gt; Same JSX output</text>
+  <text x="695" y="592" class="p">- Side effects (fetch, timers) never belong directly inside render body</text>
+  <text x="695" y="628" class="ok">Predictable top-down debugging vs messy two-way binding!</text>
+</svg>

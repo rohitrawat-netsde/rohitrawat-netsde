@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Context Managers ('with'), Exceptions &amp; Python 3.11+ ExceptionGroup</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Context Manager Protocol (__enter__ / __exit__)</text>
+  <text x="95" y="176" class="c">with open('data.txt') as f: -&gt; Deterministic cleanup even on errors!</text>
+  <text x="95" y="212" class="p">- __exit__(exc_type, exc_val, tb): Returning True suppresses error!</text>
+  <text x="95" y="250" class="ok">@contextlib.contextmanager + try/yield/finally writes managers in 5 lines!</text>
+  <text x="95" y="288" class="c">contextlib.ExitStack: Dynamically manages N variable files/locks cleanly.</text>
+  <text x="95" y="328" class="p">Async Context Managers: 'async with httpx.AsyncClient() as c:' (__aenter__/__aexit__).</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#f87171" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Exception Best Practices &amp; Anti-Patterns</text>
+  <text x="695" y="176" class="w">NEVER write bare 'except:' -&gt; catches KeyboardInterrupt &amp; SystemExit!</text>
+  <text x="695" y="212" class="ok">Catch narrow types: 'except (ValueError, KeyError) as err:'</text>
+  <text x="695" y="250" class="c">Exception Chaining: 'raise ServiceError("DB fail") from err' preserves trace!</text>
+  <text x="695" y="288" class="p">try / except / else (runs ONLY if no error!) / finally (ALWAYS runs cleanup)</text>
+  <text x="695" y="328" class="w">EAFP ("Easier to Ask Forgiveness than Permission") vs LBYL checks in Python.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Python 3.11+ Zero-Cost Try Blocks, add_note() &amp; except* ExceptionGroup</text>
+  <text x="95" y="504" class="ok">Zero-Cost Exceptions (3.11+): 'try' blocks carry ZERO runtime overhead unless an exception actually raises!</text>
+  <text x="95" y="544" class="c">ExceptionGroup &amp; 'except* ValueError as eg:': Captures multiple concurrent asyncio.TaskGroup failures cleanly!</text>
+  <text x="95" y="584" class="p">err.add_note(f"Failed for user={uid}") attaches runtime context cleanly without wrapping into a new class.</text>
+  <text x="95" y="624" class="w">Always configure structured 'logging' (never 'print()') with 'logger.exception()' capturing full tracebacks.</text>
+</svg>

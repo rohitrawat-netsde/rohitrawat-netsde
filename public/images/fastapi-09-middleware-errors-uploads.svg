@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">ASGI Middleware, Exception Handlers &amp; Secure UploadFile Streaming</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. BaseHTTPMiddleware Trap vs Pure ASGI Middleware</text>
+  <text x="95" y="176" class="w">@app.middleware("http") (BaseHTTPMiddleware) copies entire response buffers</text>
+  <text x="95" y="210" class="p">and breaks StreamingResponse / ContextVar cleanup edge cases under load!</text>
+  <text x="95" y="250" class="ok">Production Standard: Pure ASGI class 'async def __call__(scope, receive, send)'</text>
+  <text x="95" y="286" class="c">- Zero overhead for Request-ID injection, timing headers &amp; SSE streaming!</text>
+  <text x="95" y="328" class="p">Add TrustedHostMiddleware + GZipMiddleware(minimum_size=1024) cleanly.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Custom Exception Handlers &amp; Global Problem JSON</text>
+  <text x="695" y="176" class="c">@app.exception_handler(DomainError) -&gt; uniform RFC 9457 JSON contract!</text>
+  <text x="695" y="212" class="p">- Override RequestValidationError to customize 422 Pydantic validation format.</text>
+  <text x="695" y="250" class="ok">- Register HTTPException + generic Exception fallback sanitizing stack traces!</text>
+  <text x="695" y="290" class="w">Rate Limiting: Attach Redis-backed slowapi / fastapi-limiter cleanly per route.</text>
+  <text x="695" y="328" class="c">Propagate trace_id via ContextVar so all logs share exact request correlation.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#f87171" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. File Uploads: UploadFile (SpooledTemporaryFile) vs Raw 'bytes'</text>
+  <text x="95" y="504" class="w">Trap: 'file: bytes = File()' loads 100% of upload into RAM -&gt; OOM crash under multiple concurrent uploads!</text>
+  <text x="95" y="544" class="ok">Best Practice: 'file: UploadFile' spools tiny files in RAM and auto-spills larger payloads seamlessly to disk!</text>
+  <text x="95" y="584" class="c">Chunk Read Loop: while chunk := await file.read(1024 * 1024): check running size &lt;= MAX_BYTES + magic bytes!</text>
+  <text x="95" y="624" class="p">Use 'await file.close()' inside try/finally and generate random UUID S3 keys instead of trusting file.filename!</text>
+</svg>

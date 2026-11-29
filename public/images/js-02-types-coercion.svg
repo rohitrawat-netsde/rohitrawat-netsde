@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>
+    .t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}
+    .p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}
+    .ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}
+  </style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Primitives (Stack Copy) vs Reference Types (Heap Pointer)</text>
+  <rect x="60" y="95" width="560" height="310" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="340" y="135" text-anchor="middle" class="h">7 Primitives (Immutable Value Copy on Stack)</text>
+  <text x="95" y="175" class="c">string | number | bigint | boolean | undefined | null | symbol</text>
+  <rect x="95" y="205" width="220" height="75" rx="10" fill="#0f172a" stroke="#34d399"/>
+  <text x="205" y="238" text-anchor="middle" class="c">let a = 10</text>
+  <text x="205" y="264" text-anchor="middle" class="p">Value 10 stored directly</text>
+  <rect x="365" y="205" width="220" height="75" rx="10" fill="#0f172a" stroke="#34d399"/>
+  <text x="475" y="238" text-anchor="middle" class="c">let b = a; b = 20</text>
+  <text x="475" y="264" text-anchor="middle" class="ok">a remains 10 (independent)</text>
+  <text x="95" y="330" class="w">Note: typeof null === 'object' (historical JS engine bug)</text>
+  <text x="95" y="362" class="p">Use x === null or Array.isArray(x) for accurate checks</text>
+
+  <rect x="660" y="95" width="560" height="310" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="940" y="135" text-anchor="middle" class="h">Objects / Arrays / Functions (Heap Reference)</text>
+  <rect x="695" y="175" width="215" height="90" rx="10" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="802" y="210" text-anchor="middle" class="c">u1 -&gt; 0x7A2F</text>
+  <text x="802" y="242" text-anchor="middle" class="c">u2 = u1 -&gt; 0x7A2F</text>
+  <line x1="910" y1="220" x2="965" y2="220" stroke="#fbbf24" stroke-width="3"/>
+  <rect x="965" y="165" width="225" height="115" rx="10" fill="#1e1b4b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="1077" y="200" text-anchor="middle" class="w">Heap @ 0x7A2F</text>
+  <text x="1077" y="230" text-anchor="middle" class="c">{ role: 'Admin' }</text>
+  <text x="1077" y="258" text-anchor="middle" class="p">Both vars mutate same obj!</text>
+  <text x="695" y="328" class="ok">Fix: Use { ...u1 } or structuredClone(u1) for safe immutability</text>
+  <text x="695" y="360" class="p">React/Redux relies on new Heap references for re-render detection</text>
+
+  <rect x="60" y="435" width="1160" height="235" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="476" class="h">Equality &amp; Type Coercion: == (Loose Coercion) vs === (Strict Check)</text>
+  <rect x="95" y="502" width="510" height="140" rx="12" fill="#2a1521" stroke="#fb7185"/>
+  <text x="115" y="535" class="c">'5' == 5 -&gt; true  |  0 == false -&gt; true</text>
+  <text x="115" y="566" class="c">null == undefined -&gt; true  |  '' == 0 -&gt; true</text>
+  <text x="115" y="604" class="w">Loose equality triggers unexpected ToNumber coercion</text>
+  <rect x="645" y="502" width="540" height="140" rx="12" fill="#0d2b2b" stroke="#34d399"/>
+  <text x="665" y="535" class="c">'5' === 5 -&gt; false | 0 === false -&gt; false</text>
+  <text x="665" y="566" class="c">Object.is(NaN, NaN) -&gt; true | NaN === NaN -&gt; false</text>
+  <text x="665" y="604" class="ok">Production Rule: Always use === and explicit Number()/Boolean()</text>
+</svg>

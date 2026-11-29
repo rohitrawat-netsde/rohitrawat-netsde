@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Express Performance: Compression, ETag Caching, SSE &amp; Streaming</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Response Compression &amp; Proxy Offloading</text>
+  <text x="95" y="176" class="c">app.use(compression({ threshold: 1024 })) // Gzip / Brotli JSON &gt; 1KB</text>
+  <text x="95" y="212" class="p">- Do NOT compress small payloads (&lt;1KB) or already compressed PNG/ZIP!</text>
+  <text x="95" y="250" class="w">Warning: Compression disables SSE flush unless res.flush() / filter skips SSE!</text>
+  <text x="95" y="294" class="ok">High Scale Rule: Offload static assets &amp; gzip/Brotli to Nginx / Cloudflare CDN</text>
+  <text x="95" y="330" class="p">so Node Event Loop spends zero CPU on compression &amp; static disk reads.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. HTTP ETag Caching (304 Not Modified) &amp; Cache-Control</text>
+  <text x="695" y="176" class="p">Express auto-generates weak W/"..." ETag hashes for JSON responses.</text>
+  <text x="695" y="214" class="ok">Client sends 'If-None-Match' -&gt; Express replies empty '304' saving bandwidth!</text>
+  <text x="695" y="254" class="c">Static Hashed Assets: Cache-Control: public, max-age=31536000, immutable</text>
+  <text x="695" y="294" class="w">Private Auth JSON: Cache-Control: private, no-store (never share on CDN!)</text>
+  <text x="695" y="330" class="p">Disable ETag only if dynamic personalized headers vary per response.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Streaming Exports &amp; Real-Time Server-Sent Events (SSE) in Express</text>
+  <text x="95" y="504" class="c">Large CSV Export: Set Content-Type + Content-Disposition, then pipeline(dbCursorStream, csvTransform, res)!</text>
+  <text x="95" y="544" class="ok">Server-Sent Events (SSE / AI Token Streaming): Content-Type: text/event-stream, Connection: keep-alive, res.flushHeaders()</text>
+  <text x="95" y="584" class="p">Listen to req.on('close', () =&gt; cleanup()) so disconnected browsers stop AI/DB streams immediately!</text>
+  <text x="95" y="624" class="w">Pagination + Field Projection (select id, title): Shrink JSON serialization cost before tweaking Gzip!</text>
+</svg>

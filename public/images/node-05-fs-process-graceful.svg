@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">File System Security (Path Traversal), Process &amp; Graceful Shutdown</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. File System (fs/promises) &amp; Path Security</text>
+  <text x="95" y="176" class="ok">Cross-Platform Paths: path.join / path.resolve (handles / vs \ cleanly)</text>
+  <text x="95" y="212" class="w">Path Traversal Attack: req.query.file = "../../etc/passwd" or ".env"!</text>
+  <text x="95" y="248" class="c">const safe = path.resolve(BASE_DIR, userInput);</text>
+  <text x="95" y="282" class="c">if (!safe.startsWith(BASE_DIR + path.sep)) throw 403!</text>
+  <text x="95" y="328" class="p">Node 22+ built-in fs.glob() + FileHandle clean resource management.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Process, Native .env (Node 20.6+) &amp; Signals</text>
+  <text x="695" y="176" class="c">node --env-file=.env server.js   // Zero dotenv library needed!</text>
+  <text x="695" y="212" class="p">Validate process.env on startup with Zod (fail fast if DB_URL missing).</text>
+  <text x="695" y="252" class="ok">OS Signals: SIGTERM (Docker/K8s stop) &amp; SIGINT (Ctrl+C terminal)</text>
+  <text x="695" y="288" class="w">Note: SIGKILL (-9) cannot be caught; process terminates immediately.</text>
+  <text x="695" y="328" class="p">Monitor process.memoryUsage() (rss, heapUsed) &amp; process.uptime().</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Zero-Downtime Graceful Shutdown Sequence (Production APIs)</text>
+  <text x="95" y="504" class="c">1. Receive SIGTERM -&gt; 2. Flip /health/ready to 503 -&gt; 3. server.close() (stop NEW HTTP connections)</text>
+  <text x="95" y="544" class="ok">4. Finish in-flight requests cleanly (drain sockets) -&gt; 5. Close DB Pools + Redis -&gt; 6. process.exit(0)</text>
+  <text x="95" y="584" class="w">Always wrap shutdown in a force-exit timeout (e.g. 10s unref timer) so stuck keep-alive sockets don't hang K8s!</text>
+  <text x="95" y="624" class="p">Read-Write Concurrency: Avoid reading then writing files blindly; use FileHandle / Temp-Write + Atomic Rename.</text>
+</svg>

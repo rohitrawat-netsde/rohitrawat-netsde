@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">03. Azure Compute Matrix: App Service, Container Apps, AKS &amp; Functions</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Azure App Service vs Azure Container Apps (ACA)</text>
+  <text x="85" y="176" class="ok">App Service (PaaS Web): Deploy ZIP/Container; zero infra ops</text>
+  <text x="85" y="212" class="c">Deployment Slots (Staging -&gt; Prod VIP Swap = Zero Downtime!)</text>
+  <text x="85" y="248" class="ok">Azure Container Apps (ACA): Managed Serverless Kubernetes + KEDA</text>
+  <text x="85" y="284" class="p">Auto-scales to ZERO &amp; scales on HTTP / Service Bus queue depth</text>
+  <text x="85" y="320" class="p">Traffic splitting revisions (80% v1 / 20% canary) + Dapr built-in</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="675" y="138" class="h">Azure Kubernetes Service (AKS) — Full Control Plane</text>
+  <text x="675" y="176" class="ok">Use AKS for multi-team platform, custom DaemonSets / Service Mesh</text>
+  <text x="675" y="212" class="p">Control plane free (Uptime SLA optional); pay for Worker VM Nodes</text>
+  <text x="675" y="248" class="c">Azure CNI Overlay + Workload Identity (OIDC pod -&gt; Entra auth)</text>
+  <text x="675" y="284" class="w">Trade-off: Requires K8s upgrade lifecycle, RBAC &amp; Helm/ArgoCD ops</text>
+  <text x="675" y="320" class="p">Don't deploy AKS for 2 simple REST APIs -&gt; pick ACA or App Service!</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="440" class="h">Azure Functions Plans + Durable Functions Orchestration</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="115" y="504" class="w">Consumption vs Flex Consumption vs Premium Plan</text>
+  <text x="115" y="538" class="p">Consumption: Pay per execution; has Cold Starts &amp; NO VNet Private Link</text>
+  <text x="115" y="570" class="ok">Flex Consumption / Elastic Premium: Warm instances + VNet access!</text>
+  <text x="115" y="602" class="c">Host short event handlers; avoid long monoliths in Functions</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">Durable Functions &amp; Cold Start Fix</text>
+  <text x="685" y="538" class="p">Stateful Fan-Out/Fan-In &amp; Human Approval workflows via Task Hub</text>
+  <text x="685" y="570" class="p">Reuse static HttpClient / SDK clients across invocations (avoid SNAT!)</text>
+  <text x="685" y="602" class="c">Use Availability Zones (Zone Redundant) for 99.99% compute SLA</text>
+</svg>

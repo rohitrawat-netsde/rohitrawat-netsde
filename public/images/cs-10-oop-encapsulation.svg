@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">C# OOP Encapsulation: Properties (private set, init, required)</text>
+  <rect x="60" y="95" width="560" height="575" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="138" class="h">Domain Entity Blueprint (BankAccount)</text>
+  <text x="95" y="182" class="c">public required string AccountNo { get; init; }</text>
+  <text x="95" y="216" class="p">- required: compiler forces set in object initializer</text>
+  <text x="95" y="246" class="p">- init: immutable once construction completes!</text>
+  <text x="95" y="294" class="c">public decimal Balance { get; private set; }</text>
+  <text x="95" y="328" class="ok">- Outsiders can read Balance, ONLY class methods mutate</text>
+  <text x="95" y="376" class="c">public void Deposit(decimal amt) { ... }</text>
+  <text x="95" y="410" class="p">- Enforces validation rule (amt &gt; 0) in ONE place</text>
+  <text x="95" y="468" class="w">Never expose public mutable fields (public decimal balance;)</text>
+
+  <rect x="660" y="95" width="560" height="575" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="695" y="138" class="h">Access Modifiers &amp; C# 12 Primary Constructors</text>
+  <text x="695" y="182" class="c">public    -&gt; Accessible everywhere</text>
+  <text x="695" y="218" class="c">private   -&gt; Containing class/struct only</text>
+  <text x="695" y="254" class="c">protected -&gt; Class + derived subclasses</text>
+  <text x="695" y="290" class="c">internal  -&gt; Same .dll assembly only</text>
+  <rect x="695" y="330" width="490" height="150" rx="12" fill="#0f172a" stroke="#34d399"/>
+  <text x="715" y="365" class="c">public class OrderService(IOrderRepo repo)</text>
+  <text x="715" y="398" class="p">Primary constructor removes boilerplate private fields</text>
+  <text x="715" y="430" class="p">Ideal for ASP.NET Core Controller &amp; Service DI injection</text>
+  <text x="695" y="545" class="ok">Property getter/setter maintains ABI &amp; validation flexibility!</text>
+</svg>

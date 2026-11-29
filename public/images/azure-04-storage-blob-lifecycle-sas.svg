@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">04. Azure Storage: Redundancy (LRS/ZRS/GRS), Tiers &amp; SAS Auth</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Durability Matrix (3 Copies Locally -&gt; Cross-Region)</text>
+  <text x="85" y="176" class="p">LRS (11 9s): 3 copies in ONE datacenter (dev/reproducible data)</text>
+  <text x="85" y="212" class="ok">ZRS (12 9s): 3 copies across 3 Availability Zones (HA prod!)</text>
+  <text x="85" y="248" class="c">GRS / RA-GRS (16 9s): Async copy to paired region (400+ mi away)</text>
+  <text x="85" y="284" class="ok">GZRS: ZRS sync in Primary Region + async geo-backup (max SLA)</text>
+  <text x="85" y="320" class="w">Note: GRS RPO &gt; 0 because cross-region replication is asynchronous!</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="675" y="138" class="h">Blob Access Tiers &amp; Early Deletion Penalty</text>
+  <text x="675" y="176" class="ok">Hot Tier: Frequent reads/writes (highest storage, lowest access $)</text>
+  <text x="675" y="212" class="c">Cool (30d min) &amp; Cold (90d min): Infrequent backups / logs</text>
+  <text x="675" y="248" class="w">Archive (180d min, Offline!): Hours to rehydrate before reading!</text>
+  <text x="675" y="284" class="p">Automate transitions via Lifecycle Management Policies (Hot-&gt;Cool-&gt;Del)</text>
+  <text x="675" y="320" class="w">Deleting Cool/Archive blob early still bills remaining retention days!</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="85" y="440" class="h">Blob Auth Hierarchy: Disable Shared Keys -&gt; Entra RBAC + User Delegation SAS</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="115" y="504" class="w">Security Anti-Pattern: Account Keys &amp; Account SAS</text>
+  <text x="115" y="538" class="p">allowSharedKeyAccess=true grants root read/write across ALL blobs!</text>
+  <text x="115" y="570" class="ok">Gold Rule: Disable Shared Key + use Entra ID Managed Identity RBAC</text>
+  <text x="115" y="602" class="c">For browser direct upload: issue short User Delegation SAS (signed by Entra)</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">Ransomware Protection: Soft Delete + WORM</text>
+  <text x="685" y="538" class="p">Enable Blob Versioning + 14-day Soft Delete on blobs &amp; containers</text>
+  <text x="685" y="570" class="p">Immutable Storage (WORM time-based policy) blocks even Admin delete</text>
+  <text x="685" y="602" class="c">Azure Files = SMB/NFS shares | Data Lake Gen2 = Hierarchical Analytics</text>
+</svg>

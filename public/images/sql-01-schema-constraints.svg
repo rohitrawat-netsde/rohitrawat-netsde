@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">SQL Server Database Schema, Constraints &amp; Relational Keys</text>
+
+  <rect x="60" y="100" width="540" height="270" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="90" y="140" class="h">dbo.Customers (Parent Entity)</text>
+  <text x="90" y="182" class="c">PK  CustomerId INT IDENTITY(1,1) PRIMARY KEY</text>
+  <text x="90" y="218" class="c">    FullName   NVARCHAR(100) NOT NULL</text>
+  <text x="90" y="254" class="c">UQ  Email      NVARCHAR(150) UNIQUE</text>
+  <text x="90" y="290" class="c">DEF CreatedAt  DATETIME2 DEFAULT SYSUTCDATETIME()</text>
+  <text x="90" y="334" class="ok">UNIQUE allows at most ONE NULL in SQL Server (unlike PK)</text>
+
+  <line x1="600" y1="235" x2="680" y2="235" stroke="#34d399" stroke-width="3"/>
+  <text x="640" y="218" text-anchor="middle" class="ok">1 : N</text>
+
+  <rect x="680" y="100" width="540" height="270" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="710" y="140" class="h">dbo.Orders (Child Table + Foreign Key)</text>
+  <text x="710" y="182" class="c">PK  OrderId     INT IDENTITY(1,1) PRIMARY KEY</text>
+  <text x="710" y="218" class="c">FK  CustomerId  INT REFERENCES dbo.Customers(Id)</text>
+  <text x="710" y="254" class="c">CHK TotalAmount DECIMAL(12,2) CHECK (&gt;= 0)</text>
+  <text x="710" y="290" class="c">CHK Status      VARCHAR(20) CHECK IN (...)</text>
+  <text x="710" y="334" class="w">Index FK columns manually — SQL Server does NOT auto-index FKs!</text>
+
+  <rect x="60" y="405" width="1160" height="265" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="448" class="h">Referential Integrity Actions &amp; DDL Best Practices</text>
+  <text x="95" y="490" class="c">- PRIMARY KEY: Enforce Entity Identity (Non-NULL + Unique + Default Clustered Index)</text>
+  <text x="95" y="528" class="c">- FOREIGN KEY: Blocks orphan child rows; supports ON DELETE NO ACTION / CASCADE / SET NULL</text>
+  <text x="95" y="566" class="c">- NVARCHAR vs VARCHAR: Use NVARCHAR for Unicode names/Hindi/emoji; VARCHAR for ASCII codes</text>
+  <text x="95" y="608" class="ok">- Always wrap DDL scripts with IF DB_ID('...') IS NULL / IF OBJECT_ID('...') IS NOT NULL for safe re-runs!</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>
+    .t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}
+    .p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}
+    .ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}
+  </style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Debounce vs Throttle vs Memoization (Frontend Rate Control)</text>
+
+  <rect x="60" y="95" width="560" height="310" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="340" y="135" text-anchor="middle" class="h">Debouncing (Wait Until User Pauses)</text>
+  <text x="95" y="176" class="p">Events: [k1][k2][k3][k4] ---- 300ms quiet ----&gt; [1 API Call]</text>
+  <rect x="95" y="205" width="490" height="115" rx="10" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="115" y="238" class="c">clearTimeout(timer);</text>
+  <text x="115" y="268" class="c">timer = setTimeout(() =&gt; fn(...args), delay);</text>
+  <text x="115" y="300" class="ok">Best for: Search autocomplete, form validation, window resize</text>
+  <text x="95" y="365" class="w">Saves API cost by firing only after typing stops</text>
+
+  <rect x="660" y="95" width="560" height="310" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="940" y="135" text-anchor="middle" class="h">Throttling (At Most Once Per Interval)</text>
+  <text x="695" y="176" class="p">Events: [s1][s2][s3][s4][s5][s6] ==&gt; [Run @0ms] .. [Run @300ms]</text>
+  <rect x="695" y="205" width="490" height="115" rx="10" fill="#0f172a" stroke="#a78bfa"/>
+  <text x="715" y="238" class="c">if (now - lastCall &gt;= limit) {</text>
+  <text x="715" y="268" class="c">  lastCall = now; fn(...args); }</text>
+  <text x="715" y="300" class="ok">Best for: Infinite scroll, mousemove drag, button double-click</text>
+  <text x="695" y="365" class="w">Guarantees steady periodic execution even during continuous motion</text>
+
+  <rect x="60" y="435" width="1160" height="235" rx="16" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="476" class="h">Memoization &amp; Currying (Closures in Action)</text>
+  <text x="95" y="520" class="c">Memoize: cache.has(key) ? cache.get(key) : cache.set(key, fn(...args)).get(key)</text>
+  <text x="95" y="560" class="c">Currying: const multiply = (a) =&gt; (b) =&gt; a * b;   // multiply(2)(5) === 10</text>
+  <text x="95" y="605" class="ok">All three patterns use Lexical Closures to remember timerId, lastCall, or cache Map safely!</text>
+</svg>

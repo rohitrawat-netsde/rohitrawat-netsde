@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">RxJS Mastery: Flattening Operators, Subjects &amp; Leak Prevention</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Cold Observable vs Hot Subjects Matrix</text>
+  <text x="95" y="176" class="p">- Observable: Lazy &amp; Unicast (new HttpClient call per subscribe!)</text>
+  <text x="95" y="212" class="c">- Subject: Multicast event bus (no initial value; future events only)</text>
+  <text x="95" y="248" class="ok">- BehaviorSubject(init): Holds latest value; emits immediately on subscribe</text>
+  <text x="95" y="284" class="c">- ReplaySubject(N): Replays last N emitted values to late subscribers</text>
+  <text x="95" y="328" class="w">Share cold HTTP streams cleanly via 'shareReplay({ bufferSize: 1, refCount: true })'.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Higher-Order Flattening Operators (Top Interview)</text>
+  <text x="695" y="176" class="ok">switchMap: CANCELS previous inner request (Live Search Typeahead!)</text>
+  <text x="695" y="214" class="c">mergeMap: Runs ALL concurrently in parallel (Delete multiple rows)</text>
+  <text x="695" y="252" class="c">concatMap: Sequential FIFO Queue; waits for previous (Ordered writes)</text>
+  <text x="695" y="290" class="w">exhaustMap: IGNORES new clicks while busy (Prevent double Login/Pay!)</text>
+  <text x="695" y="334" class="p">Multi-stream join: combineLatest (latest of each) vs forkJoin (Wait all complete).</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#f87171" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Avoiding Memory Leaks &amp; Nested Subscribe Anti-Pattern</text>
+  <text x="95" y="504" class="w">Anti-Pattern: a$.subscribe(x =&gt; b(x).subscribe(...)) -&gt; Callback Hell + race conditions + leak!</text>
+  <text x="95" y="544" class="ok">Preferred: Never manually subscribe when Template 'AsyncPipe' (vm$ | async) or 'toSignal()' can bind it!</text>
+  <text x="95" y="584" class="c">When manual .subscribe() is mandatory -&gt; ALWAYS append .pipe(takeUntilDestroyed(this.destroyRef))</text>
+  <text x="95" y="624" class="p">Note: One-shot HttpClient calls auto-complete, yet long-lived streams (interval, params, WebSocket) MUST unsubscribe.</text>
+</svg>

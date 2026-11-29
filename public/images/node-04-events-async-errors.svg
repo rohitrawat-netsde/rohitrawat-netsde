@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">EventEmitter, Async Patterns &amp; Production Error Handling</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. EventEmitter Core Semantics (Sync Dispatch!)</text>
+  <text x="95" y="176" class="c">emitter.emit('order', payload) runs listeners SYNCHRONOUSLY in order!</text>
+  <text x="95" y="212" class="p">- on() stays active forever; once() auto-removes after first fire</text>
+  <text x="95" y="248" class="w">- Default MaxListeners = 10: warns on leaks if forgot .off() / cleanup</text>
+  <text x="95" y="292" class="w">CRITICAL TRAP: Emitting 'error' with 0 listeners CRASHES Node process!</text>
+  <text x="95" y="328" class="ok">Fix: Always attach emitter.on('error', handler) + use events.once().</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Callback -&gt; Promisify -&gt; Async/Await + AbortController</text>
+  <text x="695" y="176" class="p">Error-First Convention: (err, data) =&gt; { if (err) return; ... }</text>
+  <text x="695" y="212" class="ok">Modern: node:fs/promises + util.promisify(legacyFn)</text>
+  <text x="695" y="250" class="c">fetch(url, { signal: AbortSignal.timeout(3000) }) // Node 18+ built-in!</text>
+  <text x="695" y="292" class="w">Parallel: Promise.allSettled() avoids silent abort on single failure.</text>
+  <text x="695" y="330" class="p">Never leave floating un-awaited promises inside fire-and-forget routes.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#f87171" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Operational vs Programmer Errors &amp; Global Crash Safety</text>
+  <text x="95" y="504" class="ok">Operational Errors (Expected): Invalid user input, DB timeout, 404 -&gt; Catch cleanly &amp; return HTTP 4xx/503.</text>
+  <text x="95" y="544" class="w">Programmer Bugs (Unexpected): TypeError null ref -&gt; uncaughtException / unhandledRejection.</text>
+  <text x="95" y="584" class="p">Best Practice: On uncaughtException, log error + close DB/HTTP gracefully + exit(1) &amp; let PM2/K8s restart fresh!</text>
+  <text x="95" y="624" class="c">Keeping a corrupted process alive after uncaughtException risks memory leaks and broken shared state.</text>
+</svg>

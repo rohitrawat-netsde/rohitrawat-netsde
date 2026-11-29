@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Django Security: AUTH_USER_MODEL, Sessions, CSRF &amp; Hardening</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Custom User Model Rule (Day-1 Migration Lock!)</text>
+  <text x="95" y="176" class="ok">Set AUTH_USER_MODEL = 'accounts.User' BEFORE first migrate!</text>
+  <text x="95" y="212" class="p">- AbstractUser: Keep username/groups/permissions + add phone/bio fields</text>
+  <text x="95" y="248" class="p">- AbstractBaseUser: Total control (email-only login without username)</text>
+  <text x="95" y="290" class="w">Always reference User lazily via 'settings.AUTH_USER_MODEL' in ForeignKeys</text>
+  <text x="95" y="328" class="c">and 'get_user_model()' in logic! Changing mid-project breaks django_admin logs.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Passwords (PBKDF2/Argon2), Permissions &amp; Sessions</text>
+  <text x="695" y="176" class="ok">Django hashes passwords securely (PBKDF2 default; upgrade to Argon2Hasher!)</text>
+  <text x="695" y="212" class="c">Sessions: Switch SESSION_ENGINE to Redis cached_db for high scale.</text>
+  <text x="695" y="250" class="p">RBAC: Groups + has_perm('orders.change_order') | @login_required</text>
+  <text x="695" y="290" class="c">Authenticate custom SSO tokens cleanly via ModelBackend subclasses.</text>
+  <text x="695" y="328" class="w">Never skip auth check on object endpoints; filter queryset by request.user!</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#f87171" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Built-In CSRF, Clickjacking, Host Spoofing &amp; HTTPS Checklist</text>
+  <text x="95" y="504" class="c">CSRF: Double-submit cookie/form token '{% csrf_token %}' or X-CSRFToken AJAX header verifies unsafe POST/DELETE!</text>
+  <text x="95" y="544" class="ok">Production HTTPS Settings: SECURE_SSL_REDIRECT, SESSION_COOKIE_SECURE, CSRF_COOKIE_SECURE, SECURE_HSTS_SECONDS</text>
+  <text x="95" y="584" class="p">Enable SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https') behind Nginx / AWS ALB TLS termination!</text>
+  <text x="95" y="624" class="w">Audit config cleanly with 'python manage.py check --deploy' + explicit CSRF_TRUSTED_ORIGINS for Django 4/5!</text>
+</svg>

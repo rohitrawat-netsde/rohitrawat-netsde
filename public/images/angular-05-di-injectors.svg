@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Dependency Injection: Hierarchical Injectors, Modifiers &amp; inject()</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Two Injector Trees (Lookup Resolution Order)</text>
+  <text x="95" y="176" class="ok">Step 1 — ElementInjector Tree (Component/Directive providers: []):</text>
+  <text x="95" y="210" class="p">Searches Child Element -&gt; Parent Element up to Root Component DOM.</text>
+  <text x="95" y="250" class="c">Step 2 — EnvironmentInjector Tree (Route -&gt; Root -&gt; Platform -&gt; Null):</text>
+  <text x="95" y="284" class="p">Fallback to @Injectable({ providedIn: 'root' }) singleton service.</text>
+  <text x="95" y="330" class="w">providedIn: 'root' is TREE-SHAKEABLE: removed if zero components inject it!</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Resolution Modifiers &amp; Modern inject()</text>
+  <text x="695" y="176" class="c">optional: true   -&gt; Returns null instead of NullInjectorError crash</text>
+  <text x="695" y="212" class="c">self: true       -&gt; Only look on THIS host element injector</text>
+  <text x="695" y="248" class="c">skipSelf: true   -&gt; Skip self; start lookup at Parent injector</text>
+  <text x="695" y="284" class="c">host: true       -&gt; Stop lookup at parent component boundary</text>
+  <text x="695" y="330" class="ok">Modern: private http = inject(HttpClient); // Works in functional guards/fns!</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Provider Recipes &amp; InjectionToken (Non-Class Config / Strategy)</text>
+  <text x="95" y="504" class="c">useClass (swap impl)  |  useValue (static config)  |  useFactory (runtime conditional)  |  useExisting (alias)</text>
+  <text x="95" y="544" class="ok">export const API_URL = new InjectionToken&lt;string&gt;('API_URL'); -&gt; Type-safe config injection (interfaces vanish at JS runtime!)</text>
+  <text x="95" y="584" class="p">Multi Providers ('multi: true'): Register multiple HTTP_INTERCEPTORS or VALIDATORS under one shared token.</text>
+  <text x="95" y="624" class="w">viewProviders vs providers: 'viewProviders' hides service from projected &lt;ng-content&gt; children safely.</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Data Binding, Signal input()/output()/model() &amp; Content Projection</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Template Binding Matrix (TS &lt;-&gt; HTML)</text>
+  <text x="95" y="178" class="c">{{ title }}           -&gt; Interpolation (One-way TS -&gt; Text)</text>
+  <text x="95" y="214" class="c">[disabled]="isBusy"   -&gt; Property Binding (TS -&gt; DOM / @Input)</text>
+  <text x="95" y="250" class="c">(click)="onSave()"    -&gt; Event Binding (DOM Event -&gt; TS Method)</text>
+  <text x="95" y="286" class="ok">[(ngModel)]="query"   -&gt; Banana-in-a-Box Two-Way ([val] + (valChange))</text>
+  <text x="95" y="330" class="w">Angular auto-sanitizes [innerHTML] against XSS via DomSanitizer.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Classic Decorators vs Angular 17.3+ Signal APIs</text>
+  <text x="695" y="178" class="p">Classic: @Input({ required: true }) id!: number;  @Output() saved</text>
+  <text x="695" y="216" class="ok">Signal Inputs: id = input.required&lt;number&gt;();  // Read-only Signal!</text>
+  <text x="695" y="254" class="c">Signal Output: saved = output&lt;string&gt;();       // Lighter, typed</text>
+  <text x="695" y="292" class="ok">Two-Way Model: checked = model(false);         // Auto [(checked)]</text>
+  <text x="695" y="334" class="w">Query Signals: viewChild&lt;ElementRef&gt;('box') replaces @ViewChild!</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Content Projection (&lt;ng-content&gt;) &amp; Dynamic TemplateOutlet</text>
+  <text x="95" y="504" class="c">Single Slot: &lt;ng-content /&gt;   |   Multi-Slot: &lt;ng-content select="[card-header]" /&gt;</text>
+  <text x="95" y="544" class="p">- Content passed from parent lives in parent scope, projected cleanly inside reusable Cards/Modals.</text>
+  <text x="95" y="584" class="ok">- Lazy Conditional Projection: Use &lt;ng-template&gt; + *ngTemplateOutlet so hidden tab bodies aren't initialized early.</text>
+  <text x="95" y="624" class="w">- ViewChild queries elements in OWN template; ContentChild queries elements projected inside &lt;ng-content&gt;.</text>
+</svg>

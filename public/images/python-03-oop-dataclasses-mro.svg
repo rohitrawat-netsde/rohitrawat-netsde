@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Python OOP: MRO C3 Linearization, Dataclasses, Slots &amp; Dunders</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. MRO (C3 Linearization) &amp; super() Cooperative Init</text>
+  <text x="95" y="176" class="p">Diamond Inheritance: class D(B, C) where B, C inherit from A.</text>
+  <text x="95" y="212" class="ok">Python computes deterministic C3 MRO: D -&gt; B -&gt; C -&gt; A -&gt; object</text>
+  <text x="95" y="248" class="c">super() follows MRO dynamically (avoids calling A.__init__ twice!)</text>
+  <text x="95" y="286" class="p">Check order anytime via 'D.mro()' or 'D.__mro__'.</text>
+  <text x="95" y="328" class="w">Method Kinds: instance (self) vs @classmethod (cls) vs @staticmethod.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. @dataclass(frozen=True, slots=True) &amp; Memory</text>
+  <text x="695" y="176" class="c">@dataclass auto-generates __init__, __repr__, __eq__ cleanly!</text>
+  <text x="695" y="212" class="ok">slots=True (3.10+): Eliminates per-instance __dict__ hash table (~50% RAM saved!)</text>
+  <text x="695" y="248" class="ok">frozen=True: Makes instances immutable + hashable cleanly as dict keys.</text>
+  <text x="695" y="286" class="p">Use 'field(default_factory=list)' instead of mutable list literals!</text>
+  <text x="695" y="328" class="c">Data validation: __post_init__() runs right after auto __init__.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Dunder Methods, ABC vs Protocol (Duck Typing) &amp; __new__ vs __init__</text>
+  <text x="95" y="504" class="c">__new__(cls): Allocates &amp; returns instance (Singletons/Immutable subclasses)  |  __init__(self): Initializes attributes.</text>
+  <text x="95" y="544" class="ok">Structural Subtyping (typing.Protocol): Zero inheritance needed — "if it has .save(), it passes mypy type check!"</text>
+  <text x="95" y="584" class="p">Custom behaviors: __repr__ (dev debug), __str__ (display), __eq__ + __hash__, __len__, __call__, @property getter/setter.</text>
+  <text x="95" y="624" class="w">Name Mangling: '_private' = convention; '__secret' mangles to '_ClassName__secret' to prevent subclass clashes.</text>
+</svg>

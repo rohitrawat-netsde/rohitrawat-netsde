@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">05. Functional Java 8-21: Streams, Collectors &amp; Optional</text>
+
+  <rect x="60" y="100" width="1160" height="240" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Lazy Stream Pipeline (Vertical Element-by-Element Processing)</text>
+  <rect x="85" y="168" width="240" height="135" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="105" y="205" class="c">Source</text>
+  <text x="105" y="238" class="p">List, Set, Stream.of</text>
+  <text x="105" y="268" class="p">Single-use only!</text>
+
+  <rect x="355" y="168" width="445" height="135" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="375" y="205" class="ok">Intermediate Ops (LAZY - deferred!)</text>
+  <text x="375" y="238" class="c">filter(), map(), flatMap(), sorted()</text>
+  <text x="375" y="268" class="p">Short-circuit: limit(5), takeWhile()</text>
+
+  <rect x="830" y="168" width="365" height="135" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="850" y="205" class="w">Terminal Op (Triggers Run)</text>
+  <text x="850" y="238" class="c">toList(), collect(), reduce()</text>
+  <text x="850" y="268" class="p">findFirst(), groupingBy(), teeing()</text>
+
+  <rect x="60" y="370" width="560" height="300" rx="14" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="85" y="408" class="h">Parallel Stream Traps (ForkJoinPool.commonPool)</text>
+  <text x="85" y="446" class="w">1. Shared global pool: blocking I/O starves entire JVM!</text>
+  <text x="85" y="482" class="p">2. Thread overhead + boxing kills gains on small lists (&lt;10k)</text>
+  <text x="85" y="518" class="p">3. LinkedList splits poorly; ArrayList/IntStream split O(1)</text>
+  <text x="85" y="554" class="c">4. Java 16+ stream.toList() returns unmodifiable List</text>
+  <text x="85" y="590" class="ok">Use parallelStream ONLY for pure CPU work on splittable arrays</text>
+  <text x="85" y="626" class="p">For I/O fan-out, use CompletableFuture / Java 21 Virtual Threads</text>
+
+  <rect x="650" y="370" width="570" height="300" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="675" y="408" class="h">Optional Best Practices (Return Types Only!)</text>
+  <text x="675" y="446" class="ok">orElseGet(Supplier) -&gt; LAZY, runs ONLY if empty</text>
+  <text x="675" y="482" class="w">orElse(expr)       -&gt; EAGER! Always evaluates expr even if present</text>
+  <text x="675" y="518" class="c">Optional.ofNullable(v).map(User::email).orElseThrow()</text>
+  <text x="675" y="554" class="p">Avoid Optional as class field, DTO param, or Map value</text>
+  <text x="675" y="590" class="p">Return empty List&lt;T&gt; instead of Optional&lt;List&lt;T&gt;&gt;</text>
+  <text x="675" y="626" class="ok">Prefer Optional.or(() -&gt; fallbackOpt) over if(isPresent())</text>
+</svg>

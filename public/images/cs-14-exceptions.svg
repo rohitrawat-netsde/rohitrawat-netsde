@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.bad{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fb7185}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">C# Exception Handling: throw vs throw ex &amp; Exception Filters</text>
+  <rect x="60" y="95" width="560" height="320" rx="16" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="ok">Correct: bare 'throw;' Preserves Stack Trace</text>
+  <text x="95" y="178" class="c">catch (SqlException ex) when (ex.Number == 1205)</text>
+  <text x="95" y="212" class="c">{</text>
+  <text x="95" y="244" class="c">    _logger.LogError(ex, "Deadlock hit");</text>
+  <text x="95" y="276" class="c">    throw;  // Exact failing line inside repo kept!</text>
+  <text x="95" y="308" class="c">}</text>
+  <text x="95" y="356" class="ok">'when' filters test condition BEFORE unwinding stack!</text>
+
+  <rect x="660" y="95" width="560" height="320" rx="16" fill="#1b1220" stroke="#fb7185" stroke-width="2"/>
+  <text x="695" y="135" class="bad">Anti-Pattern: 'throw ex;' Resets Stack Trace!</text>
+  <text x="695" y="178" class="c">catch (Exception ex)</text>
+  <text x="695" y="212" class="c">{</text>
+  <text x="695" y="244" class="c">    throw ex; // WIPES original crash location!</text>
+  <text x="695" y="276" class="c">}</text>
+  <text x="695" y="324" class="bad">Production logs point to catch line instead of root bug</text>
+  <text x="695" y="356" class="p">Empty catch {} silently swallows errors — never ship it!</text>
+
+  <rect x="60" y="445" width="1160" height="225" rx="16" fill="#111936" stroke="#818cf8" stroke-width="2"/>
+  <text x="95" y="486" class="h">Catch Hierarchy, finally Guarantee &amp; Custom Domain Exceptions</text>
+  <text x="95" y="528" class="c">Order: Most Specific (ArgumentException / DbUpdateException) --&gt; Base Exception</text>
+  <text x="95" y="568" class="c">finally { ... } runs ALWAYS — whether try succeeds, fails, or returns early</text>
+  <text x="95" y="608" class="ok">Global API errors belong in IExceptionHandler middleware; don't abuse throw for flow control</text>
+</svg>

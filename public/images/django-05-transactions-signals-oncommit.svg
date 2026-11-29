@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Transactions (atomic / select_for_update), on_commit &amp; Signals</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Autocommit Default vs transaction.atomic()</text>
+  <text x="95" y="176" class="p">By default Django runs in AUTOCOMMIT (each ORM call commits immediately).</text>
+  <text x="95" y="212" class="ok">with transaction.atomic(): Wraps group inside BEGIN ... COMMIT / ROLLBACK!</text>
+  <text x="95" y="250" class="w">Silent Try/Catch Trap: Catching IntegrityError INSIDE atomic breaks Postgres!</text>
+  <text x="95" y="284" class="p">Fix: Wrap inner fallback inside nested 'with transaction.atomic():' SAVEPOINT!</text>
+  <text x="95" y="328" class="c">Locking: select_for_update(nowait=True / skip_locked=True) prevents double-spend!</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#f87171" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Celery / Webhook Race Condition &amp; on_commit()</text>
+  <text x="695" y="176" class="w">BUG: Enqueue Celery task AFTER order.save() INSIDE atomic block:</text>
+  <text x="695" y="210" class="p">Fast Celery worker runs BEFORE outer DB COMMIT -&gt; Order.DoesNotExist crash!</text>
+  <text x="695" y="252" class="ok">FIX: transaction.on_commit(lambda: send_email_task.delay(order.id))</text>
+  <text x="695" y="288" class="p">- Fires ONLY after Postgres confirms durable COMMIT (skipped on rollback!).</text>
+  <text x="695" y="328" class="c">Never send external emails or webhooks inside uncommitted transactions!</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Django Signals (post_save / m2m_changed) Traps &amp; Service Layer Alternative</text>
+  <text x="95" y="504" class="w">Truth: Django Signals are 100% SYNCHRONOUS (NOT async background queues!) and create invisible spaghetti side effects!</text>
+  <text x="95" y="544" class="ok">Best Practice: Prefer explicit domain service functions (orders/services.py) over post_save wherever you own caller code.</text>
+  <text x="95" y="584" class="c">When Signals are essential (auth user_logged_in, 3rd-party hooks): Import receivers inside AppConfig.ready()</text>
+  <text x="95" y="624" class="p">and ALWAYS pass explicit 'dispatch_uid="..."' + remember .update() / bulk_create() bypasses signals completely!</text>
+</svg>

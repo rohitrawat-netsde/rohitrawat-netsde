@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">02. OOP: equals/hashCode Contract, Immutability, Records &amp; Sealed</text>
+
+  <rect x="60" y="100" width="560" height="250" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">equals() &amp; hashCode() Golden Contract</text>
+  <text x="85" y="176" class="ok">Rule 1: a.equals(b) == true  ==&gt;  a.hashCode() == b.hashCode()</text>
+  <text x="85" y="210" class="p">Rule 2: Equal hashCode does NOT guarantee equals() (collision)</text>
+  <text x="85" y="246" class="w">Trap: Mutating a key AFTER HashMap.put() strands the bucket!</text>
+  <text x="85" y="282" class="c">Overloading vs Overriding: equals(Object) not equals(User)</text>
+  <text x="85" y="316" class="p">Defensive copy mutable Date/List fields in immutable classes</text>
+
+  <rect x="650" y="100" width="570" height="250" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="675" y="138" class="h">Java 16+ Record (Transparent Data Carrier)</text>
+  <text x="675" y="176" class="c">public record Payment(String id, BigDecimal amount) {}</text>
+  <text x="675" y="212" class="ok">+ Auto final class &amp; private final fields (shallow immutable)</text>
+  <text x="675" y="246" class="ok">+ Auto canonical constructor, accessors id(), equals/hashCode</text>
+  <text x="675" y="280" class="p">Compact constructor validates invariants cleanly</text>
+  <text x="675" y="316" class="w">Cannot extend classes (already extends java.lang.Record)</text>
+
+  <rect x="60" y="380" width="1160" height="290" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="85" y="420" class="h">Java 17+ Sealed Classes &amp; Java 21 Exhaustive Pattern Matching</text>
+  <rect x="90" y="445" width="520" height="195" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="115" y="482" class="c">sealed interface Result permits Ok, Err {}</text>
+  <text x="115" y="516" class="c">record Ok(String data) implements Result {}</text>
+  <text x="115" y="550" class="c">record Err(int code, String msg) implements Result {}</text>
+  <text x="115" y="592" class="p">Subtypes must be final, sealed, or non-sealed</text>
+
+  <rect x="640" y="445" width="550" height="195" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="665" y="482" class="ok">Compiler-Checked Switch Exhaustiveness</text>
+  <text x="665" y="518" class="c">switch (res) {</text>
+  <text x="665" y="550" class="c">  case Ok(var d) -&gt; handle(d);</text>
+  <text x="665" y="582" class="c">  case Err(int c, var m) when c &gt;= 500 -&gt; retry();</text>
+  <text x="665" y="616" class="w">No default needed if all permitted types covered!</text>
+</svg>

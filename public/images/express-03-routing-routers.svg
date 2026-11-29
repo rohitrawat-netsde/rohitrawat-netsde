@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Express Routing: express.Router, Precedence, mergeParams &amp; Params</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Static vs Dynamic Precedence Trap</text>
+  <text x="95" y="176" class="w">Wrong Order:</text>
+  <text x="95" y="210" class="c">router.get('/users/:id', getById); // Matches "/users/me" as id="me"!</text>
+  <text x="95" y="246" class="c">router.get('/users/me', getProfile); // Unreachable Dead Route!</text>
+  <text x="95" y="294" class="ok">Correct Order: Static '/users/me' FIRST -&gt; Dynamic '/users/:id' AFTER!</text>
+  <text x="95" y="334" class="p">Chaining cleanly: router.route('/items/:id').get(fn).patch(fn).delete(fn);</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Modular Router &amp; mergeParams: true</text>
+  <text x="695" y="176" class="c">Parent: app.use('/orgs/:orgId/users', usersRouter);</text>
+  <text x="695" y="212" class="w">Default Child Router(): req.params.orgId is UNDEFINED!</text>
+  <text x="695" y="250" class="ok">Fix: const usersRouter = express.Router({ mergeParams: true });</text>
+  <text x="695" y="290" class="p">- Preserves parent :orgId inside nested child controllers cleanly.</text>
+  <text x="695" y="330" class="c">- router.param('id', validateUuid) avoids repeating ID validation code.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Route Params vs Query Strings &amp; Strict REST Semantics</text>
+  <text x="95" y="504" class="c">req.params (:id): Identifies specific resource ('/orders/1042').   |   req.query (?page=2&amp;sort=desc): Filters &amp; Pagination.</text>
+  <text x="95" y="544" class="w">Query Pollution Trap: '?tag=a&amp;tag=b' parses req.query.tag as string[] instead of string -> Always validate with Zod!</text>
+  <text x="95" y="584" class="ok">API Versioning: Mount modular routes under '/api/v1/...' and '/api/v2/...' without breaking old mobile clients.</text>
+  <text x="95" y="624" class="p">Enable 'caseSensitive' or 'strict' on Router only intentionally; default ignores trailing slash cleanly.</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Buffers, Streams, Backpressure &amp; stream/promises.pipeline()</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Binary Data: Buffer Class (Off-V8-Heap Memory)</text>
+  <text x="95" y="176" class="p">Buffer = subclass of Uint8Array for raw TCP packets &amp; binary files.</text>
+  <text x="95" y="212" class="ok">Buffer.from('Hello', 'utf8') | Buffer.alloc(1024) (Zero-filled safe!)</text>
+  <text x="95" y="248" class="w">Avoid Buffer.allocUnsafe() unless overwriting immediately (stale RAM!)</text>
+  <text x="95" y="292" class="p">4 Stream Types: Readable (fs read), Writable (res), Duplex (TCP Socket),</text>
+  <text x="95" y="328" class="c">Transform (zlib.createGzip / crypto hash processing chunks inline).</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#f87171" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Why Streams Beat fs.readFile &amp; Backpressure</text>
+  <text x="695" y="176" class="w">fs.readFile('2GB.csv'): Loads 2GB into RAM -&gt; OOM Crash under 5 users!</text>
+  <text x="695" y="212" class="ok">createReadStream(): Reads 64KB chunk -&gt; writes -&gt; constant ~15MB RAM!</text>
+  <text x="695" y="252" class="c">Backpressure: Fast Disk (1GB/s) -&gt; Slow Client Socket (2MB/s):</text>
+  <text x="695" y="286" class="p">When highWaterMark buffer fills, writable.write() returns FALSE;</text>
+  <text x="695" y="322" class="p">source PAUSES until 'drain' event fires cleanly (zero RAM bloat!).</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Production Rule: pipeline() Over .pipe() + Web Streams Interop</text>
+  <text x="95" y="504" class="w">Problem with readable.pipe(gzip).pipe(out): Errors do NOT propagate and streams stay open (FD leak!).</text>
+  <text x="95" y="544" class="ok">Fix: await pipeline(readStream, createGzip(), outStream); // Propagates errors + cleans ALL streams + handles Backpressure!</text>
+  <text x="95" y="584" class="c">Async Iterator: for await (const chunk of readable) reads chunks naturally with try/catch!</text>
+  <text x="95" y="624" class="p">Node 18+ supports WHATWG Web Streams (ReadableStream, fetch().body) via Readable.fromWeb() / toWeb().</text>
+</svg>

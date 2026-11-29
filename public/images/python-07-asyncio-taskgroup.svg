@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Asyncio Concurrency: Event Loop, TaskGroup, Semaphores &amp; Blocking</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Coroutines, Tasks &amp; Structural Concurrency (3.11+)</text>
+  <text x="95" y="176" class="c">await fetch_a(); await fetch_b(); // Runs SEQUENTIALLY (trap!)</text>
+  <text x="95" y="214" class="ok">Concurrent Gather: await asyncio.gather(fetch_a(), fetch_b())</text>
+  <text x="95" y="252" class="ok">Modern Python 3.11+ Best Practice: async with asyncio.TaskGroup() as tg:</text>
+  <text x="95" y="286" class="p">- Auto-cancels sibling tasks cleanly on error (no zombie leaks!)</text>
+  <text x="95" y="328" class="c">Cancel &amp; Timeout: async with asyncio.timeout(2.5): ...</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#f87171" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Blocking Call Trap Inside Async Event Loop</text>
+  <text x="695" y="176" class="w">NEVER call 'requests.get()', 'time.sleep()', or sync SQL inside 'async def'!</text>
+  <text x="695" y="212" class="p">It freezes the single asyncio Event Loop for ALL concurrent users!</text>
+  <text x="695" y="252" class="ok">Fix A (True Async Drivers): httpx.AsyncClient, asyncpg, aiofiles</text>
+  <text x="695" y="292" class="c">Fix B (Offload Legacy Sync safely): await asyncio.to_thread(sync_fn, arg)</text>
+  <text x="695" y="330" class="p">Keep task references or TaskGroup so GC doesn't destroy background tasks!</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Rate-Bounded Concurrency ('asyncio.Semaphore') &amp; Graceful Cancellation</text>
+  <text x="95" y="504" class="c">sem = asyncio.Semaphore(10); async with sem: await client.get(url) // Prevents blasting 5000 connections at once!</text>
+  <text x="95" y="544" class="w">Trap: 'except Exception:' ignores CancelledError (BaseException in 3.8+); if catching BaseException, re-raise CancelledError!</text>
+  <text x="95" y="584" class="ok">Async Queues ('asyncio.Queue(maxsize=100)') build backpressure producer-consumer worker pipelines cleanly.</text>
+  <text x="95" y="624" class="p">Use 'uvloop' on Linux for 2-4x faster Cython/libuv asyncio Event Loop performance in production.</text>
+</svg>

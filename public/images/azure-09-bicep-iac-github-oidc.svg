@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">09. Azure IaC (Bicep vs Terraform) &amp; Secretless GitHub OIDC</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Azure Bicep (Native) vs Terraform (Multi-Cloud)</text>
+  <text x="85" y="176" class="ok">Bicep: Compiles to ARM JSON; Day-0 support for new Azure APIs!</text>
+  <text x="85" y="212" class="c">NO remote State file! Azure Resource Manager IS the live state</text>
+  <text x="85" y="248" class="p">Modular .bicep + Deployment Stacks clean up deleted resources</text>
+  <text x="85" y="284" class="ok">Terraform: HCL multi-cloud + explicit terraform plan diffing</text>
+  <text x="85" y="320" class="w">Terraform State MUST use Azure Blob backend + Blob lease lock!</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="675" y="138" class="h">What-If / Plan Drift Prevention</text>
+  <text x="675" y="176" class="c">az deployment group what-if --template-file main.bicep</text>
+  <text x="675" y="212" class="p">Previews Create / Modify / Delete blast radius BEFORE apply</text>
+  <text x="675" y="248" class="w">Never share incremental manual Portal clicks ("ClickOps drift")</text>
+  <text x="675" y="284" class="p">Use azd (Azure Developer CLI) azure.yaml for 1-command env up</text>
+  <text x="675" y="320" class="ok">Store reusable Bicep modules inside private Azure Container Registry</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="85" y="440" class="h">Secretless CI/CD: GitHub Actions / Azure DevOps Workload Identity Federation (OIDC)</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="115" y="504" class="w">Old Risk: AZURE_CREDENTIALS JSON Client Secret</text>
+  <text x="115" y="538" class="p">Long-lived secrets expire and cause outages or leak in CI logs</text>
+  <text x="115" y="570" class="ok">OIDC Flow: GitHub signs short-lived JWT -&gt; Entra exchanges for</text>
+  <text x="115" y="602" class="ok">1-hour scoped Azure token with ZERO stored secrets!</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="685" y="504" class="c">Federated Credential Subject Claims</text>
+  <text x="685" y="538" class="c">repo:org/app:environment:production</text>
+  <text x="685" y="570" class="p">Restricts deploy SPN strictly to protected prod GitHub env</text>
+  <text x="685" y="602" class="p">Pull requests cannot mint prod tokens even from forks!</text>
+</svg>

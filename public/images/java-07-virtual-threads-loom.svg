@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">07. Java 21+ Project Loom: Virtual Threads &amp; Pinning Trap</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Platform Thread vs Virtual Thread (M:N)</text>
+  <text x="85" y="176" class="p">Platform Thread: 1:1 OS thread (~1-2 MB stack, slow context switch)</text>
+  <text x="85" y="212" class="ok">Virtual Thread: JVM-managed continuation (few KB heap chunks)</text>
+  <text x="85" y="248" class="c">Mounted on ForkJoinPool Carrier Threads = # CPU cores</text>
+  <text x="85" y="284" class="ok">Blocking Socket/JDBC I/O UNMOUNTS virtual thread cleanly!</text>
+  <text x="85" y="320" class="w">DO NOT pool virtual threads! Spawn 1 per task via newVirtualThreadPerTaskExecutor</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="675" y="138" class="h">Carrier Thread Pinning &amp; ThreadLocal Pitfalls</text>
+  <text x="675" y="176" class="w">Java 21 Pinning: synchronized { blockingIO(); } pins carrier OS thread!</text>
+  <text x="675" y="212" class="ok">Fix (Java 21): Replace synchronized around I/O with ReentrantLock</text>
+  <text x="675" y="248" class="c">Note: Java 24 (JEP 491) fixes synchronized pinning in JVM</text>
+  <text x="675" y="284" class="w">100k threads * heavy ThreadLocal = Heap OOM! Use ScopedValue</text>
+  <text x="675" y="320" class="p">Diagnose pinning with -Djdk.tracePinnedThreads=full or JFR</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="440" class="h">Imperative Simplicity + Structured Concurrency + Semaphore Backpressure</text>
+  <rect x="90" y="468" width="555" height="175" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="115" y="504" class="c">try (var exec = Executors.newVirtualThreadPerTaskExecutor()) {</text>
+  <text x="115" y="536" class="c">  var f1 = exec.submit(() -&gt; httpClient.getUser(id));</text>
+  <text x="115" y="568" class="c">  var f2 = exec.submit(() -&gt; dbClient.getOrders(id));</text>
+  <text x="115" y="600" class="c">  return new View(f1.get(), f2.get());</text>
+
+  <rect x="670" y="468" width="520" height="175" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="695" y="504" class="ok">Throughput Guardrails</text>
+  <text x="695" y="538" class="p">1. Throttle DB/API concurrency via Semaphore(50), NOT thread pool</text>
+  <text x="695" y="570" class="p">2. Virtual threads help I/O-bound scale, NOT CPU-bound math</text>
+  <text x="695" y="602" class="c">3. Spring Boot 3.2+: spring.threads.virtual.enabled=true</text>
+</svg>

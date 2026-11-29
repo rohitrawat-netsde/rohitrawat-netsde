@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.bad{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fb7185}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">C# String Immutability vs StringBuilder &amp; Ordinal Comparison</text>
+  <rect x="60" y="100" width="560" height="330" rx="16" fill="#1b1220" stroke="#fb7185" stroke-width="2"/>
+  <text x="95" y="140" class="bad">Loop '+=' Problem: O(n^2) Heap Copies!</text>
+  <text x="95" y="182" class="c">string s = ""; for (i=0..1000) s += i;</text>
+  <text x="95" y="222" class="p">Iter 1: Allocates "0" (new Heap string)</text>
+  <text x="95" y="256" class="p">Iter 2: Copies "0" + "1" -&gt; "01" (old discarded!)</text>
+  <text x="95" y="290" class="p">Iter 1000: Copies thousands of chars every step</text>
+  <text x="95" y="345" class="bad">Creates ~500,000 temp chars + heavy Gen 0 GC pause</text>
+
+  <rect x="660" y="100" width="560" height="330" rx="16" fill="#0d1e26" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="140" class="ok">StringBuilder Fix: O(n) Single Buffer</text>
+  <text x="695" y="182" class="c">var sb = new StringBuilder(); sb.Append(i);</text>
+  <text x="695" y="222" class="p">Mutates internal expandable char[] chunks directly</text>
+  <text x="695" y="256" class="p">Allocates final string ONLY once on sb.ToString()</text>
+  <text x="695" y="315" class="ok">Ideal when appending 5+ dynamic pieces inside loops</text>
+  <text x="695" y="352" class="p">(For fixed known concat like $"{a}-{b}", compiler optimizes inline)</text>
+
+  <rect x="60" y="458" width="1160" height="215" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="498" class="h">Zero-Allocation String Equality &amp; String Interning</text>
+  <text x="95" y="540" class="bad">Avoid: a.ToLower() == b.ToLower()  (Allocates 2 new strings + Turkish-I bug)</text>
+  <text x="95" y="580" class="ok">Best:  string.Equals(a, b, StringComparison.OrdinalIgnoreCase)</text>
+  <text x="95" y="618" class="p">Literals share the CLR Intern Pool automatically across references</text>
+</svg>

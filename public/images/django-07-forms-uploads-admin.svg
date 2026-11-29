@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Django Forms, Validation Lifecycle, File Storage &amp; Admin Tuning</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Form / ModelForm Validation Execution Order</text>
+  <text x="95" y="176" class="c">form.is_valid() -&gt; 1. to_python() -&gt; 2. validate() -&gt; 3. validators[]</text>
+  <text x="95" y="212" class="ok">-&gt; 4. clean_&lt;fieldname&gt;() -&gt; 5. form.clean() (cross-field) -&gt; cleaned_data</text>
+  <text x="95" y="252" class="w">ModelForm Trap: NEVER set 'fields = "__all__"'! Always allow-list explicit fields</text>
+  <text x="95" y="288" class="p">to prevent Over-Posting attacks (e.g. injecting is_superuser or price fields!).</text>
+  <text x="95" y="328" class="c">Formsets manage multiple inline rows; POST-Redirect-GET prevents double submits.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Static Files vs Media Uploads (Storage API)</text>
+  <text x="695" y="176" class="c">Static (CSS/JS): 'collectstatic' + WhiteNoise (hashed immutable) / CloudFront</text>
+  <text x="695" y="212" class="w">NEVER serve user uploads ('MEDIA_ROOT') via Django runserver in production!</text>
+  <text x="695" y="250" class="ok">Django 4.2/5 STORAGES Setting: Plug S3Boto3Storage via django-storages cleanly</text>
+  <text x="695" y="288" class="p">- Validate size, FileExtensionValidator &amp; Pillow image headers + UUID paths.</text>
+  <text x="695" y="328" class="c">- Large files: Serve behind Nginx X-Accel-Redirect or signed private S3 URLs.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Production Django Admin Optimization (Fixing 504 Timeouts!)</text>
+  <text x="95" y="504" class="w">Admin Trap: Default ModelAdmin loads N+1 ForeignKeys &amp; builds huge &lt;select&gt; dropdown with 500k Users!</text>
+  <text x="95" y="544" class="ok">Fixes: list_select_related = ('user',), autocomplete_fields = ('user',), raw_id_fields, &amp; list_per_page = 50!</text>
+  <text x="95" y="584" class="c">Use @admin.action(description='Mark shipped') for bulk admin workflows &amp; readonly_fields on audit IDs.</text>
+  <text x="95" y="624" class="p">Move '/admin/' to a secret path + enforce MFA or VPN/IP allow-list in production environments.</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Python Performance Profiling, __slots__ Memory &amp; Code Security</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Profiling CPU &amp; Memory Before Optimizing</text>
+  <text x="95" y="176" class="c">CPU Profiler: cProfile + SnakeViz | Sampling Prod: 'py-spy top --pid'</text>
+  <text x="95" y="212" class="ok">Memory Tracker: 'tracemalloc.start()' -&gt; compares snapshot diffs line-by-line!</text>
+  <text x="95" y="250" class="p">__slots__ = ('id', 'price'): Replaces dynamic per-object __dict__ -&gt; saves ~45% RAM!</text>
+  <text x="95" y="288" class="c">Strings: Join arrays cleanly with ''.join(chunks) — avoid += in large loops.</text>
+  <text x="95" y="328" class="ok">Numerics: Vectorize arrays in NumPy / Polars (C/Rust SIMD, 50x faster!).</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#f87171" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Critical Python Security Pitfalls (OWASP Python)</text>
+  <text x="695" y="176" class="w">NEVER unpickle untrusted bytes ('pickle.loads') -&gt; Instant Remote Code Execution!</text>
+  <text x="695" y="212" class="w">NEVER use 'yaml.load()' (use yaml.safe_load()) or eval() / exec() on user strings!</text>
+  <text x="695" y="250" class="c">Subprocess Safety: Use subprocess.run(['ls', dir], shell=False) — NEVER shell=True!</text>
+  <text x="695" y="288" class="ok">Secrets &amp; Tokens: Use 'secrets.token_urlsafe(32)' + 'hmac.compare_digest()' (not random!)</text>
+  <text x="695" y="328" class="p">Audit Python deps cleanly in CI using 'pip-audit' + Bandit static SAST scans.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Production SQL Injection, Hashing &amp; Built-In Speedups</text>
+  <text x="95" y="504" class="w">SQL Safety: cursor.execute("SELECT * FROM users WHERE id = %s", (uid,)) — NEVER f-strings in SQL!</text>
+  <text x="95" y="544" class="ok">Set/Dict Lookup O(1) vs List Scan O(n): Converting lookup tables from list -&gt; set cuts 10s loops to 2ms!</text>
+  <text x="95" y="584" class="c">Modern CPython 3.11–3.13 Speculative Specializing Interpreter + Experimental JIT speedup (~25-60% faster baseline!)</text>
+  <text x="95" y="624" class="p">Use 'bisect' for sorted binary search, 'heapq' for top-K streams, and 'functools.lru_cache' for pure memoization.</text>
+</svg>

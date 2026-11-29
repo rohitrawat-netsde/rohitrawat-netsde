@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Modern .NET 9 / 10 / 11: HybridCache, Minimal APIs &amp; Native AOT</text>
+
+  <rect x="60" y="95" width="560" height="285" rx="16" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="ok">1. HybridCache (.NET 9+ Stampede Protection)</text>
+  <text x="95" y="178" class="c">await cache.GetOrCreateAsync($"user:{id}",</text>
+  <text x="95" y="210" class="c">    async ct =&gt; await repo.LoadAsync(id, ct));</text>
+  <text x="95" y="254" class="p">- L1 In-Process RAM + L2 Redis Distributed Cache</text>
+  <text x="95" y="288" class="ok">- Stampede Protection: 1,000 concurrent cache misses = 1 DB query!</text>
+  <text x="95" y="322" class="p">- Tag invalidation: `RemoveByTagAsync("orders")`</text>
+
+  <rect x="660" y="95" width="560" height="285" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Minimal APIs, OpenAPI &amp; .NET 10 SSE/Validation</text>
+  <text x="695" y="178" class="c">builder.Services.AddOpenApi(); // Built-in OpenAPI doc</text>
+  <text x="695" y="214" class="c">TypedResults.Ok(dto) / Results.ServerSentEvents(stream)</text>
+  <text x="695" y="254" class="p">- Zero reflection Controller overhead; EndpointFilters</text>
+  <text x="695" y="288" class="p">- .NET 10 adds native Minimal API DataAnnotations validation</text>
+  <text x="695" y="322" class="p">- Scalar / OpenAPI replaces legacy Swashbuckle cleanly</text>
+
+  <rect x="60" y="410" width="1160" height="260" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="452" class="h">3. Native AOT + Source Generators (Zero-JIT Microservices)</text>
+  <text x="95" y="494" class="c">[JsonSerializable(typeof(OrderDto))] + WebApplication.CreateSlimBuilder(args)</text>
+  <text x="95" y="534" class="ok">- Compiles straight to self-contained native machine binary (&lt;20ms cold start!)</text>
+  <text x="95" y="574" class="p">- Replaces slow Runtime Reflection with Compile-Time Source Generation</text>
+  <text x="95" y="614" class="w">- Tradeoff: Dynamic reflection libraries (legacy AutoMapper/Newtonsoft) need AOT-safe replacements</text>
+</svg>

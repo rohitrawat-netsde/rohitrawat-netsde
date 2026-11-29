@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">02. Azure VNet, NSG vs ASG, Hub-Spoke Peering &amp; Private Link</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">VNet CIDR, Subnets &amp; 5 Reserved Azure IPs</text>
+  <text x="85" y="176" class="c">VNet (10.10.0.0/16) -&gt; Subnets (/24 app, /24 db, AzureBastion)</text>
+  <text x="85" y="212" class="w">Azure reserves 5 IPs per subnet (.0, .1, .2, .3, .255 broadcast)!</text>
+  <text x="85" y="248" class="p">/28 (16 IPs) yields only 11 usable IPs; plan AKS CNI CIDRs upfront</text>
+  <text x="85" y="284" class="ok">NSG (Stateful L3/L4): Evaluates Priority 100..4096 (Subnet + NIC)</text>
+  <text x="85" y="320" class="c">ASG tags VMs logically ("WebTier") so rules don't hardcode IPs</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="675" y="138" class="h">Hub-Spoke VNet Peering &amp; Routing Rules</text>
+  <text x="675" y="176" class="ok">Peering connects VNets over Azure Backbone (non-overlapping CIDR)</text>
+  <text x="675" y="212" class="w">Peering is NON-TRANSITIVE! Spoke1 &lt;-&gt; Hub &lt;-&gt; Spoke2 != S1-&gt;S2</text>
+  <text x="675" y="248" class="p">Spoke-to-Spoke needs Azure Firewall / NVA in Hub + UDR route tables</text>
+  <text x="675" y="284" class="p">Bastion provides browser RDP/SSH over TLS 443 (NO public VM IPs!)</text>
+  <text x="675" y="320" class="c">NAT Gateway gives predictable static outbound SNAT IPs (64k ports)</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="440" class="h">Service Endpoints vs Private Endpoint (Azure Private Link Zero-Trust Gold Standard)</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="115" y="504" class="w">Service Endpoint (Backbone Route Only)</text>
+  <text x="115" y="538" class="p">Target DB/Storage STILL keeps its public IP endpoint!</text>
+  <text x="115" y="570" class="p">Traffic switches to Azure backbone; not reachable over VPN</text>
+  <text x="115" y="602" class="c">Risk: Data exfiltration to attacker's Azure storage still possible</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">Private Endpoint + Private DNS Zone</text>
+  <text x="685" y="538" class="p">Projects private 10.10.2.5 NIC directly inside your VNet!</text>
+  <text x="685" y="570" class="ok">Disable publicNetworkAccess = Disabled on SQL / Key Vault / Storage</text>
+  <text x="685" y="602" class="c">privatelink.database.windows.net resolves FQDN -&gt; Private IP</text>
+</svg>

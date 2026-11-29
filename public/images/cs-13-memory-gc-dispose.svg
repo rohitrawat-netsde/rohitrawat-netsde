@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.bad{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fb7185}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">C# Value vs Reference Types, Boxing, GC &amp; IDisposable</text>
+  <rect x="60" y="95" width="560" height="275" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">Value Types (struct) vs Reference Types (class)</text>
+  <text x="95" y="178" class="c">struct / int / bool / Point  -&gt; Copy by Value (Inline)</text>
+  <text x="95" y="216" class="c">class / string / array       -&gt; Copy Heap Reference</text>
+  <text x="95" y="256" class="bad">Boxing: object box = 42; (Allocates int onto Managed Heap!)</text>
+  <text x="95" y="294" class="ok">Fix: Use Generics List&lt;int&gt; instead of object/ArrayList</text>
+
+  <rect x="660" y="95" width="560" height="275" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="695" y="135" class="h">Generational Garbage Collector (Managed Heap)</text>
+  <text x="695" y="178" class="c">Gen 0: Short-lived temp DTOs (Collected very fast)</text>
+  <text x="695" y="216" class="c">Gen 1: Buffer generation for survivors</text>
+  <text x="695" y="254" class="c">Gen 2 + LOH (&gt;=85KB): Long-lived caches/arrays</text>
+  <text x="695" y="294" class="p">GC frees MANAGED objects automatically, NOT OS handles</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="16" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="442" class="h">Deterministic Unmanaged Cleanup: IDisposable &amp; 'using' Block</text>
+  <text x="95" y="486" class="c">using var conn = new SqlConnection(cs); // Auto-calls Dispose() on exit</text>
+  <text x="95" y="526" class="p">- Releases DB connections, File streams, Sockets &amp; HttpResponse immediately</text>
+  <text x="95" y="566" class="p">- Compiles down to try { ... } finally { conn?.Dispose(); } (safe on error!)</text>
+  <text x="95" y="610" class="ok">Implement IAsyncDisposable (await using) when cleanup itself does async I/O</text>
+</svg>

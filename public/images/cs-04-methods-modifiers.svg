@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">C# Parameter Modifiers: Value vs ref vs out vs in vs params</text>
+  <rect x="60" y="100" width="560" height="170" rx="14" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="90" y="138" class="h">Default (By Value)</text>
+  <text x="90" y="176" class="c">void Increment(int x)</text>
+  <text x="90" y="210" class="p">Copies caller variable value; caller's original stays unchanged</text>
+
+  <rect x="660" y="100" width="560" height="170" rx="14" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="690" y="138" class="h">ref Modifier (Two-Way Alias)</text>
+  <text x="690" y="176" class="c">void Swap(ref int a, ref int b)</text>
+  <text x="690" y="210" class="ok">Caller MUST initialize before call; method can read AND modify</text>
+
+  <rect x="60" y="300" width="560" height="170" rx="14" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="90" y="338" class="h">out Modifier (Guaranteed Output)</text>
+  <text x="90" y="376" class="c">bool TryDivide(int a, int b, out double res)</text>
+  <text x="90" y="410" class="ok">Caller can leave uninitialized; callee MUST assign before return</text>
+
+  <rect x="660" y="300" width="560" height="170" rx="14" fill="#111936" stroke="#fbbf24" stroke-width="2"/>
+  <text x="690" y="338" class="h">in Modifier (Read-Only Reference)</text>
+  <text x="690" y="376" class="c">decimal CalcTax(in LargeInvoiceStruct inv)</text>
+  <text x="690" y="410" class="w">Avoids copying large structs while guaranteeing zero mutation</text>
+
+  <rect x="60" y="500" width="1160" height="170" rx="16" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
+  <text x="95" y="542" class="h">params, Named Arguments &amp; ValueTuple Multiple Returns</text>
+  <text x="95" y="582" class="c">params: int Sum(params int[] nums)  --&gt; Sum(1, 2, 3, 4) passes variable count cleanly</text>
+  <text x="95" y="620" class="ok">Modern Tip: Prefer (int Min, int Max) ValueTuples over multiple out parameters for clarity!</text>
+</svg>

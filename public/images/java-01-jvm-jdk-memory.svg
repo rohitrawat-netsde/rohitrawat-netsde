@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">01. Java Core: JDK / JVM ClassLoader, Stack vs Heap &amp; String Pool</text>
+  <rect x="60" y="100" width="560" height="230" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="136" class="h">JDK vs JRE vs JVM Execution Flow</text>
+  <text x="85" y="172" class="c">.java  --[javac in JDK]--&gt;  .class Bytecode</text>
+  <text x="85" y="206" class="p">ClassLoader Subsystem (Loading -&gt; Linking -&gt; Init):</text>
+  <text x="85" y="236" class="ok">1. Bootstrap (java.base) -&gt; 2. Platform -&gt; 3. App Loader</text>
+  <text x="85" y="268" class="p">Execution Engine: Interpreter + C1/C2 JIT HotSpot Compiler</text>
+  <text x="85" y="300" class="w">Parent Delegation prevents core class spoofing (e.g. java.lang.String)</text>
+
+  <rect x="650" y="100" width="570" height="230" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="675" y="136" class="h">Runtime Data Areas (Memory Layout)</text>
+  <text x="675" y="172" class="c">Per-Thread Stack: Frames, Primitives, Object Refs (LIFO)</text>
+  <text x="675" y="206" class="c">Shared Heap (Eden + S0/S1 + Old Gen): Objects &amp; Arrays</text>
+  <text x="675" y="240" class="ok">Metaspace (Native Memory): Class metadata &amp; static vars</text>
+  <text x="675" y="274" class="p">PC Register &amp; Native Method Stack per OS/Virtual thread</text>
+  <text x="675" y="306" class="w">StackOverflowError (deep recursion) vs OutOfMemoryError (Heap)</text>
+
+  <rect x="60" y="360" width="1160" height="310" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="400" class="h">String Constant Pool (Inside Heap since Java 7) &amp; Compact Strings</text>
+  <rect x="90" y="425" width="520" height="215" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="115" y="460" class="ok">String Literal &amp; intern()</text>
+  <text x="115" y="495" class="c">String a = "java";  // stored in String Pool</text>
+  <text x="115" y="528" class="c">String b = "java";  // reuses same reference</text>
+  <text x="115" y="561" class="c">String c = new String("java"); // fresh Heap obj</text>
+  <text x="115" y="596" class="w">a == b is true; a == c is false; a.equals(c) is true</text>
+
+  <rect x="645" y="425" width="545" height="215" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="670" y="460" class="ok">Immutability + Java 9+ byte[] Compact Strings</text>
+  <text x="670" y="495" class="p">1. Thread-safe sharing &amp; cached hashCode for HashMap keys</text>
+  <text x="670" y="528" class="p">2. Security for DB URLs, ClassLoader names, sockets</text>
+  <text x="670" y="561" class="c">Latin-1 uses 1 byte/char instead of UTF-16 2 bytes/char</text>
+  <text x="670" y="596" class="w">Heavy loop concatenation? Use StringBuilder (single char/byte buffer)</text>
+</svg>

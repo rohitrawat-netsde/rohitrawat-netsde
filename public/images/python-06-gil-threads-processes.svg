@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">CPython GIL, Threading, Multiprocessing &amp; Free-Threaded Python</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#fbbf24" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. What Is the CPython GIL? (Mutex on Python Bytecode)</text>
+  <text x="95" y="176" class="p">Global Interpreter Lock allows ONLY 1 thread to run Python bytecode at once</text>
+  <text x="95" y="210" class="p">(protects CPython reference counts from race-condition corruption).</text>
+  <text x="95" y="252" class="ok">Released During: Socket/File I/O, time.sleep(), NumPy/PyTorch C extensions!</text>
+  <text x="95" y="292" class="w">Python 3.13/3.14 PEP 703: Experimental 'python3.13t' Free-Threaded build</text>
+  <text x="95" y="328" class="p">makes GIL optional using biased reference counting + fine-grained locks!</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. ThreadPool vs ProcessPool Decision Guide</text>
+  <text x="695" y="176" class="ok">I/O-Bound (HTTP calls, DB, disk): ThreadPoolExecutor or asyncio!</text>
+  <text x="695" y="212" class="p">- GIL releases while waiting on sockets -&gt; threads overlap I/O cleanly.</text>
+  <text x="695" y="252" class="c">CPU-Bound Pure Python (Primes, Parsing): ProcessPoolExecutor!</text>
+  <text x="695" y="286" class="p">- Separate OS Python process + own GIL -&gt; utilizes all N CPU cores!</text>
+  <text x="695" y="328" class="w">Note: Multiprocessing pays Pickle IPC serialization &amp; higher RAM cost.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Thread Safety Myth &amp; Race Conditions Even WITH the GIL!</text>
+  <text x="95" y="504" class="w">Myth: "GIL makes Python code thread-safe!" -> FALSE! 'x += 1' compiles to 3 bytecodes (LOAD, ADD, STORE) -&gt; switches mid-step!</text>
+  <text x="95" y="544" class="ok">Fix: Always guard shared mutable state across threads with 'threading.Lock()' or 'queue.Queue'!</text>
+  <text x="95" y="584" class="c">Prefer 'concurrent.futures.ThreadPoolExecutor' / 'ProcessPoolExecutor' with context managers ('with') cleanly.</text>
+  <text x="95" y="624" class="p">On macOS/Windows, multiprocessing uses 'spawn' -&gt; ALWAYS guard entrypoints with 'if __name__ == "__main__":'!</text>
+</svg>

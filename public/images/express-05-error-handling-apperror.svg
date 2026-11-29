@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Centralized Error Handling, Async Wrapper &amp; RFC 9457 Problem JSON</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#f87171" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Async Error Flow (Express 4 Wrapper vs Express 5)</text>
+  <text x="95" y="176" class="c">Express 4 asyncHandler: const wrap = fn =&gt; (q,s,n) =&gt; Promise.resolve(fn(q,s,n)).catch(n)</text>
+  <text x="95" y="214" class="ok">Express 5 Native: Automatic .catch(next) on all async handlers!</text>
+  <text x="95" y="254" class="w">Note: 4 arguments (err, req, res, next) is MANDATORY by function arity!</text>
+  <text x="95" y="292" class="p">If you omit 'next' -&gt; Express treats it as a normal 3-arg middleware &amp; skips!</text>
+  <text x="95" y="330" class="c">Always place 404 NotFound BEFORE the final Global Error Middleware.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Typed AppError Hierarchy &amp; Status Mapping</text>
+  <text x="695" y="176" class="c">class AppError extends Error { constructor(statusCode, code, isOperational) }</text>
+  <text x="695" y="212" class="ok">- 400 ValidationError | 401 AuthError | 403 Forbidden | 404 | 409 Conflict</text>
+  <text x="695" y="250" class="p">- Map DB errors cleanly: Postgres '23505' Unique Violation -&gt; 409 Conflict</text>
+  <text x="695" y="290" class="p">- Map ZodError -&gt; 422/400 field-level errors array cleanly</text>
+  <text x="695" y="330" class="w">NEVER leak err.stack or SQL text to client in NODE_ENV=production!</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Standardized Response Contract &amp; Stream Headers Check</text>
+  <text x="95" y="504" class="c">Check 'if (res.headersSent) return next(err);' -> delegates cleanly to Express default close if stream already started!</text>
+  <text x="95" y="544" class="ok">Consistent Error JSON: { status: 404, code: 'ORDER_NOT_FOUND', title: '...', traceId: req.id }</text>
+  <text x="95" y="584" class="p">Log full err.stack + userId + traceId internally with Pino error logger while returning sanitized message externally.</text>
+  <text x="95" y="624" class="w">Distinguish isOperational=true (safe reply) vs unexpected runtime crash (alert ops + exit/restart).</text>
+</svg>

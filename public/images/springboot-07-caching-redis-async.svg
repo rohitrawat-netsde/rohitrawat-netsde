@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">07. Caching (@Cacheable + Redis), @Async &amp; Graceful Shutdown</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Spring Cache Abstraction + Redis Pitfalls</text>
+  <text x="85" y="176" class="ok">@EnableCaching + @Cacheable(value="users", key="#id", sync=true)</text>
+  <text x="85" y="212" class="c">@CachePut updates cache | @CacheEvict invalidates stale key</text>
+  <text x="85" y="248" class="w">Trap 1: Default ConcurrentMapCache has NO TTL &amp; NO eviction -&gt; OOM!</text>
+  <text x="85" y="284" class="ok">Fix: Use Caffeine (local max+TTL) or RedisCacheManager with TTL</text>
+  <text x="85" y="320" class="c">sync=true prevents Thundering Herd Stampede on expired hot keys</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="675" y="138" class="h">Distributed Cache Rules (JSON vs Java Serialization)</text>
+  <text x="675" y="176" class="w">NEVER store JDK Serializable bytes in Redis (breaks across releases)</text>
+  <text x="675" y="212" class="ok">Configure GenericJackson2JsonRedisSerializer + DTOs</text>
+  <text x="675" y="248" class="p">unless="#result == null" avoids caching empty misses (or short negative TTL)</text>
+  <text x="675" y="284" class="p">Evict cache AFTER DB commit (avoid stale race read on rollback)</text>
+  <text x="675" y="320" class="w">Remember AOP Proxy rule: this.cachedMethod() skips @Cacheable!</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="440" class="h">Kubernetes Zero-Downtime Rolling Deploy: Graceful Shutdown</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="115" y="504" class="c">server.shutdown=graceful</text>
+  <text x="115" y="538" class="c">spring.lifecycle.timeout-per-shutdown-phase=30s</text>
+  <text x="115" y="570" class="p">On SIGTERM: stops accepting NEW HTTP connections,</text>
+  <text x="115" y="602" class="ok">lets active in-flight DB/HTTP requests finish cleanly!</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">@Async Background Pool Alignment</text>
+  <text x="685" y="538" class="p">Set setWaitForTasksToCompleteOnShutdown(true) on</text>
+  <text x="685" y="570" class="c">ThreadPoolTaskExecutor + TaskDecorator (MDC traceId)</text>
+  <text x="685" y="602" class="p">Align terminationGracePeriodSeconds &gt; 30s in K8s YAML</text>
+</svg>

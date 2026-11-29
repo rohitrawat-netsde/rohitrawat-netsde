@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Express Middleware Pipeline: Execution Order, Next Variants &amp; Traps</text>
+
+  <rect x="60" y="95" width="1160" height="190" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Exact Execution Pipeline (Top-to-Bottom Registration Order)</text>
+  <text x="95" y="176" class="c">req -&gt; RequestID -&gt; Helmet/CORS -&gt; express.json() -&gt; Auth -&gt; Router/Controller -&gt; 404 Catch -&gt; Error(err,req,res,next)</text>
+  <text x="95" y="216" class="ok">Post-Response Hook: res.on('finish', () =&gt; logStatusAndDuration()) captures exact final HTTP status &amp; latency!</text>
+  <text x="95" y="254" class="p">Prefix Scoping: app.use('/api/v1/admin', adminAuth, adminRouter) isolates heavy middleware off public routes.</text>
+
+  <rect x="60" y="315" width="560" height="355" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="355" class="h">2. next() Variants &amp; Control Flow</text>
+  <text x="95" y="398" class="c">next()           -&gt; Advance to next matching middleware</text>
+  <text x="95" y="434" class="c">next('route')    -&gt; Skip remaining callbacks on THIS route</text>
+  <text x="95" y="470" class="c">next('router')   -&gt; Exit entire express.Router() immediately</text>
+  <text x="95" y="508" class="w">next(err)        -&gt; Jump straight to 4-arg Error Middleware!</text>
+  <text x="95" y="556" class="p">Middleware Factory Pattern: const requireRole = (role) =&gt; (req,res,next) =&gt; ...</text>
+  <text x="95" y="600" class="ok">Uses Closure to pass clean per-route configuration cleanly.</text>
+
+  <rect x="660" y="315" width="560" height="355" rx="16" fill="#0f172a" stroke="#f87171" stroke-width="2"/>
+  <text x="695" y="355" class="h">3. Classic Middleware Bugs to Avoid</text>
+  <text x="695" y="398" class="w">Bug 1: Forgot 'return' before res.status(401).json() + next() called!</text>
+  <text x="695" y="432" class="p">- Result: Crashes with ERR_HTTP_HEADERS_SENT on second write.</text>
+  <text x="695" y="478" class="w">Bug 2: Mounting route BEFORE express.json() middleware!</text>
+  <text x="695" y="512" class="p">- Result: req.body arrives 'undefined' inside controller!</text>
+  <text x="695" y="558" class="w">Bug 3: Mounting 404 / Error handler ABOVE normal routes!</text>
+  <text x="695" y="596" class="ok">- Result: All valid GET/POST routes get intercepted as 404s!</text>
+</svg>

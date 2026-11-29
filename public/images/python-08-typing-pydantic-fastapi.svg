@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Python Static Typing, Pydantic v2 &amp; FastAPI Architecture</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Type Hints, Generics &amp; Static Analysis</text>
+  <text x="95" y="176" class="c">Modern Hints (3.10+): list[int], dict[str, Any], User | None</text>
+  <text x="95" y="212" class="p">- Hints do NOT block invalid types at runtime without a validator!</text>
+  <text x="95" y="250" class="ok">Verify statically in CI with 'mypy --strict' or 'pyright' cleanly.</text>
+  <text x="95" y="288" class="c">Generics 3.12 Syntax: 'def first[T](items: list[T]) -&gt; T:'</text>
+  <text x="95" y="328" class="w">TypedDict + Literal + Annotated enable rich structured API contracts.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Pydantic v2 (Rust Core Validation Speed)</text>
+  <text x="695" y="176" class="ok">pydantic-core runs validation in Rust (5x–50x faster than v1!)</text>
+  <text x="695" y="214" class="c">class OrderIn(BaseModel): qty: int = Field(gt=0, le=100)</text>
+  <text x="695" y="252" class="p">- Raises clean ValidationError with JSON path + auto serialization</text>
+  <text x="695" y="292" class="c">- BaseSettings (pydantic-settings) validates .env config on startup!</text>
+  <text x="695" y="330" class="w">Strict vs Lax coercion + model_dump() / model_validate() clean API.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. FastAPI Endpoint Execution Rule ('async def' vs 'def')</text>
+  <text x="95" y="504" class="ok">'async def' routes run directly on ASGI Event Loop (use await asyncpg / httpx ONLY!).</text>
+  <text x="95" y="544" class="c">'def' routes run cleanly inside AnyIO Worker ThreadPool (safe for legacy sync SQLAlchemy / requests!).</text>
+  <text x="95" y="584" class="p">Depends() DI graph caches per-request dependencies cleanly + supports yield teardown + auto OpenAPI /docs!</text>
+  <text x="95" y="624" class="w">Deploy ASGI cleanly behind Gunicorn/Uvicorn workers + BackgroundTasks or Celery/ARQ for heavy offline jobs.</text>
+</svg>

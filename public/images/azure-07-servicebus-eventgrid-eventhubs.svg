@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">07. Azure Messaging: Service Bus vs Event Grid vs Event Hubs</text>
+
+  <rect x="60" y="100" width="370" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="80" y="138" class="h">Azure Service Bus</text>
+  <text x="80" y="176" class="ok">Enterprise Commands / Workflows</text>
+  <text x="80" y="212" class="p">Queues (1:1) &amp; Topics/Subs (1:N)</text>
+  <text x="80" y="248" class="c">Peek-Lock + Sessions (FIFO Order)</text>
+  <text x="80" y="284" class="p">Duplicate Detection + Transactions</text>
+  <text x="80" y="320" class="w">Built-in Dead-Letter Queue (DLQ)</text>
+
+  <rect x="455" y="100" width="370" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="475" y="138" class="h">Azure Event Grid</text>
+  <text x="475" y="176" class="ok">Reactive Push Notifications</text>
+  <text x="475" y="212" class="p">Discrete state facts ("BlobCreated")</text>
+  <text x="475" y="248" class="c">CloudEvents v1.0 Pub/Sub push</text>
+  <text x="475" y="284" class="p">Sub-second trigger -&gt; Function/Webhook</text>
+  <text x="475" y="320" class="w">No consumer pull backlog buffer</text>
+
+  <rect x="850" y="100" width="370" height="270" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="870" y="138" class="h">Azure Event Hubs</text>
+  <text x="870" y="176" class="ok">Big Data / Telemetry Streaming</text>
+  <text x="870" y="212" class="p">Millions events/sec (IoT/Clickstream)</text>
+  <text x="870" y="248" class="c">Partitioned append-only log + Kafka API</text>
+  <text x="870" y="284" class="p">Consumer Groups track own offsets</text>
+  <text x="870" y="320" class="w">Supports time-travel Replay + Capture</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="85" y="440" class="h">Service Bus Peek-Lock, Lock Renewal &amp; Dead-Letter Queue (DLQ) Survival Rules</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="115" y="504" class="ok">Peek-Lock Lifecycle (At-Least-Once)</text>
+  <text x="115" y="538" class="c">Receive(lock=60s) -&gt; Process -&gt; CompleteMessageAsync()</text>
+  <text x="115" y="570" class="p">Crash? Lock expires -&gt; visible again (MaxDeliveryCount=10)</text>
+  <text x="115" y="602" class="w">After 10 failures -&gt; Auto-moves to $DeadLetterQueue (no stall!)</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">Storage Queue vs Service Bus Decision Rule</text>
+  <text x="685" y="538" class="p">Storage Queue: Cheap 80GB+ simple backlog (&lt;64KB msgs, no FIFO)</text>
+  <text x="685" y="570" class="p">Service Bus: Ordering (Sessions), Pub/Sub Topics, Scheduled msgs</text>
+  <text x="685" y="602" class="c">Always monitor ActiveMessages + DeadLetterMessages alert!</text>
+</svg>

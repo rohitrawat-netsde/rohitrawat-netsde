@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">SQL Server: Stored Procedures vs Functions, Views &amp; Triggers</text>
+  <rect x="60" y="95" width="560" height="275" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">Stored Procedures (SP)</text>
+  <text x="95" y="178" class="c">EXEC dbo.usp_CreateOrder @CustId, @NewId OUTPUT</text>
+  <text x="95" y="216" class="ok">- Allows INSERT/UPDATE/DELETE, Transactions &amp; TRY/CATCH</text>
+  <text x="95" y="254" class="p">- Returns multiple result sets + OUTPUT params</text>
+  <text x="95" y="292" class="p">- Caches execution plan cleanly + protects SQL injection</text>
+
+  <rect x="660" y="95" width="560" height="275" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="695" y="135" class="h">Functions (UDF / Inline TVF)</text>
+  <text x="695" y="178" class="c">SELECT * FROM dbo.fn_GetCustomerOrders(1)</text>
+  <text x="695" y="216" class="w">- Read-only: NO table side-effect writes or TRY/CATCH</text>
+  <text x="695" y="254" class="ok">- Prefer Inline Table-Valued Function (iTVF) over Scalar UDF</text>
+  <text x="695" y="292" class="p">- Scalar UDF in SELECT runs row-by-row unless SQL 2019 inlining</text>
+
+  <rect x="60" y="400" width="560" height="270" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="440" class="h">Views &amp; Indexed Views</text>
+  <text x="95" y="482" class="c">CREATE VIEW dbo.vw_CustomerSummary WITH SCHEMABINDING</text>
+  <text x="95" y="520" class="p">- Virtual saved SELECT hiding joins &amp; column security</text>
+  <text x="95" y="558" class="ok">- Unique Clustered Index materializes view on disk</text>
+
+  <rect x="660" y="400" width="560" height="270" rx="16" fill="#111936" stroke="#fbbf24" stroke-width="2"/>
+  <text x="695" y="440" class="h">Triggers (AFTER vs INSTEAD OF)</text>
+  <text x="695" y="482" class="c">Special magic tables: INSERTED &amp; DELETED</text>
+  <text x="695" y="520" class="p">- Fires automatically on INSERT/UPDATE/DELETE batches</text>
+  <text x="695" y="558" class="w">- Write set-based triggers (JOIN inserted), never 1-row assumption!</text>
+</svg>

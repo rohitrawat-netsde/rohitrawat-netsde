@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">02. Spring Bean Lifecycle: Instantiation, BPP &amp; Destruction Hooks</text>
+
+  <rect x="60" y="100" width="1160" height="315" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Exact Creation Pipeline (Per Bean Instance)</text>
+  <text x="85" y="178" class="c">1. Instantiation (Constructor)  --&gt;  2. Populate Properties (DI: Setter / Field)</text>
+  <text x="85" y="216" class="p">3. Aware Callbacks: BeanNameAware -&gt; BeanFactoryAware -&gt; ApplicationContextAware</text>
+  <text x="85" y="254" class="ok">4. BeanPostProcessor.postProcessBeforeInitialization()  (incl. @PostConstruct)</text>
+  <text x="85" y="292" class="c">5. Init Methods: InitializingBean.afterPropertiesSet() -&gt; @Bean(initMethod="...")</text>
+  <text x="85" y="330" class="ok">6. BeanPostProcessor.postProcessAfterInitialization()   --&gt; AOP Proxy Wrapped HERE!</text>
+  <text x="85" y="370" class="w">7. Bean Ready in Context  ==&gt; Shutdown: @PreDestroy -&gt; DisposableBean.destroy() -&gt; destroyMethod</text>
+
+  <rect x="60" y="440" width="560" height="230" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="85" y="478" class="h">Why @PostConstruct &gt; Constructor Logic</text>
+  <text x="85" y="516" class="p">In Constructor, only constructor args exist (no setter/@Value/@Autowired fields)</text>
+  <text x="85" y="552" class="ok">@PostConstruct runs via CommonAnnotationBeanPostProcessor AFTER DI</text>
+  <text x="85" y="588" class="w">Pitfall: Heavy blocking DB/HTTP in @PostConstruct slows app startup!</text>
+  <text x="85" y="624" class="p">Wait for ApplicationReadyEvent for post-boot warmup tasks</text>
+
+  <rect x="650" y="440" width="570" height="230" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="675" y="478" class="h">BeanFactoryPostProcessor vs BeanPostProcessor</text>
+  <text x="675" y="516" class="c">BFPP: Runs ONCE on metadata (BeanDefinition) before instances exist</text>
+  <text x="675" y="552" class="ok">BPP: Runs on EVERY bean instance before &amp; after initialization</text>
+  <text x="675" y="588" class="p">AOP, @Async, @Transactional proxies all wrap in BPP postProcessAfterInit</text>
+  <text x="675" y="624" class="w">Context.registerShutdownHook() guarantees graceful @PreDestroy cleanup</text>
+</svg>

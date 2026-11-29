@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 15px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.bad{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fb7185}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">SQL Server Tuning: SARGable Queries, Plans &amp; Parameter Sniffing</text>
+  <rect x="60" y="95" width="560" height="310" rx="16" fill="#1b1220" stroke="#fb7185" stroke-width="2"/>
+  <text x="95" y="135" class="bad">Non-SARGable (Forces Full Index/Table Scan)</text>
+  <text x="95" y="180" class="c">WHERE YEAR(OrderDate) = 2026</text>
+  <text x="95" y="218" class="c">WHERE Email LIKE '%@gmail.com'</text>
+  <text x="95" y="256" class="c">WHERE Total * 1.18 &gt; 1000</text>
+  <text x="95" y="308" class="bad">Wrapping indexed columns in functions prevents B-Tree Seek!</text>
+
+  <rect x="660" y="95" width="560" height="310" rx="16" fill="#0d2b2b" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="ok">SARGable Rewrite (Fast Index Seek)</text>
+  <text x="695" y="180" class="c">WHERE OrderDate &gt;= '2026-01-01' AND OrderDate &lt; '2027-01-01'</text>
+  <text x="695" y="218" class="c">WHERE Email LIKE 'rohit%'   (Leading fixed prefix)</text>
+  <text x="695" y="256" class="c">WHERE Total &gt; 1000 / 1.18   (Math stays on literal side)</text>
+  <text x="695" y="308" class="ok">Inspect SET STATISTICS IO, TIME ON + Logical Reads!</text>
+
+  <rect x="60" y="435" width="1160" height="235" rx="16" fill="#111936" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="476" class="h">Parameter Sniffing &amp; Execution Plan Warning Signs</text>
+  <text x="95" y="518" class="p">Problem: SP caches plan for 1st param (e.g., VIP user with 5 rows) then chokes when called for 1M rows!</text>
+  <text x="95" y="558" class="c">Fixes: OPTION (RECOMPILE) for skewed reporting | Local variable copy | OPTIMIZE FOR UNKNOWN</text>
+  <text x="95" y="598" class="ok">Red flags in Actual Plan: Key Lookups, Implicit Type Conversion (VARCHAR param on NVARCHAR col), Spills to tempdb</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">01. Spring IoC Container: BeanFactory vs ApplicationContext &amp; DI</text>
+
+  <rect x="60" y="100" width="560" height="260" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Inversion of Control (IoC) Startup Flow</text>
+  <text x="85" y="176" class="c">Config (@Configuration / @ComponentScan) --&gt; BeanDefinition</text>
+  <text x="85" y="210" class="p">1. BeanFactory: Root container, lazy instantiation on getBean()</text>
+  <text x="85" y="244" class="ok">2. ApplicationContext: Extends BeanFactory + Eager Singleton init</text>
+  <text x="85" y="278" class="p">   + AOP, Events (ApplicationEvent), i18n, ResourceLoader, Env</text>
+  <text x="85" y="314" class="w">Eager singleton init catches wiring errors at boot, not at 2 AM!</text>
+
+  <rect x="650" y="100" width="570" height="260" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="675" y="138" class="h">Dependency Injection Types Comparison</text>
+  <text x="675" y="176" class="ok">1. Constructor DI (RECOMMENDED): Immutable final fields, testable</text>
+  <text x="675" y="210" class="p">   Guarantees non-null required deps + flags circular deps early</text>
+  <text x="675" y="246" class="c">2. Setter DI: Good only for optional/reconfigurable dependencies</text>
+  <text x="675" y="282" class="w">3. Field @Autowired (AVOID): Breaks unit test without reflection,</text>
+  <text x="675" y="314" class="w">   hides SRP bloat &amp; allows partially initialized state</text>
+
+  <rect x="60" y="390" width="1160" height="280" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="430" class="h">Internal Container Registry Architecture</text>
+  <rect x="90" y="458" width="340" height="180" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="115" y="494" class="ok">BeanDefinitionRegistry</text>
+  <text x="115" y="528" class="p">Stores metadata: className,</text>
+  <text x="115" y="560" class="p">scope, lazyInit, dependsOn</text>
+  <text x="115" y="592" class="c">(Blueprint BEFORE instances)</text>
+
+  <rect x="465" y="458" width="350" height="180" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="490" y="494" class="ok">BeanFactoryPostProcessor</text>
+  <text x="490" y="528" class="p">Modifies BeanDefinitions BEFORE</text>
+  <text x="490" y="560" class="p">any bean is instantiated</text>
+  <text x="490" y="592" class="c">e.g. PropertySourcesPlaceholder</text>
+
+  <rect x="850" y="458" width="340" height="180" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="875" y="494" class="ok">Singleton Objects Cache</text>
+  <text x="875" y="528" class="c">DefaultListableBeanFactory</text>
+  <text x="875" y="560" class="p">ConcurrentHashMap cache of</text>
+  <text x="875" y="592" class="p">ready singleton instances</text>
+</svg>

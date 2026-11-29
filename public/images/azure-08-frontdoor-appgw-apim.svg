@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">08. Azure Edge &amp; Ingress: Front Door, App Gateway &amp; APIM</text>
+
+  <rect x="60" y="100" width="370" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="80" y="138" class="h">Azure Front Door (Global)</text>
+  <text x="80" y="176" class="ok">Anycast Edge CDN + Global L7 LB</text>
+  <text x="80" y="212" class="p">Terminates TLS at nearest edge POP</text>
+  <text x="80" y="248" class="c">Multi-region Active-Active failover</text>
+  <text x="80" y="284" class="ok">Global WAF blocks SQLi/XSS at Edge</text>
+  <text x="80" y="320" class="w">Premium SKU uses Private Link origin!</text>
+
+  <rect x="455" y="100" width="370" height="270" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="475" y="138" class="h">Application Gateway (Regional)</text>
+  <text x="475" y="176" class="ok">VNet-Internal Regional L7 LB + WAF</text>
+  <text x="475" y="212" class="p">Routes inside ONE Azure Region VNet</text>
+  <text x="475" y="248" class="c">URL path routing (/api vs /web) + SSL</text>
+  <text x="475" y="284" class="p">AKS AGIC (Ingress Controller) option</text>
+  <text x="475" y="320" class="w">Note: Front Door Premium skips AppGW!</text>
+
+  <rect x="850" y="100" width="370" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="870" y="138" class="h">Azure API Management (APIM)</text>
+  <text x="870" y="176" class="ok">L7 API Gateway Policy Engine</text>
+  <text x="870" y="212" class="p">Rate limiting / Quotas / JWT validation</text>
+  <text x="870" y="248" class="c">Subscriptions + OpenAPI Dev Portal</text>
+  <text x="870" y="284" class="p">Semantic LLM Token-Limit + Cache</text>
+  <text x="870" y="320" class="c">VNet Integration protects backend APIs</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="85" y="440" class="h">Production Zero-Exposure Ingress Pattern (Origin Lock-Down)</text>
+  <rect x="90" y="468" width="560" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="115" y="504" class="w">Bypass Trap: WAF Without Origin Lock</text>
+  <text x="115" y="538" class="p">Attackers scan backend IP / *.azurewebsites.net directly,</text>
+  <text x="115" y="570" class="p">completely bypassing Front Door WAF &amp; APIM rate limits!</text>
+  <text x="115" y="602" class="ok">Fix: Front Door Premium Private Link OR X-Azure-FDID check</text>
+
+  <rect x="680" y="468" width="510" height="175" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="705" y="504" class="ok">Traffic Manager vs Front Door (L4 vs L7)</text>
+  <text x="705" y="538" class="p">Traffic Manager: DNS-only routing (no WAF, slow DNS TTL)</text>
+  <text x="705" y="570" class="p">Azure Load Balancer: Regional L4 TCP/UDP ultra-low latency</text>
+  <text x="705" y="602" class="c">Front Door = HTTP/S global edge; LB = L4 internal DB/TCP</text>
+</svg>

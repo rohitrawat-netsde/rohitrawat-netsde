@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="640" y="54" text-anchor="middle" class="t">Express.js Core Architecture: App vs Express 4 &amp; Express 5</text>
+
+  <rect x="60" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#38bdf8" stroke-width="2"/>
+  <text x="95" y="135" class="h">1. Request/Response Enhancement Over node:http</text>
+  <text x="95" y="176" class="c">const app = express(); // Wraps IncomingMessage &amp; ServerResponse</text>
+  <text x="95" y="212" class="p">- req adds: req.params, req.query, req.body, req.ip, req.cookies</text>
+  <text x="95" y="248" class="p">- res adds: res.status(201).json(), res.cookie(), res.sendFile()</text>
+  <text x="95" y="288" class="ok">- app.locals (global app data) vs res.locals (per-request state!)</text>
+  <text x="95" y="330" class="w">app.disable('x-powered-by') hides Express server fingerprint header.</text>
+
+  <rect x="660" y="95" width="560" height="295" rx="16" fill="#111936" stroke="#34d399" stroke-width="2"/>
+  <text x="695" y="135" class="h">2. Express 4 vs Express 5 Modernization</text>
+  <text x="695" y="176" class="w">Express 4: Rejected async routes hung silently unless try/catch!</text>
+  <text x="695" y="214" class="ok">Express 5: Rejected Promises auto-forward to error handler next(err)!</text>
+  <text x="695" y="252" class="p">- Express 5 requires Node 18+, drops legacy res.json(obj, status)</text>
+  <text x="695" y="290" class="c">- Tightened path-to-regexp syntax (no silent wildcard ambiguities)</text>
+  <text x="695" y="330" class="p">- res.status(200).json(data) enforced consistently everywhere.</text>
+
+  <rect x="60" y="420" width="1160" height="250" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="95" y="462" class="h">3. Separating app.ts From server.ts (Clean Architecture &amp; Supertest Ready)</text>
+  <text x="95" y="504" class="ok">app.ts: Builds &amp; exports configured Express 'app' WITHOUT calling app.listen()!</text>
+  <text x="95" y="544" class="c">server.ts: Connects DB/Redis, attaches keepAliveTimeout = 65s, and starts http.createServer(app).listen()</text>
+  <text x="95" y="584" class="p">Benefit: Supertest imports 'app' directly in tests with ZERO EADDRINUSE port collisions!</text>
+  <text x="95" y="624" class="w">Express settings: app.set('trust proxy', 1) lets req.ip &amp; req.secure work cleanly behind Nginx / ALB.</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs><style>.t{font:700 32px 'Segoe UI',Arial,sans-serif;fill:#f8fafc}.h{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#e2e8f0}.p{font:600 15px 'Segoe UI',Arial,sans-serif;fill:#cbd5e1}.c{font:600 14.5px Consolas,monospace;fill:#38bdf8}.ok{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#34d399}.w{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#fbbf24}</style></defs>
+  <rect width="1280" height="720" fill="#0b1020"/>
+  <text x="60" y="68" class="t">01. AWS Organizations, SCPs &amp; IAM Policy Evaluation Flow</text>
+
+  <rect x="60" y="100" width="560" height="270" rx="14" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="85" y="138" class="h">Multi-Account Isolation (AWS Organizations &amp; SCPs)</text>
+  <text x="85" y="176" class="ok">Management Account -&gt; OUs (Security / Sandbox / Prod) -&gt; Accounts</text>
+  <text x="85" y="212" class="c">SCPs (Service Control Policies) set Max Guardrails (NOT grants!)</text>
+  <text x="85" y="248" class="p">Example SCP: Deny leaving Org, Deny non-approved AWS regions</text>
+  <text x="85" y="284" class="w">Rule: Account still needs IAM Allow + SCP Allow = Effective Allow!</text>
+  <text x="85" y="320" class="p">Enable MFA + lock away Root User (use IAM Identity Center / SSO)</text>
+
+  <rect x="650" y="100" width="570" height="270" rx="14" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="675" y="138" class="h">IAM Policy Evaluation Order (Explicit Deny Always Wins!)</text>
+  <text x="675" y="176" class="w">1. Default Decision = Implicit Deny (everything blocked initially)</text>
+  <text x="675" y="212" class="w">2. Explicit Deny in SCP / Permission Boundary / IAM / Resource = STOP DENY</text>
+  <text x="675" y="248" class="ok">3. Explicit Allow in Identity Policy &amp; SCP &amp; Boundary = ALLOW!</text>
+  <text x="675" y="284" class="c">Cross-Account: S3/KMS Resource Policy + Caller IAM Role BOTH needed</text>
+  <text x="675" y="320" class="p">IAM Role vs User: Roles use STS AssumeRole short-lived tokens!</text>
+
+  <rect x="60" y="400" width="1160" height="270" rx="14" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="85" y="440" class="h">Zero-Static-Key Best Practices (IAM Roles + STS + Condition Keys)</text>
+  <rect x="90" y="468" width="540" height="175" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="115" y="504" class="ok">Never Mint Static AKIA IAM Access Keys!</text>
+  <text x="115" y="538" class="p">EC2 Instance Profile / ECS Task Role / Lambda Execution Role</text>
+  <text x="115" y="570" class="p">fetch auto-rotated STS credentials from AWS metadata endpoint</text>
+  <text x="115" y="602" class="c">EKS pods use IRSA / EKS Pod Identity for pod-level IAM roles</text>
+
+  <rect x="660" y="468" width="530" height="175" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="685" y="504" class="ok">Confused Deputy &amp; Tag Guardrails</text>
+  <text x="685" y="538" class="c">Cross-account 3rd party Role? Require sts:ExternalId!</text>
+  <text x="685" y="570" class="p">Scale least-privilege via ABAC (aws:PrincipalTag/team == ResourceTag)</text>
+  <text x="685" y="602" class="p">Verify blasts upfront using IAM Policy Simulator &amp; Access Analyzer</text>
+</svg>
